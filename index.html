@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Einkaufs- & Barcode-Erfassung</title>
+  <!-- Barcode-Scanner-Bibliothek (für Kamera-Scan) -->
+  <script src="https://unpkg.com/html5-qrcode" defer></script>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #dc2626;
+      --border: #d1d5db;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    h1 { font-size: 1.35rem; margin: 0 0 16px; }
+    h2 { font-size: 1.1rem; margin: 0 0 12px; }
+
+    .mode-switch {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    button.active, button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    button.primary:hover { background: var(--primary-hover); }
+
+    button.danger {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fef2f2;
+      padding: 5px 10px;
+      font-size: 0.85rem;
+    }
+
+    #scanner-box {
+      display: none;
+      margin-bottom: 14px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fafafa;
+    }
+
+    #reader {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .scan-status {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--primary);
+      text-align: center;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    input, select {
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      width: 100%;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th { background: #f9fafb; font-weight: 600; }
+    .empty { color: var(--muted); text-align: center; padding: 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Eingabebereich -->
+    <div class="card">
+      <h1>Supermarkt-Einkauf & Barcode erfassen</h1>
+
+      <!-- Auswahl: Eintippen oder Kamera-Scan -->
+      <div class="mode-switch">
+        <button type="button" id="btn-manual" class="active">Eintippen / Handscanner</button>
+        <button type="button" id="btn-scan">Kamera-Scan starten</button>
+      </div>
+
+      <!-- Kamera-Vorschau -->
+      <div id="scanner-box">
+        <div id="reader"></div>
+        <div id="scan-status" class="scan-status">Suche nach Barcode (EAN-13 / EAN-8)...</div>
+        <div class="hint">
+          Tipp: Barcode waagerecht, ohne Spiegelung und mit etwas Abstand (ca. 25–40 cm) ins Bild halten.
+          Funktioniert über <strong>localhost</strong> oder <strong>HTTPS</strong>.
+        </div>
+      </div>
+
+      <form id="entry-form">
+        <div class="form-grid">
+          <label>
+            EAN-Code *
+            <input type="text" id="ean" inputmode="numeric" placeholder="z. B. 4001234567890" required />
+          </label>
+
+          <label>
+            Datum *
+            <input type="date" id="date" required />
+          </label>
+
+          <label>
+            Anbieter *
+            <input type="text" id="store" list="store-list" placeholder="z. B. Aldi" required />
+            <datalist id="store-list">
+              <option value="Aldi"></option>
+              <option value="Lidl"></option>
+              <option value="Rewe"></option>
+              <option value="Edeka"></option>
+              <option value="Kaufland"></option>
+              <option value="Netto"></option>
+            </datalist>
+          </label>
+
+          <label>
+            Preis (€) *
+            <input type="number" id="price" step="0.01" min="0" placeholder="z. B. 1.99" required />
+          </label>
+        </div>
+
+        <button type="submit" class="primary">Eintrag hinzufügen</button>
+      </form>
+    </div>
+
+    <!-- Liste der erfassten Einträge -->
+    <div class="card">
+      <div class="list-header">
+        <h2>Erfasste EAN-Codes (<span id="count">0</span>)</h2>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" id="btn-export">Als CSV für Excel speichern</button>
+          <button type="button" id="btn-clear" class="danger">Liste leeren</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Datum</th>
+            <th>EAN-Code</th>
+            <th>Anbieter</th>
+            <th>Preis (€)</th>
+            <th>Aktion</th>
+          </tr>
+        </thead>
+        <tbody id="entries-body">
+          <tr><td colspan="5" class="empty">Noch keine Einträge vorhanden.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "supermarkt_ean_eintraege_v1";
+    let entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let html5QrCode = null;
+    let isScanning = false;
+
+    const form = document.getElementById("entry-form");
+    const eanInput = document.getElementById("ean");
+    const dateInput = document.getElementById("date");
+    const storeInput = document.getElementById("store");
+    const priceInput = document.getElementById("price");
+    const tbody = document.getElementById("entries-body");
+    const countSpan = document.getElementById("count");
+
+    const btnManual = document.getElementById("btn-manual");
+    const btnScan = document.getElementById("btn-scan");
+    const scannerBox = document.getElementById("scanner-box");
+    const scanStatus = document.getElementById("scan-status");
+
+    // Heutiges Datum als Standard setzen
+    dateInput.valueAsDate = new Date();
+
+    function saveEntries() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      renderTable();
+    }
+
+    function renderTable() {
+      countSpan.textContent = entries.length;
+      if (entries.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty">Noch keine Einträge vorhanden.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = entries.map((item, index) => `
+        <tr>
+          <td>${escapeHtml(item.date)}</td>
+          <td><code>${escapeHtml(item.ean)}</code></td>
+          <td>${escapeHtml(item.store)}</td>
+          <td>${Number(item.price).toFixed(2).replace(".", ",")} €</td>
+          <td><button type="button" class="danger" onclick="deleteEntry(${index})">Löschen</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.deleteEntry = function(index) {
+      entries.splice(index, 1);
+      saveEntries();
+    };
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const ean = eanInput.value.trim();
+      const date = dateInput.value;
+      const store = storeInput.value.trim();
+      const price = parseFloat(priceInput.value);
+
+      if (!ean || !date || !store || isNaN(price)) return;
+
+      entries.unshift({ ean, date, store, price });
+      saveEntries();
+
+      // EAN und Preis für den nächsten Artikel leeren; Datum & Anbieter bleiben erhalten
+      eanInput.value = "";
+      priceInput.value = "";
+      eanInput.focus();
+    });
+
+    function setManualModeUi() {
+      btnManual.classList.add("active");
+      btnScan.classList.remove("active");
+      scannerBox.style.display = "none";
+    }
+
+    // Modus: Eintippen
+    btnManual.addEventListener("click", async () => {
+      setManualModeUi();
+      await stopScanner();
+      eanInput.focus();
+    });
+
+    // Modus: Kamera-Scan
+    btnScan.addEventListener("click", async () => {
+      if (isScanning) return;
+      btnScan.classList.add("active");
+      btnManual.classList.remove("active");
+      scannerBox.style.display = "block";
+      scanStatus.textContent = "Kamera wird gestartet...";
+
+      if (typeof Html5Qrcode === "undefined") {
+        scanStatus.textContent = "Scanner-Bibliothek nicht geladen.";
+        alert("Scanner-Bibliothek konnte nicht geladen werden (Internetverbindung prüfen).");
+        return;
+      }
+
+      try {
+        const config = { verbose: false };
+        if (typeof Html5QrcodeSupportedFormats !== "undefined") {
+          config.formatsToSupport = [
+            Html5QrcodeSupportedFormats.EAN_13,
+            Html5QrcodeSupportedFormats.EAN_8,
+            Html5QrcodeSupportedFormats.UPC_A,
+            Html5QrcodeSupportedFormats.UPC_E,
+            Html5QrcodeSupportedFormats.CODE_128
+          ];
+        }
+
+        html5QrCode = new Html5Qrcode("reader", config);
+        isScanning = true;
+        scanStatus.textContent = "Suche nach Barcode (EAN-13 / EAN-8)...";
+
+        await html5QrCode.start(
+          { facingMode: "environment" },
+          {
+            fps: 15,
+            qrbox: (viewfinderWidth, viewfinderHeight) => {
+              const width = Math.floor(viewfinderWidth * 0.85);
+              const height = Math.floor(viewfinderHeight * 0.45);
+              return {
+                width: Math.max(width, 220),
+                height: Math.max(height, 100)
+              };
+            }
+          },
+          async (decodedText) => {
+            const cleanCode = decodedText.trim();
+            eanInput.value = cleanCode;
+            scanStatus.textContent = `Erkannt: ${cleanCode}`;
+            await stopScanner();
+            setManualModeUi();
+            priceInput.focus();
+          },
+          () => {
+            // Pro Frame ohne Treffer normal – nichts tun
+          }
+        );
+      } catch (err) {
+        isScanning = false;
+        scanStatus.textContent = "Kamera konnte nicht gestartet werden.";
+        alert("Kamera konnte nicht gestartet werden. Tipp: Seite über localhost/HTTPS öffnen oder Berechtigung erlauben.");
+      }
+    });
+
+    async function stopScanner() {
+      if (html5QrCode && isScanning) {
+        try {
+          await html5QrCode.stop();
+          await html5QrCode.clear();
+        } catch (_) {}
+        isScanning = false;
+      }
+    }
+
+    // CSV-Export (mit Semikolon & Komma für deutsches Excel)
+    document.getElementById("btn-export").addEventListener("click", () => {
+      if (entries.length === 0) {
+        alert("Keine Einträge zum Exportieren vorhanden.");
+        return;
+      }
+
+      const header = ["Datum", "EAN-Code", "Anbieter", "Preis_EUR"];
+      const rows = entries.map(item => [
+        item.date,
+        `"${item.ean}"`,
+        `"${item.store.replace(/"/g, '""')}"`,
+        Number(item.price).toFixed(2).replace(".", ",")
+      ].join(";"));
+
+      const csvContent = "\uFEFF" + [header.join(";"), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `einkaeufe_${new Date().toISOString().slice(0, 10)}.csv`;
+      link.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      if (entries.length === 0) return;
+      if (confirm("Wirklich alle Einträge aus der Liste löschen?")) {
+        entries = [];
+        saveEntries();
+      }
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>
