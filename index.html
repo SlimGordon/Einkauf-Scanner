@@ -107,6 +107,7 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
     }
 
     button.active, button.primary {
@@ -125,34 +126,78 @@
       white-space: nowrap;
     }
 
+    a.store-link {
+      color: #0f766e;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dashed #0f766e;
+      padding-bottom: 1px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    a.store-link:hover {
+      color: #115e59;
+      border-bottom-style: solid;
+    }
+
+    button.icon-btn {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      font-size: 0.95rem;
+      line-height: 1;
+      border-radius: 6px;
+    }
+
+    button.select-btn {
+      color: #0f766e;
+      border-color: #99f6e4;
+      background: #f0fdfa;
+    }
+
+    button.select-btn:hover {
+      background: #ccfbf1;
+    }
+
     button.edit-btn {
       color: #1d4ed8;
       border-color: #bfdbfe;
       background: #eff6ff;
-      padding: 5px 10px;
-      font-size: 0.84rem;
+    }
+
+    button.edit-btn:hover {
+      background: #dbeafe;
     }
 
     button.save-btn {
       color: #fff;
       border-color: #15803d;
       background: #15803d;
-      padding: 5px 10px;
-      font-size: 0.84rem;
+      padding: 5px 9px;
+      font-size: 0.82rem;
     }
 
     button.cancel-btn {
       color: var(--text);
       border-color: var(--border);
       background: #f9fafb;
-      padding: 5px 10px;
-      font-size: 0.84rem;
+      padding: 5px 9px;
+      font-size: 0.82rem;
     }
 
     button.danger {
       color: var(--danger);
       border-color: #fecaca;
       background: #fef2f2;
+    }
+
+    button.danger:hover {
+      background: #fee2e2;
+    }
+
+    button.list-action-danger {
       padding: 5px 10px;
       font-size: 0.84rem;
     }
@@ -239,6 +284,12 @@
       align-items: end;
     }
 
+    .form-row-link {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
     @media (max-width: 960px) {
       .form-row-top, .form-row-bottom {
         grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -266,9 +317,9 @@
     }
 
     td input, td select {
-      padding: 5px 7px;
-      font-size: 0.86rem;
-      min-width: 68px;
+      padding: 5px 6px;
+      font-size: 0.84rem;
+      min-width: 52px;
     }
 
     td input[type="checkbox"] {
@@ -301,9 +352,9 @@
       background: #dcfce7;
       color: #166534;
       border: 1px solid #86efac;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      padding: 1px 7px;
+      padding: 1px 6px;
       border-radius: 999px;
     }
 
@@ -394,19 +445,100 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     th, td {
       text-align: left;
-      padding: 9px 8px;
+      padding: 8px 6px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
 
     th { background: #f9fafb; font-weight: 600; white-space: nowrap; }
+
+    th.col-product, td.col-product {
+      min-width: 220px;
+    }
+
+    th.col-brand, td.col-brand {
+      min-width: 115px;
+    }
+
+    th.col-store, td.col-store {
+      min-width: 105px;
+    }
+
+    th.col-count, td.col-count {
+      width: 62px;
+      max-width: 68px;
+    }
+
+    th.col-amount, td.col-amount {
+      width: 72px;
+      max-width: 82px;
+    }
+
+    th.col-unit, td.col-unit {
+      width: 68px;
+      max-width: 76px;
+    }
+
+    th.col-bio, td.col-bio {
+      width: 56px;
+      max-width: 64px;
+    }
+
+    th.col-action, td.col-action {
+      width: 106px;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    th.sortable {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    th.sortable:hover {
+      background: #eef2f6;
+    }
+
+    .sort-indicator {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-left: 3px;
+    }
+
+    th.sortable.sorted-asc .sort-indicator,
+    th.sortable.sorted-desc .sort-indicator {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .filter-row th {
+      background: #f3f6f9;
+      padding: 5px 5px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .col-filter-select {
+      padding: 4px 5px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      border-radius: 5px;
+      min-width: 48px;
+    }
+
+    .col-filter-select.active-col-filter {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+
     .empty { color: var(--muted); text-align: center; padding: 18px; }
-    .action-cell { white-space: nowrap; display: flex; gap: 6px; align-items: center; }
+    .action-group { display: inline-flex; gap: 4px; align-items: center; }
 
     .list-header {
       display: flex;
@@ -422,7 +554,7 @@
   <div class="container">
     <header class="top-banner">
       <h1>Supermarkt Preisübersicht</h1>
-      <span class="version-badge">Version 2.20</span>
+      <span class="version-badge">Version 2.31</span>
     </header>
 
     <div class="card">
@@ -511,6 +643,13 @@
             <span>Bio</span>
           </label>
         </div>
+
+        <div class="form-row-link">
+          <label>
+            Produktseite-Link für diesen Anbieter (optional – wird pro EAN/ID + Anbieter gemerkt)
+            <input type="url" id="product-url" inputmode="url" placeholder="z. B. https://www.aldi-sued.de/..." />
+          </label>
+        </div>
       </div>
 
       <div class="form-actions">
@@ -584,12 +723,16 @@
 
     <div class="card">
       <div class="list-header">
-        <h2>Erfasste Artikel (<span id="count">0</span>)</h2>
+        <div>
+          <h2>Erfasste Artikel (<span id="shown-count">0</span> / <span id="total-count">0</span>)</h2>
+          <div class="filter-info" id="table-filter-info">Anzeige: Alle Einträge</div>
+        </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <input type="file" id="csv-file-input" accept=".csv,text/csv" style="display:none;" />
+          <button type="button" id="btn-reset-col-filters" class="list-action">Spaltenfilter zurücksetzen</button>
           <button type="button" id="btn-import" class="list-action">Liste importieren</button>
           <button type="button" id="btn-export" class="list-action">Liste exportieren</button>
-          <button type="button" id="btn-clear" class="danger">Liste leeren</button>
+          <button type="button" id="btn-clear" class="danger list-action-danger">Liste leeren</button>
         </div>
       </div>
 
@@ -597,18 +740,70 @@
         <table>
           <thead>
             <tr>
-              <th>Datum</th>
-              <th>EAN / ID</th>
-              <th>Produkt</th>
-              <th>Hersteller</th>
-              <th>Anzahl</th>
-              <th>Menge</th>
-              <th>Einheit</th>
-              <th>Bio</th>
-              <th>Anbieter</th>
-              <th>Preis (€)</th>
-              <th>Grundpreis</th>
-              <th>Aktion</th>
+              <th class="sortable" data-sort-col="date">Datum<span class="sort-indicator">⇅</span></th>
+              <th class="sortable" data-sort-col="ean">EAN / ID<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-product" data-sort-col="productName">Produkt<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-brand" data-sort-col="brand">Hersteller<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-count" data-sort-col="packCount">Anzahl<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-amount" data-sort-col="amount">Menge<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-unit" data-sort-col="unit">Einheit<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-bio" data-sort-col="bio">Bio<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-store" data-sort-col="store">Anbieter<span class="sort-indicator">⇅</span></th>
+              <th class="sortable" data-sort-col="price">Preis (€)<span class="sort-indicator">⇅</span></th>
+              <th class="sortable" data-sort-col="unitPrice">Grundpreis<span class="sort-indicator">⇅</span></th>
+              <th class="col-action">Aktion</th>
+            </tr>
+            <tr class="filter-row">
+              <th>
+                <select class="col-filter-select" id="col-filter-date" title="Nach Datum filtern">
+                  <option value="">Alle</option>
+                </select>
+              </th>
+              <th>
+                <select class="col-filter-select" id="col-filter-ean" title="Nach EAN / ID filtern">
+                  <option value="">Alle</option>
+                </select>
+              </th>
+              <th class="col-product">
+                <select class="col-filter-select" id="col-filter-productName" title="Nach Produkt filtern">
+                  <option value="">Alle</option>
+                </select>
+              </th>
+              <th class="col-brand">
+                <select class="col-filter-select" id="col-filter-brand" title="Nach Hersteller filtern">
+                  <option value="">Alle</option>
+                </select>
+              </th>
+              <th class="col-count">
+                <select class="col-filter-select" id="col-filter-packCount" title="Nach Anzahl filtern">
+                  <option value="">Alle</option>
+                </select>
+              </th>
+              <th class="col-amount">
+                <select class="col-filter-select" id="col-filter-amount" title="Nach Menge filtern">
+                  <option value="">Alle</option>
+                </select>
+              </th>
+              <th class="col-unit">
+                <select class="col-filter-select" id="col-filter-unit" title="Nach Einheit filtern">
+                  <option value="">Alle</option>
+                </select>
+              </th>
+              <th class="col-bio">
+                <select class="col-filter-select" id="col-filter-bio" title="Nach Bio filtern">
+                  <option value="">Alle</option>
+                  <option value="bio">Ja (Bio)</option>
+                  <option value="nonbio">Nein</option>
+                </select>
+              </th>
+              <th class="col-store">
+                <select class="col-filter-select" id="col-filter-store" title="Nach Anbieter filtern">
+                  <option value="">Alle</option>
+                </select>
+              </th>
+              <th></th>
+              <th></th>
+              <th class="col-action"></th>
             </tr>
           </thead>
           <tbody id="entries-body">
@@ -623,6 +818,7 @@
     (function () {
       var STORAGE_KEY = "einkauf_eintraege_clean_v1";
       var CATALOG_KEY = "einkauf_katalog_clean_v1";
+      var STORE_LINKS_KEY = "einkauf_anbieter_links_v1";
       var DEFAULT_STORES = ["Aldi", "Lidl", "Rewe", "Edeka", "Kaufland", "Netto", "dm", "Rossmann"];
       var ALLOWED_UNITS = ["kg", "l", "St.", "Paar", "Bund", "Blatt"];
 
@@ -637,10 +833,25 @@
       var amountEl = document.getElementById("amount");
       var unitEl = document.getElementById("unit");
       var bioEl = document.getElementById("is-bio");
+      var productUrlEl = document.getElementById("product-url");
       var linkOff = document.getElementById("link-off");
       var tbody = document.getElementById("entries-body");
-      var countEl = document.getElementById("count");
+      var shownCountEl = document.getElementById("shown-count");
+      var totalCountEl = document.getElementById("total-count");
+      var tableFilterInfoEl = document.getElementById("table-filter-info");
       var csvInput = document.getElementById("csv-file-input");
+
+      var colFilterSelects = {
+        date: document.getElementById("col-filter-date"),
+        ean: document.getElementById("col-filter-ean"),
+        productName: document.getElementById("col-filter-productName"),
+        brand: document.getElementById("col-filter-brand"),
+        packCount: document.getElementById("col-filter-packCount"),
+        amount: document.getElementById("col-filter-amount"),
+        unit: document.getElementById("col-filter-unit"),
+        bio: document.getElementById("col-filter-bio"),
+        store: document.getElementById("col-filter-store")
+      };
 
       var activeFilterInfoEl = document.getElementById("active-filter-info");
       var boxLiveUnitPriceEl = document.getElementById("box-live-unit-price");
@@ -661,6 +872,8 @@
       var nonbioUnitAvgEl = document.getElementById("nonbio-unit-avg");
 
       var editingIndex = null;
+      var sortState = { col: null, dir: "asc" };
+      var lastAutoFilledUrl = "";
 
       function showStatus(type, msg) {
         if (!msg) {
@@ -681,6 +894,58 @@
         return now.getFullYear() + "-" +
           String(now.getMonth() + 1).padStart(2, "0") + "-" +
           String(now.getDate()).padStart(2, "0");
+      }
+
+      function getTodayUnderscore() {
+        var now = new Date();
+        return now.getFullYear() + "_" +
+          String(now.getMonth() + 1).padStart(2, "0") + "_" +
+          String(now.getDate()).padStart(2, "0");
+      }
+
+      function getDefaultExportName() {
+        return "preisliste_" + getTodayUnderscore() + ".csv";
+      }
+
+      function sanitizeUrl(rawUrl) {
+        var s = String(rawUrl || "").trim();
+        if (!s) return "";
+        if (!/^https?:\/\//i.test(s) && /^www\./i.test(s)) {
+          s = "https://" + s;
+        }
+        if (/^https?:\/\/[^\s"'<>]+$/i.test(s)) {
+          return s;
+        }
+        return "";
+      }
+
+      function makeStoreLinkKey(ean, store) {
+        var e = String(ean || "").trim().toLowerCase();
+        var s = String(store || "").trim().toLowerCase();
+        if (!e || !s) return "";
+        return e + "::" + s;
+      }
+
+      function getStoreLink(ean, store) {
+        var key = makeStoreLinkKey(ean, store);
+        if (key && storeLinks[key]) {
+          return sanitizeUrl(storeLinks[key]);
+        }
+        return "";
+      }
+
+      function setStoreLink(ean, store, url) {
+        var key = makeStoreLinkKey(ean, store);
+        var clean = sanitizeUrl(url);
+        if (!key || !clean) return;
+        storeLinks[key] = clean;
+      }
+
+      function getEntryUrl(item) {
+        if (!item) return "";
+        var byPair = getStoreLink(item.ean, item.store);
+        if (byPair) return byPair;
+        return sanitizeUrl(item.productUrl);
       }
 
       function parseNum(raw) {
@@ -777,23 +1042,234 @@
         }
       }
 
-      function updateBlock2() {
-        var eanFilter = eanEl.value.trim().toLowerCase();
-        var productFilter = productEl.value.trim().toLowerCase();
-        var selectedUnit = normUnit(unitEl.value);
+      function getCurrentGeneralFilters() {
+        return {
+          eanFilter: eanEl.value.trim().toLowerCase(),
+          eanRaw: eanEl.value.trim(),
+          productFilter: productEl.value.trim().toLowerCase(),
+          productRaw: productEl.value.trim(),
+          brandFilter: brandEl.value.trim().toLowerCase(),
+          brandRaw: brandEl.value.trim(),
+          selectedUnit: normUnit(unitEl.value)
+        };
+      }
 
-        var filterParts = [];
-        if (eanFilter) {
-          filterParts.push("EAN/ID: " + eanEl.value.trim());
-        } else if (productFilter) {
-          filterParts.push("Produkt: " + productEl.value.trim());
+      function matchesGeneralFilter(item, filters) {
+        var itemEan = String(item.ean || "").trim().toLowerCase();
+        var itemProduct = String(item.productName || "").trim().toLowerCase();
+        var itemBrand = String(item.brand || "").trim().toLowerCase();
+        var itemUnit = normUnit(item.unit);
+
+        if (filters.eanFilter && itemEan !== filters.eanFilter) return false;
+        if (!filters.eanFilter && filters.productFilter && itemProduct !== filters.productFilter) return false;
+        if (filters.brandFilter && itemBrand !== filters.brandFilter) return false;
+        if (filters.selectedUnit && itemUnit !== filters.selectedUnit) return false;
+        return true;
+      }
+
+      function getColumnFilterKey(item, col) {
+        if (col === "date") return String(item.date || "").trim();
+        if (col === "ean") return String(item.ean || "").trim();
+        if (col === "productName") return String(item.productName || "").trim();
+        if (col === "brand") return String(item.brand || "").trim();
+        if (col === "packCount") return String(Number(parsePackCount(item.packCount))).replace(".", ",");
+        if (col === "amount") {
+          var a = parseNum(item.amount);
+          return a !== null ? String(Number(a)).replace(".", ",") : "";
+        }
+        if (col === "unit") return normUnit(item.unit);
+        if (col === "store") return String(item.store || "").trim();
+        return "";
+      }
+
+      function getActiveColumnFilters() {
+        return {
+          date: colFilterSelects.date.value,
+          ean: colFilterSelects.ean.value,
+          productName: colFilterSelects.productName.value,
+          brand: colFilterSelects.brand.value,
+          packCount: colFilterSelects.packCount.value,
+          amount: colFilterSelects.amount.value,
+          unit: colFilterSelects.unit.value,
+          bio: colFilterSelects.bio.value,
+          store: colFilterSelects.store.value
+        };
+      }
+
+      function matchesColumnFilters(item, colFilters, idx) {
+        if (editingIndex === idx) return true;
+
+        var keysToCheck = ["date", "ean", "productName", "brand", "packCount", "amount", "unit", "store"];
+        for (var i = 0; i < keysToCheck.length; i++) {
+          var k = keysToCheck[i];
+          var selectedVal = colFilters[k];
+          if (!selectedVal) continue;
+          if (selectedVal === "__EMPTY__") {
+            if (getColumnFilterKey(item, k) !== "") return false;
+          } else {
+            if (getColumnFilterKey(item, k) !== selectedVal) return false;
+          }
+        }
+
+        if (colFilters.bio === "bio" && !item.bio) return false;
+        if (colFilters.bio === "nonbio" && item.bio) return false;
+
+        return true;
+      }
+
+      function refreshColumnFilterOptions(baseList) {
+        var cols = ["date", "ean", "productName", "brand", "packCount", "amount", "unit", "store"];
+        for (var c = 0; c < cols.length; c++) {
+          var col = cols[c];
+          var sel = colFilterSelects[col];
+          var prevVal = sel.value;
+          var seen = {};
+          var vals = [];
+          var hasEmpty = false;
+
+          for (var i = 0; i < baseList.length; i++) {
+            var k = getColumnFilterKey(baseList[i].item, col);
+            if (!k) {
+              hasEmpty = true;
+            } else if (!seen[k]) {
+              seen[k] = true;
+              vals.push(k);
+            }
+          }
+
+          vals.sort(function (a, b) {
+            return a.localeCompare(b, "de", { sensitivity: "base", numeric: true });
+          });
+
+          var html = '<option value="">Alle</option>';
+          for (var j = 0; j < vals.length; j++) {
+            var v = vals[j];
+            html += '<option value="' + esc(v) + '">' + esc(v) + "</option>";
+          }
+          if (hasEmpty) {
+            html += '<option value="__EMPTY__">(leer)</option>';
+          }
+
+          sel.innerHTML = html;
+          if (prevVal && (prevVal === "__EMPTY__" || seen[prevVal])) {
+            sel.value = prevVal;
+          } else {
+            sel.value = "";
+          }
+        }
+
+        Object.keys(colFilterSelects).forEach(function (k) {
+          colFilterSelects[k].classList.toggle("active-col-filter", Boolean(colFilterSelects[k].value));
+        });
+      }
+
+      function getFilteredEntries(includeColumnFilters) {
+        var filters = getCurrentGeneralFilters();
+        var colFilters = includeColumnFilters ? getActiveColumnFilters() : null;
+        var list = [];
+        for (var i = 0; i < entries.length; i++) {
+          if (!matchesGeneralFilter(entries[i], filters)) continue;
+          if (includeColumnFilters && !matchesColumnFilters(entries[i], colFilters, i)) continue;
+          list.push({ item: entries[i], idx: i });
+        }
+        return list;
+      }
+
+      function compareSortEntries(aObj, bObj) {
+        if (!sortState.col) return 0;
+        var a = aObj.item;
+        var b = bObj.item;
+        var col = sortState.col;
+        var factor = sortState.dir === "desc" ? -1 : 1;
+        var cmp = 0;
+
+        if (col === "packCount") {
+          cmp = parsePackCount(a.packCount) - parsePackCount(b.packCount);
+        } else if (col === "amount") {
+          var aa = parseNum(a.amount);
+          var ba = parseNum(b.amount);
+          if (aa === null && ba === null) cmp = 0;
+          else if (aa === null) cmp = 1;
+          else if (ba === null) cmp = -1;
+          else cmp = aa - ba;
+        } else if (col === "price") {
+          var pa = parseNum(a.price);
+          var pb = parseNum(b.price);
+          if (pa === null && pb === null) cmp = 0;
+          else if (pa === null) cmp = 1;
+          else if (pb === null) cmp = -1;
+          else cmp = pa - pb;
+        } else if (col === "unitPrice") {
+          var ua = calcUnitPrice(a.price, a.packCount, a.amount, a.unit);
+          var ub = calcUnitPrice(b.price, b.packCount, b.amount, b.unit);
+          if (ua === null && ub === null) cmp = 0;
+          else if (ua === null) cmp = 1;
+          else if (ub === null) cmp = -1;
+          else cmp = ua - ub;
+        } else if (col === "bio") {
+          cmp = (a.bio ? 1 : 0) - (b.bio ? 1 : 0);
+        } else {
+          var sa = String(a[col] || "").trim();
+          var sb = String(b[col] || "").trim();
+          cmp = sa.localeCompare(sb, "de", { sensitivity: "base", numeric: true });
+        }
+
+        if (cmp === 0) return aObj.idx - bObj.idx;
+        return cmp * factor;
+      }
+
+      function updateSortHeaders() {
+        var ths = document.querySelectorAll("th.sortable");
+        for (var i = 0; i < ths.length; i++) {
+          var th = ths[i];
+          var col = th.getAttribute("data-sort-col");
+          var ind = th.querySelector(".sort-indicator");
+          th.classList.remove("sorted-asc", "sorted-desc");
+          if (sortState.col === col) {
+            th.classList.add(sortState.dir === "asc" ? "sorted-asc" : "sorted-desc");
+            if (ind) ind.textContent = sortState.dir === "asc" ? "▲" : "▼";
+          } else if (ind) {
+            ind.textContent = "⇅";
+          }
+        }
+      }
+
+      function updateBlock2() {
+        var filters = getCurrentGeneralFilters();
+        var selectedUnit = filters.selectedUnit;
+
+        var hasPackFilter = countAmountEl.value.trim() !== "";
+        var packFilter = hasPackFilter ? parsePackCount(countAmountEl.value) : null;
+        var amountFilter = parseNum(amountEl.value);
+
+        var baseFilterParts = [];
+        if (filters.eanFilter) {
+          baseFilterParts.push("EAN/ID: " + filters.eanRaw);
+        } else if (filters.productFilter) {
+          baseFilterParts.push("Produkt: " + filters.productRaw);
+        }
+        if (filters.brandFilter) {
+          baseFilterParts.push("Hersteller: " + filters.brandRaw);
         }
         if (selectedUnit) {
-          filterParts.push("Einheit: " + selectedUnit);
+          baseFilterParts.push("Einheit: " + selectedUnit);
         }
-        activeFilterInfoEl.textContent = filterParts.length
-          ? "Filter aktiv: " + filterParts.join(" · ") + " (alle Anbieter)"
+
+        var singleExtraParts = [];
+        if (hasPackFilter && packFilter !== null) {
+          singleExtraParts.push("Anzahl: " + String(Number(packFilter)).replace(".", ","));
+        }
+        if (amountFilter !== null) {
+          singleExtraParts.push("Menge: " + String(Number(amountFilter)).replace(".", ","));
+        }
+
+        var filterText = baseFilterParts.length
+          ? "Filter aktiv: " + baseFilterParts.join(" · ") + " (alle Anbieter)"
           : "Filter: Alle Einträge (alle Anbieter)";
+        if (singleExtraParts.length) {
+          filterText += " | Einzelpreis zusätzlich: " + singleExtraParts.join(" · ");
+        }
+        activeFilterInfoEl.textContent = filterText;
 
         var p = parseNum(priceEl.value);
         var validSingle = (p !== null && p >= 0) ? p : null;
@@ -812,24 +1288,11 @@
 
         for (var i = 0; i < entries.length; i++) {
           var it = entries[i];
-          var itemEan = String(it.ean || "").trim().toLowerCase();
-          var itemProduct = String(it.productName || "").trim().toLowerCase();
+          if (!matchesGeneralFilter(it, filters)) continue;
+
           var itemUnit = normUnit(it.unit);
 
-          if (eanFilter && itemEan !== eanFilter) continue;
-          if (!eanFilter && productFilter && itemProduct !== productFilter) continue;
-          if (selectedUnit && itemUnit !== selectedUnit) continue;
-
-          var itemPrice = parseNum(it.price);
-          if (itemPrice !== null) {
-            singlePrices.push(itemPrice);
-            if (it.bio) {
-              bioSinglePrices.push(itemPrice);
-            } else {
-              nonbioSinglePrices.push(itemPrice);
-            }
-          }
-
+          // Grundpreis-Statistik ist unabhängig von Anzahl und Menge
           var itemUp = calcUnitPrice(it.price, it.packCount, it.amount, itemUnit);
           if (itemUp !== null) {
             unitPrices.push(itemUp);
@@ -837,6 +1300,24 @@
               bioUnitPrices.push(itemUp);
             } else {
               nonbioUnitPrices.push(itemUp);
+            }
+          }
+
+          // Einzelpreis-Statistik filtert zusätzlich nach Anzahl und Menge (sofern angegeben)
+          var itemPack = parsePackCount(it.packCount);
+          var itemAmt = parseNum(it.amount);
+          var matchesPack = !hasPackFilter || (packFilter !== null && Math.abs(itemPack - packFilter) <= 1e-9);
+          var matchesAmt = amountFilter === null || (itemAmt !== null && Math.abs(itemAmt - amountFilter) <= 1e-9);
+
+          if (matchesPack && matchesAmt) {
+            var itemPrice = parseNum(it.price);
+            if (itemPrice !== null) {
+              singlePrices.push(itemPrice);
+              if (it.bio) {
+                bioSinglePrices.push(itemPrice);
+              } else {
+                nonbioSinglePrices.push(itemPrice);
+              }
             }
           }
         }
@@ -865,12 +1346,65 @@
         nonbioUnitAvgEl.textContent = selectedUnit ? fmtEurPerUnit(nonbioU.avg, selectedUnit) : fmtEur(nonbioU.avg);
       }
 
-      eanEl.addEventListener("input", updateBlock2);
-      productEl.addEventListener("input", updateBlock2);
+      function onFilterOrTableChange() {
+        updateBlock2();
+        renderTableOnly();
+      }
+
+      eanEl.addEventListener("input", onFilterOrTableChange);
+      productEl.addEventListener("input", onFilterOrTableChange);
+      brandEl.addEventListener("input", onFilterOrTableChange);
       priceEl.addEventListener("input", updateBlock2);
       countAmountEl.addEventListener("input", updateBlock2);
       amountEl.addEventListener("input", updateBlock2);
-      unitEl.addEventListener("change", updateBlock2);
+      unitEl.addEventListener("change", onFilterOrTableChange);
+
+      function syncUrlFieldForEanAndStore() {
+        var matchedUrl = getStoreLink(eanEl.value, storeEl.value);
+        var curVal = productUrlEl.value.trim();
+        if (matchedUrl) {
+          if (!curVal || curVal === lastAutoFilledUrl) {
+            productUrlEl.value = matchedUrl;
+            lastAutoFilledUrl = matchedUrl;
+          }
+        } else if (curVal && curVal === lastAutoFilledUrl) {
+          productUrlEl.value = "";
+          lastAutoFilledUrl = "";
+        }
+      }
+
+      storeEl.addEventListener("input", syncUrlFieldForEanAndStore);
+      storeEl.addEventListener("change", syncUrlFieldForEanAndStore);
+
+      Object.keys(colFilterSelects).forEach(function (k) {
+        colFilterSelects[k].addEventListener("change", function () {
+          editingIndex = null;
+          renderTableOnly();
+        });
+      });
+
+      document.getElementById("btn-reset-col-filters").addEventListener("click", function () {
+        Object.keys(colFilterSelects).forEach(function (k) {
+          colFilterSelects[k].value = "";
+        });
+        editingIndex = null;
+        renderTableOnly();
+      });
+
+      document.querySelector("thead").addEventListener("click", function (e) {
+        var th = e.target.closest("th.sortable");
+        if (!th) return;
+        var col = th.getAttribute("data-sort-col");
+        if (!col) return;
+        if (sortState.col === col) {
+          sortState.dir = sortState.dir === "asc" ? "desc" : "asc";
+        } else {
+          sortState.col = col;
+          sortState.dir = "asc";
+        }
+        editingIndex = null;
+        renderTableOnly();
+      });
 
       function esc(v) {
         return String(v == null ? "" : v)
@@ -895,6 +1429,7 @@
 
       var entries = [];
       var catalog = {};
+      var storeLinks = {};
 
       try {
         var rawEntries = localStorage.getItem(STORAGE_KEY);
@@ -907,8 +1442,21 @@
           var parsedC = JSON.parse(rawCat);
           if (parsedC && typeof parsedC === "object" && !Array.isArray(parsedC)) catalog = parsedC;
         }
+        var rawLinks = localStorage.getItem(STORE_LINKS_KEY);
+        if (rawLinks) {
+          var parsedL = JSON.parse(rawLinks);
+          if (parsedL && typeof parsedL === "object" && !Array.isArray(parsedL)) storeLinks = parsedL;
+        }
       } catch (err) {
         showStatus("err", "Speicher konnte nicht gelesen werden: " + err.message);
+      }
+
+      // Migration bestehender Einträge in storeLinks (EAN + Anbieter)
+      for (var m = 0; m < entries.length; m++) {
+        var mItem = entries[m];
+        if (mItem && mItem.ean && mItem.store && sanitizeUrl(mItem.productUrl)) {
+          setStoreLink(mItem.ean, mItem.store, mItem.productUrl);
+        }
       }
 
       function fillList(el, arr) {
@@ -953,20 +1501,39 @@
         fillList(document.getElementById("brand-list"), brands);
       }
 
+      function propagateStoreLinkToMatchingEntries(ean, store, url) {
+        var key = makeStoreLinkKey(ean, store);
+        var clean = sanitizeUrl(url);
+        if (!key || !clean) return;
+        for (var i = 0; i < entries.length; i++) {
+          if (makeStoreLinkKey(entries[i].ean, entries[i].store) === key) {
+            entries[i].productUrl = clean;
+          }
+        }
+      }
+
       function updateCatalogFromEntry(item) {
         if (!item || !item.ean) return;
         var u = normUnit(item.unit);
         var c = parsePackCount(item.packCount);
         var a = parseNum(item.amount);
+        var existingCat = catalog[item.ean] || {};
+
         if (item.productName || item.brand || a !== null || u || item.bio || c !== 1) {
           catalog[item.ean] = {
-            productName: item.productName || "",
-            brand: item.brand || "",
+            productName: item.productName || existingCat.productName || "",
+            brand: item.brand || existingCat.brand || "",
             packCount: c,
-            amount: a,
-            unit: u,
+            amount: a !== null ? a : (existingCat.amount !== undefined ? existingCat.amount : null),
+            unit: u || existingCat.unit || "",
             bio: Boolean(item.bio)
           };
+        }
+
+        var cleanUrl = sanitizeUrl(item.productUrl);
+        if (cleanUrl && item.store) {
+          setStoreLink(item.ean, item.store, cleanUrl);
+          propagateStoreLinkToMatchingEntries(item.ean, item.store, cleanUrl);
         }
       }
 
@@ -980,24 +1547,74 @@
         return '<select data-edit-field="unit">' + opts.join("") + "</select>";
       }
 
-      function saveAndRender() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-          localStorage.setItem(CATALOG_KEY, JSON.stringify(catalog));
-        } catch (err) {
-          showStatus("err", "Speichern fehlgeschlagen: " + err.message);
-        }
+      function renderTableOnly() {
+        updateSortHeaders();
+        totalCountEl.textContent = entries.length;
 
-        refreshSuggestions();
-        updateBlock2();
-        countEl.textContent = entries.length;
+        var baseFiltered = getFilteredEntries(false);
+        refreshColumnFilterOptions(baseFiltered);
+
+        var filtered = getFilteredEntries(true);
+        if (sortState.col) {
+          filtered.sort(compareSortEntries);
+        }
+        shownCountEl.textContent = filtered.length;
+
+        var filters = getCurrentGeneralFilters();
+        var baseParts = [];
+        if (filters.eanFilter) baseParts.push("EAN/ID: " + filters.eanRaw);
+        else if (filters.productFilter) baseParts.push("Produkt: " + filters.productRaw);
+        if (filters.brandFilter) baseParts.push("Hersteller: " + filters.brandRaw);
+        if (filters.selectedUnit) baseParts.push("Einheit: " + filters.selectedUnit);
+
+        var colFilters = getActiveColumnFilters();
+        var colParts = [];
+        var colLabels = {
+          date: "Datum",
+          ean: "EAN/ID",
+          productName: "Produkt",
+          brand: "Hersteller",
+          packCount: "Anzahl",
+          amount: "Menge",
+          unit: "Einheit",
+          bio: "Bio",
+          store: "Anbieter"
+        };
+        Object.keys(colFilters).forEach(function (k) {
+          var val = colFilters[k];
+          if (!val) return;
+          if (k === "bio") {
+            colParts.push("Bio: " + (val === "bio" ? "Ja" : "Nein"));
+          } else if (val === "__EMPTY__") {
+            colParts.push(colLabels[k] + ": (leer)");
+          } else {
+            colParts.push(colLabels[k] + ": " + val);
+          }
+        });
+
+        var infoText = baseParts.length
+          ? "Filter aus Block 1: " + baseParts.join(" · ")
+          : "Anzeige: Alle Einträge";
+        if (colParts.length) {
+          infoText += " | Spaltenfilter: " + colParts.join(" · ");
+        }
+        tableFilterInfoEl.textContent = infoText;
 
         if (!entries.length) {
           tbody.innerHTML = '<tr><td colspan="12" class="empty">Noch keine Einträge vorhanden.</td></tr>';
           return;
         }
 
-        tbody.innerHTML = entries.map(function (item, idx) {
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="12" class="empty">Keine Einträge passend zu den gewählten Filtern.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(function (entryObj) {
+          var item = entryObj.item;
+          var idx = entryObj.idx;
+          var resolvedUrl = getEntryUrl(item);
+
           if (editingIndex === idx) {
             var packVal = String(Number(parsePackCount(item.packCount))).replace(".", ",");
             var amtVal = (item.amount !== null && item.amount !== undefined && !isNaN(Number(item.amount)))
@@ -1006,43 +1623,96 @@
             var priceVal = (item.price !== null && item.price !== undefined && !isNaN(Number(item.price)))
               ? Number(item.price).toFixed(2).replace(".", ",")
               : "";
+            var editUrlVal = resolvedUrl || String(item.productUrl || "");
             return '<tr data-edit-row="' + idx + '">' +
               '<td><input type="date" data-edit-field="date" value="' + esc(item.date || getToday()) + '" /></td>' +
               '<td><input type="text" data-edit-field="ean" value="' + esc(item.ean || "") + '" /></td>' +
-              '<td><input type="text" data-edit-field="productName" value="' + esc(item.productName || "") + '" /></td>' +
-              '<td><input type="text" data-edit-field="brand" value="' + esc(item.brand || "") + '" /></td>' +
-              '<td><input type="text" inputmode="numeric" data-edit-field="packCount" value="' + esc(packVal) + '" /></td>' +
-              '<td><input type="text" inputmode="decimal" data-edit-field="amount" value="' + esc(amtVal) + '" /></td>' +
-              '<td>' + renderUnitSelectHtml(item.unit) + "</td>" +
-              '<td><input type="checkbox" data-edit-field="bio"' + (item.bio ? " checked" : "") + " /></td>" +
-              '<td><input type="text" data-edit-field="store" value="' + esc(item.store || "") + '" /></td>' +
+              '<td class="col-product"><input type="text" data-edit-field="productName" value="' + esc(item.productName || "") + '" /></td>' +
+              '<td class="col-brand"><input type="text" data-edit-field="brand" value="' + esc(item.brand || "") + '" /></td>' +
+              '<td class="col-count"><input type="text" inputmode="numeric" data-edit-field="packCount" value="' + esc(packVal) + '" /></td>' +
+              '<td class="col-amount"><input type="text" inputmode="decimal" data-edit-field="amount" value="' + esc(amtVal) + '" /></td>' +
+              '<td class="col-unit">' + renderUnitSelectHtml(item.unit) + "</td>" +
+              '<td class="col-bio"><input type="checkbox" data-edit-field="bio"' + (item.bio ? " checked" : "") + " /></td>" +
+              '<td class="col-store"><input type="text" data-edit-field="store" value="' + esc(item.store || "") + '" /><input type="url" style="margin-top:4px;" placeholder="Link für Anbieter (https://...)" data-edit-field="productUrl" value="' + esc(editUrlVal) + '" /></td>' +
               '<td><input type="text" inputmode="decimal" data-edit-field="price" value="' + esc(priceVal) + '" /></td>' +
               '<td style="white-space:nowrap;" data-edit-preview>' + esc(fmtUnitPrice(item)) + "</td>" +
-              '<td class="action-cell">' +
-                '<button type="button" class="save-btn" data-save="' + idx + '">Speichern</button>' +
-                '<button type="button" class="cancel-btn" data-cancel="' + idx + '">Abbrechen</button>' +
-              "</td>" +
+              '<td class="col-action"><div class="action-group">' +
+                '<button type="button" class="save-btn" data-save="' + idx + '" title="Änderungen speichern" aria-label="Änderungen speichern">✓</button>' +
+                '<button type="button" class="cancel-btn" data-cancel="' + idx + '" title="Bearbeiten abbrechen" aria-label="Bearbeiten abbrechen">✕</button>' +
+              "</div></td>" +
               "</tr>";
           }
+
+          var storeText = esc(item.store || "–");
+          var storeCellHtml = resolvedUrl
+            ? '<a class="store-link" href="' + esc(resolvedUrl) + '" target="_blank" rel="noopener noreferrer" title="' + esc(resolvedUrl) + '">↗ ' + storeText + "</a>"
+            : storeText;
 
           return "<tr>" +
             "<td>" + esc(item.date) + "</td>" +
             "<td><code>" + esc(item.ean) + "</code></td>" +
-            "<td>" + esc(item.productName || "–") + "</td>" +
-            "<td>" + esc(item.brand || "–") + "</td>" +
-            "<td>" + esc(fmtPackCount(item.packCount)) + "</td>" +
-            "<td>" + esc(fmtAmt(item.amount)) + "</td>" +
-            "<td>" + esc(normUnit(item.unit) || "–") + "</td>" +
-            "<td>" + (item.bio ? '<span class="bio-badge">Bio</span>' : "–") + "</td>" +
-            "<td>" + esc(item.store) + "</td>" +
+            '<td class="col-product">' + esc(item.productName || "–") + "</td>" +
+            '<td class="col-brand">' + esc(item.brand || "–") + "</td>" +
+            '<td class="col-count">' + esc(fmtPackCount(item.packCount)) + "</td>" +
+            '<td class="col-amount">' + esc(fmtAmt(item.amount)) + "</td>" +
+            '<td class="col-unit">' + esc(normUnit(item.unit) || "–") + "</td>" +
+            '<td class="col-bio">' + (item.bio ? '<span class="bio-badge">Bio</span>' : "–") + "</td>" +
+            '<td class="col-store">' + storeCellHtml + "</td>" +
             '<td style="white-space:nowrap;">' + esc(fmtEur(item.price)) + "</td>" +
             '<td style="white-space:nowrap;">' + esc(fmtUnitPrice(item)) + "</td>" +
-            '<td class="action-cell">' +
-              '<button type="button" class="edit-btn" data-edit="' + idx + '">Bearbeiten</button>' +
-              '<button type="button" class="danger" data-del="' + idx + '">Löschen</button>' +
-            "</td>" +
+            '<td class="col-action"><div class="action-group">' +
+              '<button type="button" class="icon-btn select-btn" data-select="' + idx + '" title="Auswahl – Artikel mit heutigem Datum in Block 1 übernehmen" aria-label="Auswahl">⤵</button>' +
+              '<button type="button" class="icon-btn edit-btn" data-edit="' + idx + '" title="Bearbeiten" aria-label="Bearbeiten">✎</button>' +
+              '<button type="button" class="icon-btn danger" data-del="' + idx + '" title="Löschen" aria-label="Löschen">🗑</button>' +
+            "</div></td>" +
             "</tr>";
         }).join("");
+      }
+
+      function saveAndRender() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+          localStorage.setItem(CATALOG_KEY, JSON.stringify(catalog));
+          localStorage.setItem(STORE_LINKS_KEY, JSON.stringify(storeLinks));
+        } catch (err) {
+          showStatus("err", "Speichern fehlgeschlagen: " + err.message);
+        }
+
+        refreshSuggestions();
+        updateBlock2();
+        renderTableOnly();
+      }
+
+      function applyEntryToForm(item) {
+        if (!item) return;
+        var code = String(item.ean || "").trim();
+        var st = String(item.store || "").trim();
+        var urlForPair = getEntryUrl(item);
+
+        eanEl.value = code;
+        dateEl.value = getToday();
+        storeEl.value = st;
+        priceEl.value = "";
+        productEl.value = String(item.productName || "").trim();
+        brandEl.value = String(item.brand || "").trim();
+        countAmountEl.value = String(Number(parsePackCount(item.packCount))).replace(".", ",");
+        amountEl.value = (item.amount !== null && item.amount !== undefined && !isNaN(Number(item.amount)))
+          ? String(Number(item.amount)).replace(".", ",")
+          : "";
+        unitEl.value = normUnit(item.unit);
+        bioEl.checked = Boolean(item.bio);
+        productUrlEl.value = urlForPair;
+        lastAutoFilledUrl = urlForPair;
+
+        var isNumericEan = /^\d{8,14}$/.test(code);
+        linkOff.href = isNumericEan
+          ? "https://world.openfoodfacts.org/product/" + encodeURIComponent(code)
+          : "https://world.openfoodfacts.org/";
+
+        updateBlock2();
+        renderTableOnly();
+        showStatus("ok", "Artikel '" + (item.productName || code) + "' mit heutigem Datum in Block 1 übernommen.");
+        priceEl.focus();
       }
 
       function commitRowEdit(idx) {
@@ -1059,6 +1729,8 @@
         var newBio = Boolean(tr.querySelector('[data-edit-field="bio"]').checked);
         var newStore = tr.querySelector('[data-edit-field="store"]').value.trim();
         var newPrice = parseNum(tr.querySelector('[data-edit-field="price"]').value);
+        var urlInputEl = tr.querySelector('[data-edit-field="productUrl"]');
+        var newUrl = urlInputEl ? sanitizeUrl(urlInputEl.value) : "";
 
         if (!newEan || !newStore || newPrice === null || newPrice < 0) {
           showStatus("err", "Bitte EAN / ID, Anbieter und einen gültigen Preis angeben.");
@@ -1075,7 +1747,8 @@
           packCount: newPackCount,
           amount: newAmount,
           unit: newUnit,
-          bio: newBio
+          bio: newBio,
+          productUrl: newUrl
         };
 
         entries[idx] = updated;
@@ -1115,15 +1788,24 @@
           commitRowEdit(idx);
         } else if (e.key === "Escape") {
           editingIndex = null;
-          saveAndRender();
+          renderTableOnly();
         }
       });
 
       tbody.addEventListener("click", function (e) {
+        var selectBtn = e.target.closest("button[data-select]");
+        if (selectBtn) {
+          var selIdx = Number(selectBtn.getAttribute("data-select"));
+          if (!isNaN(selIdx) && entries[selIdx]) {
+            applyEntryToForm(entries[selIdx]);
+          }
+          return;
+        }
+
         var editBtn = e.target.closest("button[data-edit]");
         if (editBtn) {
           editingIndex = Number(editBtn.getAttribute("data-edit"));
-          saveAndRender();
+          renderTableOnly();
           var firstInput = tbody.querySelector('tr[data-edit-row="' + editingIndex + '"] input, tr[data-edit-row="' + editingIndex + '"] select');
           if (firstInput) firstInput.focus();
           return;
@@ -1138,7 +1820,7 @@
         var cancelBtn = e.target.closest("button[data-cancel]");
         if (cancelBtn) {
           editingIndex = null;
-          saveAndRender();
+          renderTableOnly();
           return;
         }
 
@@ -1161,7 +1843,10 @@
           ? "https://world.openfoodfacts.org/product/" + encodeURIComponent(code)
           : "https://world.openfoodfacts.org/";
 
-        if (!code || !catalog[code]) return;
+        if (!code || !catalog[code]) {
+          syncUrlFieldForEanAndStore();
+          return;
+        }
         var c = catalog[code];
         if (!productEl.value && c.productName) productEl.value = c.productName;
         if (!brandEl.value && c.brand) brandEl.value = c.brand;
@@ -1173,7 +1858,10 @@
         }
         if (!unitEl.value && c.unit) unitEl.value = normUnit(c.unit);
         if (typeof c.bio === "boolean") bioEl.checked = c.bio;
+
+        syncUrlFieldForEanAndStore();
         updateBlock2();
+        renderTableOnly();
         showStatus("ok", "Gespeicherte Daten zu ID/EAN " + code + " übernommen.");
       }
 
@@ -1188,8 +1876,11 @@
         amountEl.value = "";
         unitEl.value = "";
         bioEl.checked = false;
+        productUrlEl.value = "";
+        lastAutoFilledUrl = "";
         linkOff.href = "https://world.openfoodfacts.org/";
         updateBlock2();
+        renderTableOnly();
       }
 
       eanEl.addEventListener("input", applyCatalog);
@@ -1212,10 +1903,21 @@
         var amount = parseNum(amountEl.value);
         var unit = normUnit(unitEl.value);
         var bio = Boolean(bioEl.checked);
+        var rawUrl = productUrlEl.value.trim();
+        var cleanUrl = sanitizeUrl(rawUrl);
 
         if (!ean || !store || price === null || price < 0) {
           showStatus("err", "Bitte EAN / ID, Anbieter und einen gültigen Preis ausfüllen.");
           return;
+        }
+
+        if (rawUrl && !cleanUrl) {
+          showStatus("err", "Bitte einen gültigen Produktlink mit http:// oder https:// angeben (oder leer lassen).");
+          return;
+        }
+
+        if (!cleanUrl) {
+          cleanUrl = getStoreLink(ean, store);
         }
 
         var newItem = {
@@ -1228,7 +1930,8 @@
           packCount: packCount,
           amount: amount,
           unit: unit,
-          bio: bio
+          bio: bio,
+          productUrl: cleanUrl
         };
 
         entries.unshift(newItem);
@@ -1361,6 +2064,7 @@
 
         var hasCountCol = headers.indexOf("anzahl") !== -1 || headers.indexOf("packcount") !== -1 || headers.indexOf("count") !== -1;
         var hasBioCol = headers.indexOf("bio") !== -1;
+        var hasUrlCol = findCol(["produktlink", "produkt-link", "producturl", "url", "link"], -1) !== -1;
 
         var idxDate = findCol(["datum", "date"], 0);
         var idxEan = findCol(["ean-code", "ean / id", "ean", "id", "barcode"], 1);
@@ -1372,6 +2076,7 @@
         var idxBio = hasBioCol ? findCol(["bio"], -1) : -1;
         var idxStore = findCol(["anbieter", "markt", "store"], (hasCountCol ? 6 : 5) + (hasBioCol ? 1 : 0));
         var idxPrice = findCol(["preis_eur", "preis", "price"], (hasCountCol ? 7 : 6) + (hasBioCol ? 1 : 0));
+        var idxUrl = hasUrlCol ? findCol(["produktlink", "produkt-link", "producturl", "url", "link"], -1) : -1;
 
         var imported = [];
         for (var r = 1; r < lines.length; r++) {
@@ -1383,6 +2088,7 @@
 
           var bioRaw = idxBio !== -1 ? String(row[idxBio] || "").trim().toLowerCase() : "";
           var isBio = (bioRaw === "ja" || bioRaw === "true" || bioRaw === "1" || bioRaw === "bio");
+          var rowUrl = idxUrl !== -1 ? sanitizeUrl(row[idxUrl]) : "";
 
           var item = {
             date: String(row[idxDate] || "").trim() || getToday(),
@@ -1394,7 +2100,8 @@
             unit: normUnit(row[idxUnit]),
             bio: isBio,
             store: store,
-            price: price
+            price: price,
+            productUrl: rowUrl
           };
           imported.push(item);
           updateCatalogFromEntry(item);
@@ -1439,11 +2146,7 @@
         reader.readAsText(file, "UTF-8");
       });
 
-      document.getElementById("btn-export").addEventListener("click", function () {
-        if (!entries.length) {
-          alert("Keine Einträge zum Exportieren vorhanden.");
-          return;
-        }
+      function buildCsvContent() {
         var header = [
           "Datum",
           "EAN-Code",
@@ -1455,12 +2158,14 @@
           "Bio",
           "Anbieter",
           "Preis_EUR",
-          "Grundpreis_EUR"
+          "Grundpreis_EUR",
+          "Produktlink"
         ];
         var rows = entries.map(function (it) {
           var unitClean = normUnit(it.unit);
           var countClean = parsePackCount(it.packCount);
           var up = calcUnitPrice(it.price, countClean, it.amount, unitClean);
+          var urlClean = getEntryUrl(it);
           return [
             it.date,
             '"' + String(it.ean || "").replace(/"/g, '""') + '"',
@@ -1474,18 +2179,70 @@
             it.bio ? "Ja" : "Nein",
             '"' + String(it.store || "").replace(/"/g, '""') + '"',
             Number(it.price || 0).toFixed(2).replace(".", ","),
-            up !== null ? Number(up).toFixed(2).replace(".", ",") : ""
+            up !== null ? Number(up).toFixed(2).replace(".", ",") : "",
+            '"' + String(urlClean || "").replace(/"/g, '""') + '"'
           ].join(";");
         });
 
-        var csv = "\uFEFF" + [header.join(";")].concat(rows).join("\n");
+        return "\uFEFF" + [header.join(";")].concat(rows).join("\n");
+      }
+
+      function sanitizeCsvFilename(rawName, fallbackName) {
+        var cleaned = String(rawName || "").trim().replace(/[\\/:*?"<>|]+/g, "_");
+        if (!cleaned) cleaned = fallbackName;
+        if (!/\.csv$/i.test(cleaned)) cleaned += ".csv";
+        return cleaned;
+      }
+
+      document.getElementById("btn-export").addEventListener("click", async function () {
+        if (!entries.length) {
+          alert("Keine Einträge zum Exportieren vorhanden.");
+          return;
+        }
+
+        var defaultName = getDefaultExportName();
+        var csv = buildCsvContent();
         var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+
+        if (typeof window.showSaveFilePicker === "function") {
+          try {
+            var handle = await window.showSaveFilePicker({
+              suggestedName: defaultName,
+              types: [{
+                description: "CSV-Datei",
+                accept: { "text/csv": [".csv"] }
+              }]
+            });
+            var writable = await handle.createWritable();
+            await writable.write(blob);
+            await writable.close();
+            showStatus("ok", "Liste als '" + handle.name + "' gespeichert.");
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") {
+              showStatus("ok", "Export abgebrochen.");
+              return;
+            }
+          }
+        }
+
+        var chosenName = prompt(
+          "Speicherort im Browser-Download wählen. Dateiname:",
+          defaultName
+        );
+        if (chosenName === null) {
+          showStatus("ok", "Export abgebrochen.");
+          return;
+        }
+
+        var fileName = sanitizeCsvFilename(chosenName, defaultName);
         var url = URL.createObjectURL(blob);
         var a = document.createElement("a");
         a.href = url;
-        a.download = "einkaeufe_" + getToday() + ".csv";
+        a.download = fileName;
         a.click();
         URL.revokeObjectURL(url);
+        showStatus("ok", "Liste als '" + fileName + "' exportiert.");
       });
 
       document.getElementById("btn-clear").addEventListener("click", function () {
