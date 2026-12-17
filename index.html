@@ -1112,13 +1112,82 @@
       gap: 10px;
       margin-bottom: 10px;
     }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.48);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      display: grid;
+      gap: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.08rem;
+      color: #0f172a;
+    }
+
+    .modal-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #334155;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    button.choice-merge {
+      background: var(--secondary);
+      color: #ffffff;
+      border-color: var(--secondary);
+    }
+
+    button.choice-merge:hover {
+      background: #115e59;
+      border-color: #115e59;
+    }
+
+    button.choice-replace {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fca5a5;
+    }
+
+    button.choice-replace:hover {
+      background: #fee2e2;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="top-banner">
       <h1>Supermarkt Preisübersicht</h1>
-      <span class="version-badge">Version 2.56</span>
+      <span class="version-badge">Version 2.57</span>
     </header>
 
     <div id="status-box"></div>
@@ -1486,6 +1555,18 @@
             <tr><td colspan="15" class="empty">Noch keine Einträge vorhanden.</td></tr>
           </tbody>
         </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="import-choice-modal" role="dialog" aria-modal="true" aria-labelledby="import-choice-title">
+    <div class="modal-card">
+      <h3 class="modal-title" id="import-choice-title">CSV-Liste importieren</h3>
+      <p class="modal-desc" id="import-choice-desc"></p>
+      <div class="modal-actions">
+        <button type="button" id="btn-import-cancel">Abbrechen</button>
+        <button type="button" class="choice-replace" id="btn-import-replace">Liste ersetzen</button>
+        <button type="button" class="choice-merge" id="btn-import-merge">Liste ergänzen</button>
       </div>
     </div>
   </div>
@@ -1945,6 +2026,12 @@
       var chartContainerEl = document.getElementById("unit-price-chart-container");
       var chartHoverInfoEl = document.getElementById("chart-hover-info");
 
+      var importChoiceModal = document.getElementById("import-choice-modal");
+      var importChoiceDesc = document.getElementById("import-choice-desc");
+      var btnImportCancel = document.getElementById("btn-import-cancel");
+      var btnImportReplace = document.getElementById("btn-import-replace");
+      var btnImportMerge = document.getElementById("btn-import-merge");
+
       var colDropdownWrap = document.getElementById("col-dropdown-wrap");
       var btnColDropdown = document.getElementById("btn-col-dropdown");
       var colDropdownMenu = document.getElementById("col-dropdown-menu");
@@ -1986,6 +2073,43 @@
       var hiddenChartStores = {};
       var eanSuggestionItems = [];
       var eanActiveSuggestionIdx = -1;
+      var pendingImportResolver = null;
+
+      function askImportMode(importedCount, localCount) {
+        return new Promise(function (resolve) {
+          pendingImportResolver = resolve;
+          importChoiceDesc.textContent =
+            importedCount + " Einträge aus der CSV erkannt (aktuell lokal: " + localCount + " Einträge). " +
+            "Möchtest du nur fehlende Einträge ergänzen oder die aktuelle Liste komplett ersetzen?";
+          importChoiceModal.classList.add("open");
+          btnImportMerge.focus();
+        });
+      }
+
+      function resolveImportChoice(choice) {
+        importChoiceModal.classList.remove("open");
+        var resolver = pendingImportResolver;
+        pendingImportResolver = null;
+        if (resolver) resolver(choice);
+      }
+
+      btnImportMerge.addEventListener("click", function () {
+        resolveImportChoice("merge");
+      });
+
+      btnImportReplace.addEventListener("click", function () {
+        resolveImportChoice("replace");
+      });
+
+      btnImportCancel.addEventListener("click", function () {
+        resolveImportChoice("cancel");
+      });
+
+      importChoiceModal.addEventListener("click", function (e) {
+        if (e.target === importChoiceModal) {
+          resolveImportChoice("cancel");
+        }
+      });
 
       function getToday() {
         var now = new Date();
@@ -2203,6 +2327,10 @@
 
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
+          if (importChoiceModal.classList.contains("open")) {
+            resolveImportChoice("cancel");
+            return;
+          }
           if (colDropdownMenu.classList.contains("open")) {
             closeColDropdown();
           }
@@ -4539,7 +4667,7 @@
         return { addedCount: added.length, skippedCount: skipped };
       }
 
-      function importCsvText(text) {
+      async function importCsvText(text) {
         var res = parsePriceEntriesFromCsvText(text);
         if (res.error) {
           showStatus("err", res.error);
@@ -4548,12 +4676,12 @@
 
         var imported = res.items;
         if (entries.length > 0) {
-          var replaceList = confirm(
-            imported.length + " Einträge gefunden.\n\n" +
-            "OK = Aktuelle Liste ersetzen\n" +
-            "Abbrechen = Nur fehlende Einträge ergänzen (lokale bleiben unverändert)"
-          );
-          if (!replaceList) {
+          var choice = await askImportMode(imported.length, entries.length);
+          if (choice === "cancel") {
+            showStatus("ok", "Import abgebrochen.");
+            return;
+          }
+          if (choice === "merge") {
             var merged = mergeMissingEntries(imported, "CSV-Datei", res.fallbackDateCount);
             if (merged.addedCount === 0) {
               showStatus("ok", "Keine neuen Einträge ergänzt – alle " + merged.skippedCount + " Einträge sind bereits lokal vorhanden.");
