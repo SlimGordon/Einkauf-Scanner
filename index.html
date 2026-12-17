@@ -19,6 +19,7 @@
     }
 
     * { box-sizing: border-box; }
+
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
@@ -100,9 +101,9 @@
     .card-header {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
@@ -112,7 +113,52 @@
       font-size: 0.84rem;
       color: var(--secondary);
       font-weight: 600;
-      margin-top: 4px;
+    }
+
+    .compare-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 10px;
+      padding: 9px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    .compare-bio-switch {
+      display: inline-flex;
+      align-items: center;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 2px;
+    }
+
+    .compare-bio-btn {
+      border: none;
+      background: transparent;
+      color: #334155;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .compare-bio-btn:hover {
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .compare-bio-btn.active {
+      background: #ffffff;
+      color: var(--secondary);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
     }
 
     .cat-meta-bar {
@@ -186,12 +232,110 @@
       font-size: 0.82rem;
     }
 
-    a.btn-link.lookup {
-      background: #f0fdfa;
+    .label-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      width: 100%;
+    }
+
+    a.off-top-link {
+      font-size: 0.78rem;
+      font-weight: 600;
       color: var(--secondary);
-      border-color: #99f6e4;
-      padding: 9px 12px;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(15, 118, 110, 0.55);
+      padding-bottom: 1px;
       white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    a.off-top-link:hover {
+      color: #115e59;
+      border-bottom-style: solid;
+    }
+
+    .ean-field-wrap {
+      position: relative;
+    }
+
+    .ean-suggest-menu {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      z-index: 50;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .ean-suggest-menu.open {
+      display: block;
+    }
+
+    .ean-suggest-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.84rem;
+    }
+
+    .ean-suggest-item:last-child {
+      border-bottom: none;
+    }
+
+    .ean-suggest-item:hover,
+    .ean-suggest-item.active {
+      background: #eff6ff;
+    }
+
+    .ean-suggest-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    .ean-suggest-meta {
+      color: #475569;
+      font-size: 0.78rem;
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    a.open-url-top-btn {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--secondary);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(15, 118, 110, 0.55);
+      padding-bottom: 1px;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    a.open-url-top-btn:hover {
+      color: #115e59;
+      border-bottom-style: solid;
+    }
+
+    a.open-url-top-btn.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+      color: var(--muted);
+      border-bottom-color: transparent;
     }
 
     a.store-link {
@@ -332,7 +476,7 @@
 
     .form-row-bottom {
       display: grid;
-      grid-template-columns: minmax(160px, 1.35fr) minmax(140px, 1.15fr) minmax(90px, 0.7fr) minmax(105px, 0.75fr) minmax(115px, 0.85fr) auto;
+      grid-template-columns: minmax(160px, 1.35fr) minmax(135px, 1.1fr) minmax(85px, 0.65fr) minmax(100px, 0.75fr) minmax(110px, 0.8fr) auto;
       gap: 12px;
       align-items: end;
     }
@@ -354,8 +498,6 @@
         grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       }
     }
-
-    .ean-row { display: flex; gap: 6px; }
 
     label {
       display: flex;
@@ -417,23 +559,66 @@
       border-radius: 999px;
     }
 
-    .stats-rows {
+    .compare-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .compare-group {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 13px;
       display: grid;
       gap: 10px;
-      margin-top: 12px;
+    }
+
+    .compare-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .compare-group-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .compare-group-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--secondary);
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(2, minmax(120px, 1fr));
+      gap: 9px;
+    }
+
+    @media (min-width: 1120px) {
+      .summary-grid {
+        grid-template-columns: repeat(4, minmax(115px, 1fr));
+      }
     }
 
     .stat-box {
-      background: #f9fafb;
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
@@ -480,14 +665,14 @@
     }
 
     .stat-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       font-weight: 600;
       margin-bottom: 3px;
     }
 
     .stat-value {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--text);
     }
@@ -499,40 +684,83 @@
       text-align: center;
     }
 
-    .column-toggles {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 7px 10px;
-      margin-bottom: 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 7px;
-      font-size: 0.8rem;
+    .col-dropdown-wrap {
+      position: relative;
+      display: inline-block;
     }
 
-    .column-toggles-label {
-      color: var(--muted);
-      font-weight: 600;
-      margin-right: 4px;
-    }
-
-    .col-chip {
-      padding: 3px 9px;
-      font-size: 0.78rem;
-      border-radius: 999px;
+    .col-dropdown-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 40;
+      min-width: 215px;
+      background: #ffffff;
       border: 1px solid #cbd5e1;
-      background: #fff;
-      color: #475569;
-      font-weight: 500;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+      padding: 10px;
     }
 
-    .col-chip.col-chip-on {
-      background: #f0fdfa;
-      border-color: #5eead4;
-      color: #0f766e;
-      font-weight: 600;
+    .col-dropdown-menu.open {
+      display: block;
+    }
+
+    .col-dropdown-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #475569;
+      padding: 2px 4px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .col-dropdown-list {
+      display: grid;
+      gap: 3px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .col-check-item {
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #1f2937;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .col-check-item:hover {
+      background: #f1f5f9;
+    }
+
+    .col-check-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      margin: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .col-dropdown-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .col-dropdown-footer button {
+      padding: 4px 10px;
+      font-size: 0.78rem;
     }
 
     .table-wrap {
@@ -683,7 +911,7 @@
   <div class="container">
     <header class="top-banner">
       <h1>Supermarkt Preisübersicht</h1>
-      <span class="version-badge">Version 2.38</span>
+      <span class="version-badge">Version 2.44</span>
     </header>
 
     <div id="status-box"></div>
@@ -706,13 +934,14 @@
 
       <div class="form-rows">
         <div class="form-row-top">
-          <label>
-            EAN-Code / eigene Artikel-ID *
-            <div class="ean-row">
-              <input type="text" id="ean" inputmode="text" placeholder="z. B. 4001234567890 oder AEPFEL_Frischetheke" />
-              <a id="link-off" class="btn-link lookup" href="https://world.openfoodfacts.org/" target="_blank" rel="noopener noreferrer">OFF-Suche</a>
+          <div class="ean-field-wrap" id="ean-field-wrap">
+            <div class="label-row-top" style="margin-bottom: 5px;">
+              <span style="font-size: 0.87rem; font-weight: 600;">EAN-Code / ID *</span>
+              <a id="link-off" class="off-top-link" href="https://world.openfoodfacts.org/" target="_blank" rel="noopener noreferrer">OpenFoodFacts ↗</a>
             </div>
-          </label>
+            <input type="text" id="ean" autocomplete="off" inputmode="text" aria-label="EAN-Code / ID" placeholder="z. B. 4001234567890" />
+            <div class="ean-suggest-menu" id="ean-suggest-menu" role="listbox" aria-label="Bekannte EAN-Codes und IDs"></div>
+          </div>
 
           <label>
             Datum *
@@ -807,79 +1036,87 @@
         </div>
 
         <div class="form-row-link">
-          <label>
-            Produktseite-Link für diesen Anbieter (optional – wird pro EAN/ID + Anbieter gemerkt)
+          <div>
+            <div class="label-row-top" style="margin-bottom: 5px;">
+              <label for="product-url" style="margin: 0;">Produktseite-Link für diesen Anbieter</label>
+              <a id="btn-open-product-url" class="open-url-top-btn disabled" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" title="Produktseite in neuem Tab öffnen">↗ Öffnen</a>
+            </div>
             <input type="url" id="product-url" inputmode="url" placeholder="z. B. https://www.aldi-sued.de/..." />
-          </label>
+          </div>
         </div>
       </div>
 
       <div class="form-actions">
         <button type="button" id="btn-submit" class="primary">Eintrag hinzufügen</button>
-        <button type="button" id="btn-reset-entry" class="secondary-clear">Eintrag zurücksetzen</button>
+        <button type="button" id="btn-reset-entry" class="secondary-clear">Felder leeren</button>
       </div>
     </div>
 
     <div class="card">
-      <h2>Grundpreis & Einzelpreis-Statistik</h2>
-      <div class="filter-info" id="active-filter-info">Filter: Alle Einträge</div>
-      <div class="stats-rows">
-        <div class="summary-grid">
-          <div class="stat-box highlight" id="box-live-unit-price">
-            <div class="stat-label">Grundpreis aktueller Eintrag</div>
-            <div class="stat-value" id="live-unit-price">–</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Min-Grundpreis</div>
-            <div class="stat-value" id="unit-min">–</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Durchschnitt Grundpreis</div>
-            <div class="stat-value" id="unit-avg">–</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Max-Grundpreis</div>
-            <div class="stat-value" id="unit-max">–</div>
-          </div>
+      <div class="card-header">
+        <h2>Preisvergleich</h2>
+        <div class="compare-bio-switch" role="group" aria-label="Bio-Filter nur für Preisvergleich">
+          <button type="button" class="compare-bio-btn active" data-compare-bio="" aria-pressed="true">Alle</button>
+          <button type="button" class="compare-bio-btn" data-compare-bio="bio" aria-pressed="false">Bio</button>
+          <button type="button" class="compare-bio-btn" data-compare-bio="nonbio" aria-pressed="false">Kein Bio</button>
         </div>
+      </div>
 
-        <div class="summary-grid">
-          <div class="stat-box highlight" id="box-live-single-price">
-            <div class="stat-label">Aktuell eingetragener Einzelpreis</div>
-            <div class="stat-value" id="live-single-price">–</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Min-Einzelpreis</div>
-            <div class="stat-value" id="single-min">–</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Durchschnitt Einzelpreis</div>
-            <div class="stat-value" id="single-avg">–</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Max-Einzelpreis</div>
-            <div class="stat-value" id="single-max">–</div>
-          </div>
-        </div>
+      <div class="compare-toolbar">
+        <div class="filter-info" id="active-filter-info">Filter: Alle Einträge</div>
+        <button type="button" id="btn-reset-all-filters" class="small-btn" style="display:none;">Filter zurücksetzen</button>
+      </div>
 
-        <div class="summary-grid">
-          <div class="stat-box">
-            <div class="stat-label">Ø Einzelpreis Bio</div>
-            <div class="stat-value" id="bio-single-avg">–</div>
+      <div class="compare-groups">
+        <section class="compare-group" aria-label="Grundpreis">
+          <div class="compare-group-head">
+            <h3 class="compare-group-title">Grundpreis</h3>
+            <span class="compare-group-tag">pro Einheit</span>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">Ø Einzelpreis Nicht-Bio</div>
-            <div class="stat-value" id="nonbio-single-avg">–</div>
+          <div class="summary-grid">
+            <div class="stat-box highlight" id="box-live-unit-price">
+              <div class="stat-label">Aktueller Eintrag</div>
+              <div class="stat-value" id="live-unit-price">–</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Min-Grundpreis</div>
+              <div class="stat-value" id="unit-min">–</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Ø Grundpreis</div>
+              <div class="stat-value" id="unit-avg">–</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Max-Grundpreis</div>
+              <div class="stat-value" id="unit-max">–</div>
+            </div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">Ø Grundpreis Bio</div>
-            <div class="stat-value" id="bio-unit-avg">–</div>
+        </section>
+
+        <section class="compare-group" aria-label="Einzelpreis">
+          <div class="compare-group-head">
+            <h3 class="compare-group-title">Einzelpreis</h3>
+            <span class="compare-group-tag">pro Packung</span>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">Ø Grundpreis Nicht-Bio</div>
-            <div class="stat-value" id="nonbio-unit-avg">–</div>
+          <div class="summary-grid">
+            <div class="stat-box highlight" id="box-live-single-price">
+              <div class="stat-label">Aktueller Eintrag</div>
+              <div class="stat-value" id="live-single-price">–</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Min-Einzelpreis</div>
+              <div class="stat-value" id="single-min">–</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Ø Einzelpreis</div>
+              <div class="stat-value" id="single-avg">–</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Max-Einzelpreis</div>
+              <div class="stat-value" id="single-max">–</div>
+            </div>
           </div>
-        </div>
+        </section>
       </div>
     </div>
 
@@ -889,23 +1126,44 @@
           <h2>Erfasste Artikel (<span id="shown-count">0</span> / <span id="total-count">0</span>)</h2>
           <div class="filter-info" id="table-filter-info">Anzeige: Alle Einträge</div>
         </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
           <input type="file" id="csv-file-input" accept=".csv,text/csv" style="display:none;" />
           <button type="button" id="btn-toggle-col-filters" class="list-action">Spaltenfilter einblenden</button>
           <button type="button" id="btn-reset-col-filters" class="list-action" style="display:none;">Spaltenfilter zurücksetzen</button>
+
+          <div class="col-dropdown-wrap" id="col-dropdown-wrap">
+            <button type="button" id="btn-col-dropdown" class="list-action" aria-expanded="false" aria-controls="col-dropdown-menu">
+              Spalten ▾
+            </button>
+            <div class="col-dropdown-menu" id="col-dropdown-menu" role="menu" aria-label="Sichtbare Spalten wählen">
+              <div class="col-dropdown-title">Angezeigte Spalten</div>
+              <div class="col-dropdown-list">
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="date" /><span>Datum</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="ean" /><span>EAN / ID</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="productName" /><span>Produkt</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="brand" /><span>Hersteller</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="packCount" /><span>Anzahl</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="amount" /><span>Menge</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="unit" /><span>Einheit</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="bio" /><span>Bio</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="catDetail" /><span>Produktart</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="catGroup" /><span>Warengruppe</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="catMain" /><span>Hauptgruppe</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="store" /><span>Anbieter</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="price" /><span>Preis (€)</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="unitPrice" /><span>Grundpreis</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="action" /><span>Aktion</span></label>
+              </div>
+              <div class="col-dropdown-footer">
+                <button type="button" id="btn-cols-default">Standard</button>
+              </div>
+            </div>
+          </div>
+
           <button type="button" id="btn-import" class="list-action">Liste importieren</button>
           <button type="button" id="btn-export" class="list-action">Liste exportieren</button>
           <button type="button" id="btn-clear" class="danger list-action-danger">Liste leeren</button>
         </div>
-      </div>
-
-      <div class="column-toggles" id="column-toggles">
-        <span class="column-toggles-label">Zusatzspalten:</span>
-        <button type="button" class="col-chip" data-toggle-col="ean">EAN / ID</button>
-        <button type="button" class="col-chip" data-toggle-col="brand">Hersteller</button>
-        <button type="button" class="col-chip" data-toggle-col="packCount">Anzahl</button>
-        <button type="button" class="col-chip" data-toggle-col="catGroup">Warengruppe</button>
-        <button type="button" class="col-chip" data-toggle-col="catMain">Hauptgruppe</button>
       </div>
 
       <div class="table-wrap">
@@ -1006,7 +1264,6 @@
 
   <script>
     (function () {
-      // Optional: Standard-URL für kategorien.csv (z. B. https://raw.githubusercontent.com/<user>/<repo>/<branch>/kategorien.csv oder "./kategorien.csv")
       var DEFAULT_CATEGORIES_URL = "./kategorien.csv";
 
       var STORAGE_KEY = "einkauf_eintraege_clean_v1";
@@ -1016,15 +1273,25 @@
       var CATEGORIES_URL_KEY = "einkauf_kategorien_url_v1";
       var VISIBLE_COLS_KEY = "einkauf_sichtbare_spalten_v1";
 
-      var DEFAULT_STORES = ["Aldi", "Lidl", "Rewe", "Edeka", "Kaufland", "Netto", "dm", "Rossmann"];
+      var DEFAULT_STORES = ["Aldi", "Lidl", "REWE", "Edeka", "Kaufland", "Netto", "dm", "Rossmann"];
       var ALLOWED_UNITS = ["kg", "l", "St.", "Paar", "Bund", "Blatt"];
 
       var DEFAULT_VISIBLE_OPTIONAL_COLS = {
+        date: true,
         ean: false,
+        productName: true,
         brand: true,
         packCount: true,
+        amount: true,
+        unit: true,
+        bio: true,
+        catDetail: true,
         catGroup: false,
-        catMain: false
+        catMain: false,
+        store: true,
+        price: true,
+        unitPrice: true,
+        action: true
       };
 
       var visibleOptionalCols = Object.assign({}, DEFAULT_VISIBLE_OPTIONAL_COLS);
@@ -1043,7 +1310,9 @@
       } catch (_) {}
 
       var statusBox = document.getElementById("status-box");
+      var eanFieldWrap = document.getElementById("ean-field-wrap");
       var eanEl = document.getElementById("ean");
+      var eanSuggestMenu = document.getElementById("ean-suggest-menu");
       var dateEl = document.getElementById("date");
       var storeEl = document.getElementById("store");
       var priceEl = document.getElementById("price");
@@ -1053,6 +1322,8 @@
       var amountEl = document.getElementById("amount");
       var unitEl = document.getElementById("unit");
       var bioEl = document.getElementById("is-bio");
+      var btnResetAllFilters = document.getElementById("btn-reset-all-filters");
+      var compareBioButtons = document.querySelectorAll(".compare-bio-btn[data-compare-bio]");
       var catDetailEl = document.getElementById("cat-detail");
       var catGroupEl = document.getElementById("cat-group");
       var catMainEl = document.getElementById("cat-main");
@@ -1060,6 +1331,7 @@
       var catStatusEl = document.getElementById("cat-status");
       var catFileInput = document.getElementById("cat-file-input");
       var productUrlEl = document.getElementById("product-url");
+      var btnOpenProductUrl = document.getElementById("btn-open-product-url");
       var linkOff = document.getElementById("link-off");
       var tbody = document.getElementById("entries-body");
       var shownCountEl = document.getElementById("shown-count");
@@ -1069,6 +1341,11 @@
       var tableFilterRowEl = document.getElementById("table-filter-row");
       var btnToggleColFilters = document.getElementById("btn-toggle-col-filters");
       var btnResetColFilters = document.getElementById("btn-reset-col-filters");
+
+      var colDropdownWrap = document.getElementById("col-dropdown-wrap");
+      var btnColDropdown = document.getElementById("btn-col-dropdown");
+      var colDropdownMenu = document.getElementById("col-dropdown-menu");
+      var btnColsDefault = document.getElementById("btn-cols-default");
 
       var colFilterSelects = {
         date: document.getElementById("col-filter-date"),
@@ -1098,15 +1375,76 @@
       var singleAvgEl = document.getElementById("single-avg");
       var singleMaxEl = document.getElementById("single-max");
 
-      var bioSingleAvgEl = document.getElementById("bio-single-avg");
-      var nonbioSingleAvgEl = document.getElementById("nonbio-single-avg");
-      var bioUnitAvgEl = document.getElementById("bio-unit-avg");
-      var nonbioUnitAvgEl = document.getElementById("nonbio-unit-avg");
-
       var editingIndex = null;
       var sortState = { col: null, dir: "asc" };
       var lastAutoFilledUrl = "";
       var colFiltersExpanded = false;
+      var compareBioMode = "";
+      var eanSuggestionItems = [];
+      var eanActiveSuggestionIdx = -1;
+
+      function getToday() {
+        var now = new Date();
+        return now.getFullYear() + "-" +
+          String(now.getMonth() + 1).padStart(2, "0") + "-" +
+          String(now.getDate()).padStart(2, "0");
+      }
+
+      function getDefaultExportName() {
+        var now = new Date();
+        var yyyy = now.getFullYear();
+        var mm = String(now.getMonth() + 1).padStart(2, "0");
+        var dd = String(now.getDate()).padStart(2, "0");
+        var hh = String(now.getHours()).padStart(2, "0");
+        var min = String(now.getMinutes()).padStart(2, "0");
+        return "preisliste_" + yyyy + "-" + mm + "-" + dd + "_" + hh + "_" + min + ".csv";
+      }
+
+      dateEl.value = getToday();
+      countAmountEl.value = "1";
+
+      function syncOpenUrlButton() {
+        var clean = sanitizeUrl(productUrlEl.value);
+        if (clean) {
+          btnOpenProductUrl.href = clean;
+          btnOpenProductUrl.classList.remove("disabled");
+          btnOpenProductUrl.setAttribute("aria-disabled", "false");
+          btnOpenProductUrl.title = "Produktseite in neuem Tab öffnen: " + clean;
+        } else {
+          btnOpenProductUrl.href = "#";
+          btnOpenProductUrl.classList.add("disabled");
+          btnOpenProductUrl.setAttribute("aria-disabled", "true");
+          btnOpenProductUrl.title = "Zuerst einen gültigen Link eingeben";
+        }
+      }
+
+      productUrlEl.addEventListener("input", syncOpenUrlButton);
+      productUrlEl.addEventListener("change", syncOpenUrlButton);
+
+      btnOpenProductUrl.addEventListener("click", function (e) {
+        var clean = sanitizeUrl(productUrlEl.value);
+        if (!clean) {
+          e.preventDefault();
+        }
+      });
+
+      function syncCompareBioSwitchUi() {
+        for (var i = 0; i < compareBioButtons.length; i++) {
+          var btn = compareBioButtons[i];
+          var val = btn.getAttribute("data-compare-bio") || "";
+          var isActive = val === compareBioMode;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        }
+      }
+
+      for (var b = 0; b < compareBioButtons.length; b++) {
+        compareBioButtons[b].addEventListener("click", function () {
+          compareBioMode = this.getAttribute("data-compare-bio") || "";
+          syncCompareBioSwitchUi();
+          updatePriceComparison();
+        });
+      }
 
       function isColVisible(col) {
         if (Object.prototype.hasOwnProperty.call(visibleOptionalCols, col)) {
@@ -1124,18 +1462,100 @@
         return count;
       }
 
-      function applyColumnVisibilityToTable() {
-        var chips = document.querySelectorAll("[data-toggle-col]");
-        for (var i = 0; i < chips.length; i++) {
-          var col = chips[i].getAttribute("data-toggle-col");
-          chips[i].classList.toggle("col-chip-on", isColVisible(col));
+      function syncColumnDropdownUi() {
+        var checkboxes = colDropdownMenu.querySelectorAll("input[data-toggle-col]");
+        var modified = false;
+        for (var i = 0; i < checkboxes.length; i++) {
+          var cb = checkboxes[i];
+          var col = cb.getAttribute("data-toggle-col");
+          var checked = isColVisible(col);
+          cb.checked = checked;
+          if (checked !== Boolean(DEFAULT_VISIBLE_OPTIONAL_COLS[col])) {
+            modified = true;
+          }
         }
+        btnColDropdown.classList.toggle("filter-toggle-active", modified || colDropdownMenu.classList.contains("open"));
+      }
 
+      function applyColumnVisibilityToTable() {
+        syncColumnDropdownUi();
         var cells = document.querySelectorAll("table [data-col]");
         for (var j = 0; j < cells.length; j++) {
           var cName = cells[j].getAttribute("data-col");
           cells[j].classList.toggle("col-hidden", !isColVisible(cName));
         }
+      }
+
+      function closeColDropdown() {
+        colDropdownMenu.classList.remove("open");
+        btnColDropdown.setAttribute("aria-expanded", "false");
+        syncColumnDropdownUi();
+      }
+
+      btnColDropdown.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var isOpen = !colDropdownMenu.classList.contains("open");
+        colDropdownMenu.classList.toggle("open", isOpen);
+        btnColDropdown.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        syncColumnDropdownUi();
+      });
+
+      colDropdownMenu.addEventListener("click", function (e) {
+        e.stopPropagation();
+      });
+
+      colDropdownMenu.addEventListener("change", function (e) {
+        var cb = e.target.closest("input[data-toggle-col]");
+        if (!cb) return;
+        var col = cb.getAttribute("data-toggle-col");
+        if (!Object.prototype.hasOwnProperty.call(visibleOptionalCols, col)) return;
+        visibleOptionalCols[col] = Boolean(cb.checked);
+        try {
+          localStorage.setItem(VISIBLE_COLS_KEY, JSON.stringify(visibleOptionalCols));
+        } catch (_) {}
+        renderTableOnly();
+      });
+
+      btnColsDefault.addEventListener("click", function () {
+        visibleOptionalCols = Object.assign({}, DEFAULT_VISIBLE_OPTIONAL_COLS);
+        try {
+          localStorage.setItem(VISIBLE_COLS_KEY, JSON.stringify(visibleOptionalCols));
+        } catch (_) {}
+        renderTableOnly();
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!colDropdownWrap.contains(e.target)) {
+          closeColDropdown();
+        }
+        if (!eanFieldWrap.contains(e.target)) {
+          closeEanSuggestions();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (colDropdownMenu.classList.contains("open")) {
+            closeColDropdown();
+          }
+          if (eanSuggestMenu.classList.contains("open")) {
+            closeEanSuggestions();
+          }
+        }
+      });
+
+      function hasAnyActiveFilter() {
+        var f = getCurrentGeneralFilters();
+        var hasGeneral = Boolean(
+          f.eanFilter || f.productFilter || f.brandFilter ||
+          f.selectedUnit || f.catDetailFilter || f.catGroupFilter ||
+          f.catMainFilter
+        );
+        var hasCol = Object.keys(colFilterSelects).some(function (k) {
+          return Boolean(colFilterSelects[k].value);
+        });
+        var hasCompareBio = Boolean(compareBioMode);
+        return hasGeneral || hasCol || hasCompareBio;
       }
 
       function updateFilterToggleUi() {
@@ -1153,19 +1573,8 @@
         }
         btnToggleColFilters.textContent = label;
         btnResetColFilters.style.display = (colFiltersExpanded || activeCount > 0) ? "inline-flex" : "none";
+        btnResetAllFilters.style.display = hasAnyActiveFilter() ? "inline-flex" : "none";
       }
-
-      document.getElementById("column-toggles").addEventListener("click", function (e) {
-        var chip = e.target.closest("button[data-toggle-col]");
-        if (!chip) return;
-        var col = chip.getAttribute("data-toggle-col");
-        if (!Object.prototype.hasOwnProperty.call(visibleOptionalCols, col)) return;
-        visibleOptionalCols[col] = !visibleOptionalCols[col];
-        try {
-          localStorage.setItem(VISIBLE_COLS_KEY, JSON.stringify(visibleOptionalCols));
-        } catch (_) {}
-        renderTableOnly();
-      });
 
       btnToggleColFilters.addEventListener("click", function () {
         colFiltersExpanded = !colFiltersExpanded;
@@ -1185,24 +1594,6 @@
       window.onerror = function (msg, url, line) {
         showStatus("err", "Skriptfehler (Zeile " + line + "): " + msg);
       };
-
-      function getToday() {
-        var now = new Date();
-        return now.getFullYear() + "-" +
-          String(now.getMonth() + 1).padStart(2, "0") + "-" +
-          String(now.getDate()).padStart(2, "0");
-      }
-
-      function getTodayUnderscore() {
-        var now = new Date();
-        return now.getFullYear() + "_" +
-          String(now.getMonth() + 1).padStart(2, "0") + "_" +
-          String(now.getDate()).padStart(2, "0");
-      }
-
-      function getDefaultExportName() {
-        return "preisliste_" + getTodayUnderscore() + ".csv";
-      }
 
       function sanitizeUrl(rawUrl) {
         var s = String(rawUrl || "").trim();
@@ -1812,6 +2203,12 @@
         return true;
       }
 
+      function matchesCompareBio(item) {
+        if (compareBioMode === "bio") return Boolean(item.bio);
+        if (compareBioMode === "nonbio") return !item.bio;
+        return true;
+      }
+
       function getColumnFilterKey(item, col) {
         if (col === "date") return String(item.date || "").trim();
         if (col === "ean") return String(item.ean || "").trim();
@@ -2010,7 +2407,7 @@
         return parts;
       }
 
-      function updateBlock2() {
+      function updatePriceComparison() {
         var filters = getCurrentGeneralFilters();
         var selectedUnit = filters.selectedUnit;
 
@@ -2019,6 +2416,13 @@
         var amountFilter = parseNum(amountEl.value);
 
         var baseFilterParts = buildGeneralFilterSummaryParts(filters);
+        if (compareBioMode === "bio") {
+          baseFilterParts.push("Vergleich: Bio");
+        } else if (compareBioMode === "nonbio") {
+          baseFilterParts.push("Vergleich: Kein Bio");
+        } else {
+          baseFilterParts.push("Vergleich: Alle");
+        }
 
         var singleExtraParts = [];
         if (hasPackFilter && packFilter !== null) {
@@ -2046,25 +2450,17 @@
 
         var unitPrices = [];
         var singlePrices = [];
-        var bioSinglePrices = [];
-        var nonbioSinglePrices = [];
-        var bioUnitPrices = [];
-        var nonbioUnitPrices = [];
 
         for (var i = 0; i < entries.length; i++) {
           var it = entries[i];
           if (!matchesGeneralFilter(it, filters)) continue;
+          if (!matchesCompareBio(it)) continue;
 
           var itemUnit = normUnit(it.unit);
 
           var itemUp = calcUnitPrice(it.price, it.packCount, it.amount, itemUnit);
           if (itemUp !== null) {
             unitPrices.push(itemUp);
-            if (it.bio) {
-              bioUnitPrices.push(itemUp);
-            } else {
-              nonbioUnitPrices.push(itemUp);
-            }
           }
 
           var itemPack = parsePackCount(it.packCount);
@@ -2076,11 +2472,6 @@
             var itemPrice = parseNum(it.price);
             if (itemPrice !== null) {
               singlePrices.push(itemPrice);
-              if (it.bio) {
-                bioSinglePrices.push(itemPrice);
-              } else {
-                nonbioSinglePrices.push(itemPrice);
-              }
             }
           }
         }
@@ -2097,29 +2488,19 @@
 
         applyPriceHighlight(boxLiveUnitPriceEl, validUnit, uStats);
         applyPriceHighlight(boxLiveSinglePriceEl, validSingle, sStats);
-
-        var bioS = calcStatsFromArray(bioSinglePrices);
-        var nonbioS = calcStatsFromArray(nonbioSinglePrices);
-        bioSingleAvgEl.textContent = fmtEur(bioS.avg);
-        nonbioSingleAvgEl.textContent = fmtEur(nonbioS.avg);
-
-        var bioU = calcStatsFromArray(bioUnitPrices);
-        var nonbioU = calcStatsFromArray(nonbioUnitPrices);
-        bioUnitAvgEl.textContent = fmtEurPerUnit(bioU.avg, selectedUnit);
-        nonbioUnitAvgEl.textContent = fmtEurPerUnit(nonbioU.avg, selectedUnit);
+        updateFilterToggleUi();
       }
 
       function onFilterOrTableChange() {
-        updateBlock2();
+        updatePriceComparison();
         renderTableOnly();
       }
 
-      eanEl.addEventListener("input", onFilterOrTableChange);
       productEl.addEventListener("input", onFilterOrTableChange);
       brandEl.addEventListener("input", onFilterOrTableChange);
-      priceEl.addEventListener("input", updateBlock2);
-      countAmountEl.addEventListener("input", updateBlock2);
-      amountEl.addEventListener("input", updateBlock2);
+      priceEl.addEventListener("input", updatePriceComparison);
+      countAmountEl.addEventListener("input", updatePriceComparison);
+      amountEl.addEventListener("input", updatePriceComparison);
       unitEl.addEventListener("change", onFilterOrTableChange);
 
       function syncUrlFieldForEanAndStore() {
@@ -2134,6 +2515,7 @@
           productUrlEl.value = "";
           lastAutoFilledUrl = "";
         }
+        syncOpenUrlButton();
       }
 
       storeEl.addEventListener("input", syncUrlFieldForEanAndStore);
@@ -2146,6 +2528,25 @@
         });
       });
 
+      function resetAllFilters() {
+        eanEl.value = "";
+        productEl.value = "";
+        brandEl.value = "";
+        unitEl.value = "";
+        catDetailEl.value = "";
+        catGroupEl.value = "";
+        catMainEl.value = "";
+        syncCategorySelects();
+        compareBioMode = "";
+        syncCompareBioSwitchUi();
+        Object.keys(colFilterSelects).forEach(function (k) {
+          colFilterSelects[k].value = "";
+        });
+        editingIndex = null;
+        onFilterOrTableChange();
+        showStatus("ok", "Aktive Filter zurückgesetzt.");
+      }
+
       btnResetColFilters.addEventListener("click", function () {
         Object.keys(colFilterSelects).forEach(function (k) {
           colFilterSelects[k].value = "";
@@ -2153,6 +2554,8 @@
         editingIndex = null;
         renderTableOnly();
       });
+
+      btnResetAllFilters.addEventListener("click", resetAllFilters);
 
       document.querySelector("thead").addEventListener("click", function (e) {
         var th = e.target.closest("th.sortable");
@@ -2187,9 +2590,6 @@
         return String(Number(num)).replace(".", ",");
       }
 
-      dateEl.value = getToday();
-      countAmountEl.value = "1";
-
       var entries = [];
       var catalog = {};
       var storeLinks = {};
@@ -2221,6 +2621,156 @@
         }
       }
 
+      function getAllKnownEanCandidates() {
+        var map = {};
+
+        function ensureRecord(code) {
+          var cleanCode = String(code || "").trim();
+          if (!cleanCode) return null;
+          var key = cleanCode.toLowerCase();
+          if (!map[key]) {
+            map[key] = {
+              ean: cleanCode,
+              productName: "",
+              brand: ""
+            };
+          }
+          return map[key];
+        }
+
+        Object.keys(catalog).forEach(function (eanKey) {
+          var rec = ensureRecord(eanKey);
+          var c = catalog[eanKey];
+          if (rec && c) {
+            if (c.productName) rec.productName = String(c.productName).trim();
+            if (c.brand) rec.brand = String(c.brand).trim();
+          }
+        });
+
+        for (var i = 0; i < entries.length; i++) {
+          var it = entries[i];
+          var recE = ensureRecord(it.ean);
+          if (recE) {
+            if (!recE.productName && it.productName) recE.productName = String(it.productName).trim();
+            if (!recE.brand && it.brand) recE.brand = String(it.brand).trim();
+          }
+        }
+
+        var list = Object.keys(map).map(function (k) { return map[k]; });
+        list.sort(function (a, b) {
+          return a.ean.localeCompare(b.ean, "de", { sensitivity: "base", numeric: true });
+        });
+        return list;
+      }
+
+      function closeEanSuggestions() {
+        eanSuggestMenu.classList.remove("open");
+        eanActiveSuggestionIdx = -1;
+      }
+
+      function renderEanSuggestions(filterQuery, openMenu) {
+        var q = String(filterQuery || "").trim().toLowerCase();
+        var all = getAllKnownEanCandidates();
+        var matches = [];
+
+        for (var i = 0; i < all.length; i++) {
+          var item = all[i];
+          var codeLow = item.ean.toLowerCase();
+          var prodLow = item.productName.toLowerCase();
+          var brandLow = item.brand.toLowerCase();
+          if (!q || codeLow.indexOf(q) !== -1 || prodLow.indexOf(q) !== -1 || brandLow.indexOf(q) !== -1) {
+            matches.push(item);
+          }
+          if (matches.length >= 25) break;
+        }
+
+        eanSuggestionItems = matches;
+        eanActiveSuggestionIdx = -1;
+
+        if (!openMenu || !matches.length) {
+          eanSuggestMenu.innerHTML = "";
+          eanSuggestMenu.classList.remove("open");
+          return;
+        }
+
+        eanSuggestMenu.innerHTML = matches.map(function (m, idx) {
+          var metaParts = [];
+          if (m.productName) metaParts.push(m.productName);
+          if (m.brand) metaParts.push(m.brand);
+          var metaText = metaParts.join(" · ");
+          return '<div class="ean-suggest-item" role="option" data-ean-idx="' + idx + '">' +
+            '<span class="ean-suggest-code">' + esc(m.ean) + "</span>" +
+            (metaText ? '<span class="ean-suggest-meta">' + esc(metaText) + "</span>" : "") +
+            "</div>";
+        }).join("");
+
+        eanSuggestMenu.classList.add("open");
+      }
+
+      function selectEanSuggestion(code) {
+        eanEl.value = String(code || "").trim();
+        closeEanSuggestions();
+        applyCatalog();
+        onFilterOrTableChange();
+      }
+
+      eanSuggestMenu.addEventListener("mousedown", function (e) {
+        var row = e.target.closest(".ean-suggest-item[data-ean-idx]");
+        if (!row) return;
+        e.preventDefault();
+        var idx = Number(row.getAttribute("data-ean-idx"));
+        if (!isNaN(idx) && eanSuggestionItems[idx]) {
+          selectEanSuggestion(eanSuggestionItems[idx].ean);
+        }
+      });
+
+      eanEl.addEventListener("focus", function () {
+        renderEanSuggestions(eanEl.value, true);
+      });
+
+      eanEl.addEventListener("input", function () {
+        renderEanSuggestions(eanEl.value, true);
+        applyCatalog();
+        onFilterOrTableChange();
+      });
+
+      eanEl.addEventListener("blur", function () {
+        setTimeout(function () {
+          if (!eanFieldWrap.contains(document.activeElement)) {
+            closeEanSuggestions();
+          }
+        }, 120);
+        applyCatalog();
+        onFilterOrTableChange();
+      });
+
+      eanEl.addEventListener("keydown", function (e) {
+        if (!eanSuggestMenu.classList.contains("open") || !eanSuggestionItems.length) return;
+        var items = eanSuggestMenu.querySelectorAll(".ean-suggest-item");
+        if (!items.length) return;
+
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          eanActiveSuggestionIdx = (eanActiveSuggestionIdx + 1) % items.length;
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          eanActiveSuggestionIdx = (eanActiveSuggestionIdx - 1 + items.length) % items.length;
+        } else if (e.key === "Enter" && eanActiveSuggestionIdx >= 0) {
+          e.preventDefault();
+          selectEanSuggestion(eanSuggestionItems[eanActiveSuggestionIdx].ean);
+          return;
+        } else {
+          return;
+        }
+
+        for (var i = 0; i < items.length; i++) {
+          items[i].classList.toggle("active", i === eanActiveSuggestionIdx);
+        }
+        if (items[eanActiveSuggestionIdx]) {
+          items[eanActiveSuggestionIdx].scrollIntoView({ block: "nearest" });
+        }
+      });
+
       function fillList(el, arr) {
         var seen = {};
         var list = [];
@@ -2234,7 +2784,7 @@
           }
         }
         list.sort(function (a, b) {
-          return a.localeCompare(b, "de", { sensitivity: "base" });
+          return a.localeCompare(b, "de", { sensitivity: "base", numeric: true });
         });
         el.innerHTML = list.map(function (v) {
           return '<option value="' + esc(v) + '"></option>';
@@ -2247,9 +2797,10 @@
         var brands = [];
 
         for (var i = 0; i < entries.length; i++) {
-          if (entries[i].store) stores.push(entries[i].store);
-          if (entries[i].productName) products.push(entries[i].productName);
-          if (entries[i].brand) brands.push(entries[i].brand);
+          var it = entries[i];
+          if (it.store) stores.push(it.store);
+          if (it.productName) products.push(it.productName);
+          if (it.brand) brands.push(it.brand);
         }
         Object.keys(catalog).forEach(function (ean) {
           var c = catalog[ean];
@@ -2261,6 +2812,10 @@
         fillList(document.getElementById("store-list"), stores);
         fillList(document.getElementById("product-list"), products);
         fillList(document.getElementById("brand-list"), brands);
+
+        if (document.activeElement === eanEl) {
+          renderEanSuggestions(eanEl.value, true);
+        }
       }
 
       function propagateStoreLinkToMatchingEntries(ean, store, url) {
@@ -2358,7 +2913,7 @@
         });
 
         var infoText = baseParts.length
-          ? "Filter aus Block 1: " + baseParts.join(" · ")
+          ? "Filter: " + baseParts.join(" · ")
           : "Anzeige: Alle Einträge";
         if (colParts.length) {
           infoText += " | Spaltenfilter: " + colParts.join(" · ");
@@ -2436,7 +2991,7 @@
             '<td class="col-price" data-col="price">' + esc(fmtEur(item.price)) + "</td>" +
             '<td class="col-unitprice" data-col="unitPrice">' + esc(fmtUnitPrice(item)) + "</td>" +
             '<td class="col-action" data-col="action"><div class="action-group">' +
-              '<button type="button" class="icon-btn select-btn" data-select="' + idx + '" title="Auswahl – Artikel mit heutigem Datum in Block 1 übernehmen" aria-label="Auswahl">⤵</button>' +
+              '<button type="button" class="icon-btn select-btn" data-select="' + idx + '" title="Auswahl – Artikel mit heutigem Datum übernehmen" aria-label="Auswahl">⤵</button>' +
               '<button type="button" class="icon-btn edit-btn" data-edit="' + idx + '" title="Bearbeiten" aria-label="Bearbeiten">✎</button>' +
               '<button type="button" class="icon-btn danger" data-del="' + idx + '" title="Löschen" aria-label="Löschen">🗑</button>' +
             "</div></td>" +
@@ -2469,7 +3024,7 @@
         }
 
         refreshSuggestions();
-        updateBlock2();
+        updatePriceComparison();
         renderTableOnly();
       }
 
@@ -2480,6 +3035,7 @@
         var urlForPair = getEntryUrl(item);
 
         eanEl.value = code;
+        closeEanSuggestions();
         dateEl.value = getToday();
         storeEl.value = st;
         priceEl.value = "";
@@ -2494,15 +3050,16 @@
         applyCategoriesToForm(item.catDetail, item.catGroup, item.catMain);
         productUrlEl.value = urlForPair;
         lastAutoFilledUrl = urlForPair;
+        syncOpenUrlButton();
 
         var isNumericEan = /^\d{8,14}$/.test(code);
         linkOff.href = isNumericEan
           ? "https://world.openfoodfacts.org/product/" + encodeURIComponent(code)
           : "https://world.openfoodfacts.org/";
 
-        updateBlock2();
+        updatePriceComparison();
         renderTableOnly();
-        showStatus("ok", "Artikel '" + (item.productName || code) + "' mit heutigem Datum in Block 1 übernommen.");
+        showStatus("ok", "Artikel '" + (item.productName || code) + "' mit heutigem Datum übernommen.");
         priceEl.focus();
       }
 
@@ -2683,14 +3240,12 @@
         }
 
         syncUrlFieldForEanAndStore();
-        updateBlock2();
-        renderTableOnly();
-        showStatus("ok", "Gespeicherte Daten zu ID/EAN " + code + " übernommen.");
       }
 
-      function clearEntryFields(keepDate) {
+      function clearEntryFields() {
         eanEl.value = "";
-        if (!keepDate) dateEl.value = getToday();
+        closeEanSuggestions();
+        dateEl.value = getToday();
         storeEl.value = "";
         priceEl.value = "";
         productEl.value = "";
@@ -2705,17 +3260,15 @@
         syncCategorySelects();
         productUrlEl.value = "";
         lastAutoFilledUrl = "";
+        syncOpenUrlButton();
         linkOff.href = "https://world.openfoodfacts.org/";
-        updateBlock2();
+        updatePriceComparison();
         renderTableOnly();
       }
 
-      eanEl.addEventListener("input", applyCatalog);
-      eanEl.addEventListener("blur", applyCatalog);
-
       document.getElementById("btn-reset-entry").addEventListener("click", function () {
-        clearEntryFields(true);
-        showStatus("ok", "Eintragsfelder zurückgesetzt (Datum beibehalten, Anzahl auf 1).");
+        clearEntryFields();
+        showStatus("ok", "Felder geleert (Datum auf heute, Anzahl auf 1 gesetzt).");
         eanEl.focus();
       });
 
@@ -2772,7 +3325,7 @@
         updateCatalogFromEntry(newItem);
         saveAndRender();
 
-        clearEntryFields(false);
+        clearEntryFields();
         showStatus("ok", "Eintrag gespeichert.");
         eanEl.focus();
       });
@@ -2829,6 +3382,7 @@
               await stopScan();
               setManualUi();
               applyCatalog();
+              onFilterOrTableChange();
               priceEl.focus();
             },
             function () {}
@@ -3063,9 +3617,11 @@
         }
       });
 
+      syncOpenUrlButton();
+      syncCompareBioSwitchUi();
       initCategories(false);
       saveAndRender();
-      updateBlock2();
+      updatePriceComparison();
     })();
   </script>
 </body>
