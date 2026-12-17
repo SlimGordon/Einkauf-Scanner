@@ -1187,7 +1187,7 @@
   <div class="container">
     <header class="top-banner">
       <h1>Supermarkt Preisübersicht</h1>
-      <span class="version-badge">Version 2.57</span>
+      <span class="version-badge">Version 2.58</span>
     </header>
 
     <div id="status-box"></div>
@@ -1313,7 +1313,6 @@
             <input type="file" id="cat-file-input" accept=".csv,text/csv" style="display:none;" />
             <button type="button" id="btn-reload-cats" class="small-btn">Kategorien neu laden</button>
             <button type="button" id="btn-import-cats" class="small-btn">Kategorien-CSV laden</button>
-            <button type="button" id="btn-set-cat-url" class="small-btn">Quelle-URL</button>
           </div>
         </div>
 
@@ -1455,8 +1454,8 @@
             </div>
           </div>
 
-          <button type="button" id="btn-github-price-list" class="list-action" title="Fehlende Einträge aus preisliste.csv ergänzen (lokale bleiben erhalten)">GitHub-Liste ergänzen</button>
-          <button type="button" id="btn-set-price-list-url" class="list-action" title="URL für preisliste.csv festlegen">Liste-URL</button>
+          <button type="button" id="btn-github-price-list" class="list-action" title="Fehlende Einträge aus ./preisliste.csv ergänzen (lokale bleiben erhalten)">Basis-Liste ergänzen</button>
+          <button type="button" id="btn-dedupe" class="list-action" title="Doppelte Einträge entfernen und den jeweils ersten eindeutigen Eintrag behalten">Duplikate löschen</button>
           <button type="button" id="btn-import" class="list-action">Liste importieren</button>
           <button type="button" id="btn-export" class="list-action">Liste exportieren</button>
           <button type="button" id="btn-clear" class="danger list-action-danger">Liste leeren</button>
@@ -1573,15 +1572,13 @@
 
   <script>
     (function () {
-      var DEFAULT_CATEGORIES_URL = "./kategorien.csv";
-      var DEFAULT_PRICE_LIST_URL = "./preisliste.csv";
+      var CATEGORIES_URL = "./kategorien.csv";
+      var PRICE_LIST_URL = "./preisliste.csv";
 
       var STORAGE_KEY = "einkauf_eintraege_clean_v1";
       var CATALOG_KEY = "einkauf_katalog_clean_v1";
       var STORE_LINKS_KEY = "einkauf_anbieter_links_v1";
       var CATEGORIES_CACHE_KEY = "einkauf_kategorien_cache_v1";
-      var CATEGORIES_URL_KEY = "einkauf_kategorien_url_v1";
-      var PRICE_LIST_URL_KEY = "einkauf_preisliste_url_v1";
       var VISIBLE_COLS_KEY = "einkauf_sichtbare_spalten_v3";
 
       var TABLE_COLUMN_ORDER = [
@@ -1619,7 +1616,6 @@
       ];
       var ALLOWED_UNITS = ["kg", "l", "St.", "Paar", "Bund", "Blatt"];
 
-      /* Symbole, Marker-Formen und Linienarten exakt nach Excel-Beispielbild */
       var EXCEL_SYMBOL_PRESETS = {
         "e center": {
           lineColor: "#29486b",
@@ -2834,8 +2830,6 @@
       }
 
       var categoryRows = [];
-      var categoriesUrl = DEFAULT_CATEGORIES_URL;
-      var priceListUrl = DEFAULT_PRICE_LIST_URL;
 
       function normalizeCategoryRows(rows) {
         var seen = {};
@@ -3148,11 +3142,6 @@
       }
 
       async function initCategories(forceRemote) {
-        var savedUrl = localStorage.getItem(CATEGORIES_URL_KEY);
-        if (savedUrl !== null) {
-          categoriesUrl = savedUrl.trim();
-        }
-
         var cached = loadCategoriesCache();
         if (cached && !forceRemote) {
           categoryRows = cached.rows;
@@ -3162,54 +3151,34 @@
           syncCategorySelects();
         }
 
-        if (categoriesUrl) {
-          updateCategoryStatus("Lade Kategorien von: " + categoriesUrl + " ...", false);
-          try {
-            var remoteRows = await loadCategoriesFromUrl(categoriesUrl);
-            saveCategoriesCache(remoteRows, categoriesUrl);
-            syncCategorySelects();
-            onFilterOrTableChange();
-            updateCategoryStatus(
-              categoryRows.length + " Kategorien aktiv · Quelle: " + categoriesUrl,
-              false
-            );
-            return;
-          } catch (err) {
-            if (cached) {
-              categoryRows = cached.rows;
-              syncCategorySelects();
-              onFilterOrTableChange();
-              updateCategoryStatus(
-                categoryRows.length + " Kategorien aus lokalem Cache aktiv (Quelle nicht direkt erreichbar: " + err.message + ")",
-                false
-              );
-              return;
-            }
-            categoryRows = [];
-            syncCategorySelects();
-            onFilterOrTableChange();
-            var missingMsg = "Keine Kategorien geladen (Quelle '" + categoriesUrl + "' nicht erreichbar: " + err.message + "). Bitte über 'Kategorien-CSV laden' eine CSV auswählen oder unter 'Quelle-URL' eine erreichbare URL eintragen.";
-            updateCategoryStatus(missingMsg, true);
-            showStatus("err", missingMsg);
-            return;
-          }
-        }
-
-        if (cached) {
-          categoryRows = cached.rows;
+        updateCategoryStatus("Lade Kategorien von: " + CATEGORIES_URL + " ...", false);
+        try {
+          var remoteRows = await loadCategoriesFromUrl(CATEGORIES_URL);
+          saveCategoriesCache(remoteRows, CATEGORIES_URL);
           syncCategorySelects();
           onFilterOrTableChange();
           updateCategoryStatus(
-            categoryRows.length + " Kategorien aus lokalem Cache aktiv (lokal/offline)",
+            categoryRows.length + " Kategorien aktiv · Quelle: " + CATEGORIES_URL,
             false
           );
-        } else {
+          return;
+        } catch (err) {
+          if (cached) {
+            categoryRows = cached.rows;
+            syncCategorySelects();
+            onFilterOrTableChange();
+            updateCategoryStatus(
+              categoryRows.length + " Kategorien aus lokalem Cache aktiv (" + CATEGORIES_URL + " nicht erreichbar: " + err.message + ")",
+              false
+            );
+            return;
+          }
           categoryRows = [];
           syncCategorySelects();
           onFilterOrTableChange();
-          var noCatMsg = "Keine Kategorien vorhanden. Bitte zuerst über 'Kategorien-CSV laden' eine Datei einlesen oder unter 'Quelle-URL' eine GitHub-URL angeben.";
-          updateCategoryStatus(noCatMsg, true);
-          showStatus("err", noCatMsg);
+          var missingMsg = "Keine Kategorien geladen ('" + CATEGORIES_URL + "' nicht erreichbar: " + err.message + "). Bitte über 'Kategorien-CSV laden' eine CSV auswählen.";
+          updateCategoryStatus(missingMsg, true);
+          showStatus("err", missingMsg);
         }
       }
 
@@ -3255,19 +3224,6 @@
           showStatus("err", "Kategorien-CSV konnte nicht gelesen werden.");
         };
         reader.readAsText(file, "UTF-8");
-      });
-
-      document.getElementById("btn-set-cat-url").addEventListener("click", function () {
-        var nextUrl = prompt(
-          "URL zur kategorien.csv (z. B. GitHub Raw-URL oder ./kategorien.csv; leer lassen für nur lokalen Cache/Datei):",
-          categoriesUrl
-        );
-        if (nextUrl === null) return;
-        categoriesUrl = String(nextUrl).trim();
-        try {
-          localStorage.setItem(CATEGORIES_URL_KEY, categoriesUrl);
-        } catch (_) {}
-        initCategories(true);
       });
 
       function getCurrentGeneralFilters() {
@@ -4544,6 +4500,40 @@
         return [d, ean, store, prod, brand, count, amtStr, unit, bio, priceStr].join("|");
       }
 
+      function removeDuplicateEntries() {
+        if (!entries.length) {
+          showStatus("ok", "Keine Einträge vorhanden.");
+          return;
+        }
+
+        var seen = {};
+        var unique = [];
+        var removedCount = 0;
+
+        for (var i = 0; i < entries.length; i++) {
+          var it = entries[i];
+          var fp = makeEntryFingerprint(it);
+          if (seen[fp]) {
+            removedCount++;
+            continue;
+          }
+          seen[fp] = true;
+          unique.push(it);
+        }
+
+        if (removedCount === 0) {
+          showStatus("ok", "Keine Duplikate gefunden (" + entries.length + " Einträge unverändert).");
+          return;
+        }
+
+        entries = unique;
+        editingIndex = null;
+        saveAndRender();
+        showStatus("ok", removedCount + " Duplikat(e) gelöscht. " + entries.length + " eindeutige Einträge behalten.");
+      }
+
+      document.getElementById("btn-dedupe").addEventListener("click", removeDuplicateEntries);
+
       function parsePriceEntriesFromCsvText(text) {
         var cleanText = String(text || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
         var lines = cleanText.split("\n").filter(function (l) {
@@ -4712,7 +4702,7 @@
         var target = String(url || "").trim();
         if (!target) {
           if (!isStartup) {
-            showStatus("err", "Keine URL für preisliste.csv hinterlegt. Bitte über 'Liste-URL' angeben.");
+            showStatus("err", "Keine Quelle für preisliste.csv hinterlegt.");
           }
           return;
         }
@@ -4743,26 +4733,8 @@
         }
       }
 
-      var savedPriceUrl = localStorage.getItem(PRICE_LIST_URL_KEY);
-      if (savedPriceUrl !== null) {
-        priceListUrl = savedPriceUrl.trim();
-      }
-
       document.getElementById("btn-github-price-list").addEventListener("click", function () {
-        syncMissingFromPriceListUrl(priceListUrl, false);
-      });
-
-      document.getElementById("btn-set-price-list-url").addEventListener("click", function () {
-        var nextUrl = prompt(
-          "URL zur preisliste.csv (z. B. GitHub Raw-URL oder ./preisliste.csv):",
-          priceListUrl
-        );
-        if (nextUrl === null) return;
-        priceListUrl = String(nextUrl).trim();
-        try {
-          localStorage.setItem(PRICE_LIST_URL_KEY, priceListUrl);
-        } catch (_) {}
-        syncMissingFromPriceListUrl(priceListUrl, false);
+        syncMissingFromPriceListUrl(PRICE_LIST_URL, false);
       });
 
       document.getElementById("btn-import").addEventListener("click", function () {
@@ -4904,8 +4876,11 @@
       initCategories(false);
       saveAndRender();
       updatePriceComparison();
-      syncMissingFromPriceListUrl(priceListUrl, true);
+      syncMissingFromPriceListUrl(PRICE_LIST_URL, true);
     })();
   </script>
 </body>
 </html>
+```[cite: 5, 6]
+
+Passt das so für dich, oder möchtest du noch etwas anpassen?
