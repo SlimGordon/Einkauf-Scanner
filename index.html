@@ -1187,7 +1187,7 @@
   <div class="container">
     <header class="top-banner">
       <h1>Supermarkt Preisübersicht</h1>
-      <span class="version-badge">Version 2.58</span>
+      <span class="version-badge">Version 2.59</span>
     </header>
 
     <div id="status-box"></div>
@@ -4336,8 +4336,6 @@
       function clearEntryFields() {
         eanEl.value = "";
         closeEanSuggestions();
-        dateEl.value = getToday();
-        storeEl.value = "";
         priceEl.value = "";
         productEl.value = "";
         brandEl.value = "";
@@ -4359,7 +4357,7 @@
 
       document.getElementById("btn-reset-entry").addEventListener("click", function () {
         clearEntryFields();
-        showStatus("ok", "Felder geleert (Datum auf heute, Anzahl auf 1 gesetzt).");
+        showStatus("ok", "Felder geleert (Anbieter & Datum beibehalten, Anzahl auf 1 gesetzt).");
         eanEl.focus();
       });
 
@@ -4881,6 +4879,3 @@
   </script>
 </body>
 </html>
-```[cite: 5, 6]
-
-Passt das so für dich, oder möchtest du noch etwas anpassen?

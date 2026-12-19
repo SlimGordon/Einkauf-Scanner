@@ -1,26 +1,59 @@
 ﻿Produktart;Warengruppe;Hauptgruppe
-Äpfel;Obst;Lebensmittel
-Aubergine;Gemüse;Lebensmittel
-Bananen;Obst;Lebensmittel
-Eisbergsalat;Salat;Lebensmittel
-Fruchtjoghurt;Milchprodukte;Lebensmittel
-Joghurt (Natur);Milchprodukte;Lebensmittel
-Joghurt (Schaf);Milchprodukte;Lebensmittel
-Joghurt (Ziege);Milchprodukte;Lebensmittel
+Haushaltshandschuhe;Reinigung;Haushaltswaren
+Toastbrot;Backwaren;Lebensmittel
+Semmelknödel;Beilagen;Lebensmittel
+Dinkel (crunchy);Cerealien;Lebensmittel
+Dinkel (gepufft);Cerealien;Lebensmittel
+Müsli;Cerealien;Lebensmittel
+Räucherlachs;Fisch;Lebensmittel
+Thunfisch (Konserve);Fischkonserven;Lebensmittel
+Aubergine (frisch);Gemüse;Lebensmittel
+Paprika (frisch);Gemüse;Lebensmittel
+Paprika (spitz, frisch);Gemüse;Lebensmittel
+Radieschen (frisch);Gemüse;Lebensmittel
+Tomaten (frisch);Gemüse;Lebensmittel
+Zucchini (frisch);Gemüse;Lebensmittel
+Fruchtnektar;Getränke;Lebensmittel
+Limonade;Getränke;Lebensmittel
+Saft;Getränke;Lebensmittel
+Wasser;Getränke;Lebensmittel
+Salz;Gewürze & Würzmittel;Lebensmittel
+Senf;Gewürze & Würzmittel;Lebensmittel
+Teebeutel;Heißgetränke;Lebensmittel
 Käse (Aufschnitt);Käse;Lebensmittel
 Käse (Stück);Käse;Lebensmittel
-Kopfsalat;Salat;Lebensmittel
-Limonade;Getränke;Lebensmittel
-Paprika;Gemüse;Lebensmittel
-Saft;Getränke;Lebensmittel
-Schinken (Aufschnitt);Wurst;Lebensmittel
-Tomaten;Gemüse;Lebensmittel
-Wasser;Getränke;Lebensmittel
 Weichkäse;Käse;Lebensmittel
-Wurst (Aufschnitt);Wurst;Lebensmittel
-Zucchini;Gemüse;Lebensmittel
-Orangen;Obst;Lebensmittel
-Mandarinen;Obst;Lebensmittel
-Ananas;Obst;Lebensmittel
-Räucherlachs;Fisch;Lebensmittel
+Käse (Ziege, Stück);Käse;Lebensmittel
+H-Milch;Milch & Milchalternativen;Lebensmittel
+Butter (Stück);Milchprodukte;Lebensmittel
+Joghurt (Frucht);Milchprodukte;Lebensmittel
+Joghurt (Natur);Milchprodukte;Lebensmittel
+Joghurt (Natur, Schaf);Milchprodukte;Lebensmittel
+Joghurt (Natur, Ziege);Milchprodukte;Lebensmittel
+Schlagsahne;Milchprodukte;Lebensmittel
+Skyr (Natur);Milchprodukte;Lebensmittel
+Cashewkerne (Natur);Nüsse & Kerne;Lebensmittel
+Ananas (frisch);Obst;Lebensmittel
+Äpfel (frisch);Obst;Lebensmittel
+Bananen (frisch);Obst;Lebensmittel
+Mandarinen (frisch);Obst;Lebensmittel
+Orangen (frisch);Obst;Lebensmittel
+Ananas (Konserve);Obstkonserven;Lebensmittel
+Preiselbeeren (Konserve);Obstkonserven;Lebensmittel
+Eisbergsalat;Salat;Lebensmittel
+Feldsalat;Salat;Lebensmittel
+Kopfsalat;Salat;Lebensmittel
 Salat-Mix;Salat;Lebensmittel
+Dominosteine;Süßigkeiten;Lebensmittel
+Marzipan-Kartoffeln;Süßigkeiten;Lebensmittel
+Rumkugeln;Süßigkeiten;Lebensmittel
+Tafelschokolade;Süßigkeiten;Lebensmittel
+Leberwurst;Wurst;Lebensmittel
+Pfefferbeißer;Wurst;Lebensmittel
+Kochschinken (Aufschnitt);Wurst;Lebensmittel
+Rohschinken (Aufschnitt);Wurst;Lebensmittel
+Wurst (Aufschnitt);Wurst;Lebensmittel
+Kidneybohnen (Konserve);Gemüsekonserven;Lebensmittel
+Mais (Konserve);Gemüsekonserven;Lebensmittel
+Salami (Aufschnitt);Wurst;Lebensmittel
+Salami (Stück);Wurst;Lebensmittel
