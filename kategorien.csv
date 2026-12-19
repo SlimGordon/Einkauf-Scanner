@@ -3,16 +3,19 @@ Haushaltshandschuhe;Reinigung;Haushaltswaren
 Toastbrot;Backwaren;Lebensmittel
 Semmelknödel;Beilagen;Lebensmittel
 Dinkel (crunchy);Cerealien;Lebensmittel
+Hafer (crunchy);Cerealien;Lebensmittel
+Haferflocken;Cerealien;Lebensmittel
+Dinkelflocken;Cerealien;Lebensmittel
 Dinkel (gepufft);Cerealien;Lebensmittel
 Müsli;Cerealien;Lebensmittel
 Räucherlachs;Fisch;Lebensmittel
 Thunfisch (Konserve);Fischkonserven;Lebensmittel
-Aubergine (frisch);Gemüse;Lebensmittel
-Paprika (frisch);Gemüse;Lebensmittel
-Paprika (spitz, frisch);Gemüse;Lebensmittel
-Radieschen (frisch);Gemüse;Lebensmittel
-Tomaten (frisch);Gemüse;Lebensmittel
-Zucchini (frisch);Gemüse;Lebensmittel
+Aubergine;Gemüse;Lebensmittel
+Paprika;Gemüse;Lebensmittel
+Paprika (spitz);Gemüse;Lebensmittel
+Radieschen;Gemüse;Lebensmittel
+Tomaten;Gemüse;Lebensmittel
+Zucchini;Gemüse;Lebensmittel
 Fruchtnektar;Getränke;Lebensmittel
 Limonade;Getränke;Lebensmittel
 Saft;Getränke;Lebensmittel
@@ -24,20 +27,21 @@ Käse (Aufschnitt);Käse;Lebensmittel
 Käse (Stück);Käse;Lebensmittel
 Weichkäse;Käse;Lebensmittel
 Käse (Ziege, Stück);Käse;Lebensmittel
-H-Milch;Milch & Milchalternativen;Lebensmittel
-Butter (Stück);Milchprodukte;Lebensmittel
-Joghurt (Frucht);Milchprodukte;Lebensmittel
-Joghurt (Natur);Milchprodukte;Lebensmittel
-Joghurt (Natur, Schaf);Milchprodukte;Lebensmittel
-Joghurt (Natur, Ziege);Milchprodukte;Lebensmittel
-Schlagsahne;Milchprodukte;Lebensmittel
-Skyr (Natur);Milchprodukte;Lebensmittel
+H-Milch;Molkereiprodukte;Lebensmittel
+Butter;Molkereiprodukte;Lebensmittel
+Joghurt (Frucht);Molkereiprodukte;Lebensmittel
+Joghurt (Natur);Molkereiprodukte;Lebensmittel
+Joghurt (Natur, Schaf);Molkereiprodukte;Lebensmittel
+Joghurt (Natur, Ziege);Molkereiprodukte;Lebensmittel
+Schlagsahne;Molkereiprodukte;Lebensmittel
+Schlagsahne (laktosefrei);Molkereiprodukte;Lebensmittel
+Skyr (Natur);Molkereiprodukte;Lebensmittel
 Cashewkerne (Natur);Nüsse & Kerne;Lebensmittel
-Ananas (frisch);Obst;Lebensmittel
-Äpfel (frisch);Obst;Lebensmittel
-Bananen (frisch);Obst;Lebensmittel
-Mandarinen (frisch);Obst;Lebensmittel
-Orangen (frisch);Obst;Lebensmittel
+Ananas;Obst;Lebensmittel
+Äpfel;Obst;Lebensmittel
+Bananen;Obst;Lebensmittel
+Mandarinen;Obst;Lebensmittel
+Orangen;Obst;Lebensmittel
 Ananas (Konserve);Obstkonserven;Lebensmittel
 Preiselbeeren (Konserve);Obstkonserven;Lebensmittel
 Eisbergsalat;Salat;Lebensmittel
