@@ -1,4 +1,44 @@
 ﻿EAN/ID;BIO;Produkt;Hauptgruppe;Warengruppe;Produktart;Marke;Anbieter;Link;Anzahl;Menge;Einheit;Datum;Preis;Grundpreis
+"OBST_BANANEN";Nein;"Bananen, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"Netto";"";1;1;"kg";2026-12-19;1,29;1,29
+"4316268397988";Nein;"Santa Claus in Town Jamaica Rumkugeln, 200g";"Lebensmittel";"Süßigkeiten";"Rumkugeln";"Santa Claus in Town";"Netto";"";1;0,2;"kg";2026-12-19;1,11;5,55
+"4316268398756";Nein;"Santa Claus in Town Marzipan-Kartoffeln, 125g";"Lebensmittel";"Süßigkeiten";"Marzipan-Kartoffeln";"Santa Claus in Town";"Netto";"";1;0,125;"kg";2026-12-19;1,03;8,24
+"4316268373340";Nein;"Santa Claus in Town Dominosteine Zartbitter 250g";"Lebensmittel";"Süßigkeiten";"Dominosteine";"Santa Claus in Town";"Netto";"";1;0,25;"kg";2026-12-19;2,39;9,56
+"4311536500527";Nein;"Priva Haushaltshandschuhe, Größe Mittel, 1 Paar";"Haushaltswaren";"Reinigung";"Haushaltshandschuhe";"Priva";"Netto";"";1;1;"Paar";2026-12-19;0,55;0,55
+"8438002006010";Nein;"Spitzpaprika rot, aus Marokko, Klasse I, 500g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"Marlin Groupe";"Netto";"";1;0,5;"kg";2026-12-19;1,79;3,58
+"4015051021603";Nein;"Steinemann Grobe Leberwurst 250g";"Lebensmittel";"Wurst";"Leberwurst";"Steinemann";"Netto";"";1;0,25;"kg";2026-12-19;1,29;5,16
+"4104420254756";Ja;"Alnatura Dinkel Crunchy, 750g";"Lebensmittel";"Cerealien";"Dinkel (crunchy)";"Alnatura";"Netto";"";1;0,75;"kg";2026-12-19;4,49;5,99
+"4005500087762";Nein;"Thomy Mittelscharfer Delikatess Senf 250ml";"Lebensmittel";"Gewürze & Würzmittel";"Senf";"Thomy";"Netto";"";1;0,25;"l";2026-12-19;1,79;7,16
+"42015185";Ja;"BioBio Zucchini aus Spanien, Klasse II, 500g";"Lebensmittel";"Gemüse";"Zucchini (frisch)";"BioBio";"Netto";"";1;0,5;"kg";2026-12-19;2,49;4,98
+"6111267570183";Nein;"Goldies Cherrytomaten Mix aus Marokko, Klasse I, 500g";"Lebensmittel";"Gemüse";"Tomaten";"Goldies";"Netto";"";1;0,5;"kg";2026-12-19;2,79;5,58
+"4008073125206";Nein;"Aspacher Klosterquelle, Medium, 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Aspacher Klosterquelle";"Netto";"";12;0,7;"l";2026-12-19;2,99;0,36
+"4003240989001";Nein;"albi Roter Multivitamin-Mehrfruchtsaft, 1l";"Lebensmittel";"Getränke";"Saft";"albi";"Netto";"";1;1;"l";2026-12-19;1,17;1,17
+"4003240919008";Nein;"albi Mehrfruchtnektar Himbeer Maracuja Apfel, 1l";"Lebensmittel";"Getränke";"Fruchtnektar";"albi";"Netto";"";1;1;"l";2026-12-19;1,17;1,17
+"4316268716949";Ja;"BioBio Apfeldirektsaft Naturtrüb 1l";"Lebensmittel";"Getränke";"Saft";"BioBio";"Netto";"";1;1;"l";2026-12-19;1,55;1,55
+"4316268704595";Nein;"Gutes Land fettarme H-Milch 1,5%, 1l";"Lebensmittel";"Milch & Milchalternativen";"H-Milch";"Gutes Land";"Netto";"";1;1;"l";2026-12-19;0,85;0,85
+"4316268522540";Nein;"Beste Ernte Wildpreiselbeeren 400g";"Lebensmittel";"Obstkonserven";"Preiselbeeren (Konserve)";"Beste Ernte";"Netto";"";1;0,4;"kg";2026-12-19;1,99;4,97
+"42515432";Nein;"Sea Gold Thunfischfilets im eigenen Saft, Abtropfgewicht 150g";"Lebensmittel";"Fischkonserven";"Thunfisch (Konserve)";"Sea Gold";"Netto";"";1;0,15;"kg";2026-12-19;1,11;7,40
+"2808537002126";Nein;"Ziegenkäse Mut Bockshornklee, je kg";"Lebensmittel";"Käse";"Käse (Ziege, Stück)";"-";"Netto";"";1;1;"kg";2026-12-19;19,90;19,90
+"40349558";Nein;"Meggle Feine Butter 250g";"Lebensmittel";"Milchprodukte";"Butter (Stück)";"Meggle";"Netto";"";1;0,25;"kg";2026-12-19;0,88;3,52
+"4316268537759";Nein;"Gutes Land Schlagsahne 200g";"Lebensmittel";"Milchprodukte";"Schlagsahne";"Gutes Land";"Netto";"";1;0,2;"kg";2026-12-19;0,69;3,45
+"4316268749060";Ja;"BioBio Skyr Natur 500g";"Lebensmittel";"Milchprodukte";"Skyr (Natur)";"BioBio";"Netto";"";1;0,5;"kg";2026-12-19;1,79;3,58
+"4316268689038";Nein;"Gutes Land Raclette Käse in Scheiben, 60% Fett i. Tr., 400g";"Lebensmittel";"Käse";"Käse (Aufschnitt)";"Gutes Land";"Netto";"";1;0,4;"kg";2026-12-19;3,99;9,97
+"4003419011106";Nein;"Familie Wein Schwarzwälder Schinken 80g";"Lebensmittel";"Wurst";"Rohschinken (Aufschnitt)";"Familie Wein";"Netto";"";1;0,08;"kg";2026-12-19;1,11;13,88
+"4316268693608";Ja;"BioBio Paprikalyoner 100g";"Lebensmittel";"Wurst";"Wurst (Aufschnitt)";"BioBio";"Netto";"";1;0,1;"kg";2026-12-19;1,49;14,90
+"4314240071741";Nein;"Chiemgauer Pfefferbeisser 300g";"Lebensmittel";"Wurst";"Pfefferbeißer";"Chiemgauer";"Netto";"";1;0,3;"kg";2026-12-19;3,59;11,97
+"4316268684705";Nein;"Beste Ernte Ananas in Scheiben in Ananassaft, Abtropfgewicht 340g";"Lebensmittel";"Obstkonserven";"Ananas (Konserve)";"Beste Ernte";"Netto";"";1;0,34;"kg";2026-12-19;1,49;4,38
+"8717607901167";Nein;"Royal Red Party Tomaten aus Spanien, Klasse I, 500g";"Lebensmittel";"Gemüse";"Tomaten (frisch)";"Royal Red";"Netto";"";1;0,5;"kg";2026-12-19;1,59;3,18
+"4316268712972";Ja;"BioBio Naturland Feldsalat aus Italien, Klasse II, 100g";"Lebensmittel";"Salat";"Feldsalat";"BioBio";"Netto";"";1;0,1;"kg";2026-12-19;1,49;14,90
+"4311532603987";Nein;"Markttag Radieschen aus Italien, Klasse I, 200g";"Lebensmittel";"Gemüse";"Radieschen (frisch)";"Markttag";"Netto";"";1;0,2;"kg";2026-12-19;0,59;2,95
+"4316268657037";Nein;"Heimische Tafeläpfel aus Deutschland, Klasse II, 2kg";"Lebensmittel";"Obst";"Äpfel (frisch)";"-";"Netto";"";1;2;"kg";2026-12-19;2,49;1,25
+"4104420018709";Ja;"Alnatura Dinkel gepufft mit Honig, 200g";"Lebensmittel";"Cerealien";"Dinkel (gepufft)";"Alnatura";"Netto";"";1;0,2;"kg";2026-12-19;1,99;9,95
+"4032600004337";Nein;"Pfanni Semmelknödel, 6 Stück, 200g";"Lebensmittel";"Beilagen";"Semmelknödel";"Pfanni";"Netto";"";1;0,2;"kg";2026-12-19;1,99;9,95
+"4316268461009";Nein;"Kornmühle Vollkorntoast 500g";"Lebensmittel";"Backwaren";"Toastbrot";"Kornmühle";"Netto";"";1;0,5;"kg";2026-12-19;0,89;1,78
+"4316268136068";Nein;"Captains Tea Pfefferminztee, 25 Beutel, 56,25g";"Lebensmittel";"Heißgetränke";"Teebeutel";"Captains Tea";"Netto";"";1;25;"St.";2026-12-19;0,89;0,04
+"4316268362443";Nein;"Carat Jodsalz mit Fluorid, 500g";"Lebensmittel";"Gewürze & Würzmittel";"Salz";"Carat";"Netto";"";1;0,5;"kg";2026-12-19;0,29;0,58
+"4311596056873";Nein;"Payback Millionärs-Bar 360g";"Lebensmittel";"Süßigkeiten";"Tafelschokolade";"Payback";"Netto";"";1;0,36;"kg";2026-12-19;3,33;9,25
+"4316268732208";Ja;"BioBio Knusper-Apfel-Zimt-Müsli, 500g";"Lebensmittel";"Cerealien";"Müsli";"BioBio";"Netto";"";1;0,5;"kg";2026-12-19;2,65;5,30
+"4316268718325";Nein;"Clarkys Cashewkerne ungesalzen, 200g";"Lebensmittel";"Nüsse & Kerne";"Cashewkerne (Natur)";"Clarkys";"Netto";"";1;0,2;"kg";2026-12-19;2,49;12,45
+"4316268447362";Ja;"BioBio Kräutertee, 20 Aufgussbeutel, 40g";"Lebensmittel";"Heißgetränke";"Teebeutel";"BioBio";"Netto";"";1;20;"St.";2026-12-17;0,95;0,05
 "?";Nein;"Coca-Cola 2 l";"Lebensmittel";"Getränke";"Limonade";"Coca-Cola";"Aldi Süd";"https://www.aldi-sued.de/produkt/coca-cola-coca-cola-2-l-regular-000000000675818001";1;2;"l";2026-12-17;1,29;0,65
 "5000112546415";Nein;"Coca-Cola 1,25 l";"Lebensmittel";"Getränke";"Limonade";"Coca-Cola";"REWE";"https://www.rewe.de/produkte/coca-cola-original-taste-1-25l/26109";1;1,25;"l";2026-12-16;0,88;0,70
 "5000112546415";Nein;"Coca-Cola 1,25 l";"Lebensmittel";"Getränke";"Limonade";"Coca-Cola";"Aldi Süd";"https://www.aldi-sued.de/produkt/coca-cola-cola-original-1-25-l-000000000000202753";1;1,25;"l";2026-12-16;0,79;0,63
@@ -128,3 +168,345 @@
 "?";Nein;"Schweppes Erfrischungsgetränke";"Lebensmittel";"Getränke";"Limonade";"Schweppes";"E-FoodService";"";1;1,25;"l";2024-12-31;1,42;1,14
 "?";Nein;"Coca-Cola/Fanta/Sprite/Mezzo Mix Zero";"Lebensmittel";"Getränke";"Limonade";"Coca-Cola";"Lidl";"";1;1,25;"l";2024-12-26;0,75;0,60
 "?";Nein;"Coca-Cola®/Fanta®/mezzo mix®/Sprite® 1,25 l";"Lebensmittel";"Getränke";"Limonade";"Coca-Cola";"E center";"";1;1,25;"l";2024-12-23;1,11;0,89
+"?";Nein;"Bananen, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"-";"";1;1;"kg";2026-12-19;1,29;1,29
+"?";Ja;"Bio Bananen, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"E center";"";1;1;"kg";2026-11-19;1,49;1,49
+"?";Nein;"Gut & Günstig Bananen, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"E center";"";1;1;"kg";2026-11-06;1,11;1,11
+"?";Ja;"Bio Bananen, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"E center";"";1;1;"kg";2026-10-06;2,99;2,99
+"?";Ja;"Bio Bananen, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"E center";"";1;1;"kg";2026-09-28;2,99;2,99
+"?";Nein;"Chiquita Bananen, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"Chiquita";"E center";"";1;1;"kg";2026-09-01;2,79;2,79
+"?";Nein;"Bananen, lose";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"Lidl";"";1;1;"kg";2026-08-25;1,29;1,29
+"?";Ja;"Bio Bananen fairtrade, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"Aldi Süd";"";1;1;"kg";2026-07-21;1,99;1,99
+"?";Ja;"Bio Bananen, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"E center";"";1;1;"kg";2026-07-20;2,99;2,99
+"?";Ja;"Bio Bananen, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"E center";"";1;1;"kg";2026-07-16;2,99;2,99
+"?";Ja;"Bio Bananen, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"E center";"";1;1;"kg";2026-07-11;2,99;2,99
+"?";Nein;"Chiquita Bananen, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"Chiquita";"E center";"";1;1;"kg";2026-07-08;1,50;1,50
+"?";Ja;"Bio Bananen, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"E center";"";1;1;"kg";2026-07-02;2,99;2,99
+"?";Ja;"Bio Bananen, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"E center";"";1;1;"kg";2026-06-15;2,99;2,99
+"?";Ja;"Bio Bananen, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"E center";"";1;1;"kg";2026-06-06;2,99;2,99
+"?";Ja;"Bio Bananen fairtrade, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"Aldi Süd";"";1;1;"kg";2026-05-28;1,99;1,99
+"?";Ja;"Bio Bananen, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"E-FoodService";"";1;1;"kg";2026-05-07;2,13;2,13
+"?";Nein;"Bananen RFA, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"Aldi Süd";"";1;1;"kg";2026-04-22;1,29;1,29
+"?";Nein;"Bananen, lose";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"Lidl";"";1;1;"kg";2026-03-24;1,29;1,29
+"?";Nein;"Fairtrade-Bananen, lose";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"Lidl";"";1;1;"kg";2026-03-17;1,69;1,69
+"?";Ja;"BioBio Bananen 1 kg Dominikanische Republik/ Ecuador";"Lebensmittel";"Obst";"Bananen (frisch)";"BioBio";"Netto";"";1;1;"kg";2025-12-27;1,79;1,79
+"?";Nein;"S.L. Bananen, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"SanLucar";"E center";"";1;1;"kg";2025-12-05;2,59;2,59
+"?";Nein;"Gut & Günstig Bananen, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"E center";"";1;1;"kg";2025-09-26;1,19;1,19
+"?";Nein;"Ecuador./kolumb. Bananen, lose   je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"Ecuador./kolumb. Bananen, lose";"Kaufland";"";1;1;"kg";2025-06-14;0,88;0,88
+"?";Ja;"Bio-Fairtrade-Bananen, lose";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"Lidl";"https://www.lidl.de/p/bio-fairtrade-bananen-lose/p10057106";1;1;"kg";2025-04-28;1,99;1,99
+"?";Ja;"Bio Idene Bananen aus der Dominikanischen Republik, 1 kg";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"E center";"";1;1;"kg";2025-04-14;2,22;2,22
+"?";Nein;"Bananen, je kg";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"Netto";"";1;1;"kg";2025-02-17;1,11;1,11
+"?";Ja;"Bio-Fairtrade-Bananen, lose";"Lebensmittel";"Obst";"Bananen (frisch)";"-";"Lidl";"https://www.lidl.de/p/bio-fairtrade-bananen-lose/p10047464?pageId=10006065&tabCode=Current_Sales_Week";1;1;"kg";2025-02-03;1,99;1,99
+"?";Nein;"Dole Mini Bananen 250g";"Lebensmittel";"Obst";"Bananen, frisch";"Dole";"E-FoodService";"";1;0,25;"kg";2025-12-12;1,06;4,24
+"?";Nein;"Banane Mini 250g";"Lebensmittel";"Obst";"Bananen, frisch";"-";"REWE";"https://www.rewe.de/produkte/banane-mini-250g/9097187";1;0,25;"kg";2025-10-17;1,39;5,56
+"?";Nein;"Banane Mini 250g";"Lebensmittel";"Obst";"Bananen, frisch";"-";"REWE";"https://www.rewe.de/produkte/banane-mini-250g/9097187";1;0,25;"kg";2025-05-30;1,39;5,56
+"?";Nein;"S.L. Bananen, je kg";"Lebensmittel";"Obst";"Bananen, frisch";"-";"E center";"";1;1;"kg";2025-05-02;2,59;2,59
+"?";Ja;"Bio-Fairtrade-Bananen, lose,";"Lebensmittel";"Obst";"Bananen, frisch";"-";"Lidl";"https://www.lidl.de/p/bio-fairtrade-bananen-lose/p10057106";1;1;"kg";2025-04-28;1,99;1,99
+"?";Ja;"Bio Bananen fairtrade, je kg";"Lebensmittel";"Obst";"Bananen, frisch";"-";"Aldi Süd";"";1;1;"kg";2025-04-27;1,49;1,49
+"?";Ja;"Bio-Fairtrade-Bananen, lose,";"Lebensmittel";"Obst";"Bananen, frisch";"-";"Lidl";"https://www.lidl.de/p/bio-fairtrade-bananen-lose/p10057106";1;1;"kg";2025-04-27;1,99;1,99
+"?";Nein;"Bananen RFA, je kg";"Lebensmittel";"Obst";"Bananen, frisch";"-";"Aldi Süd";"";1;1;"kg";2025-04-11;1,00;1,00
+"?";Ja;"Bio Bananen fairtrade, je kg";"Lebensmittel";"Obst";"Bananen, frisch";"Bio";"Aldi Süd";"";1;1;"kg";2025-04-05;1,69;1,69
+"?";Nein;"Gut & Günstig Bananen, je kg";"Lebensmittel";"Obst";"Bananen, frisch";"Gut & Günstig";"E center";"";1;1;"kg";2025-02-01;1,00;1,00
+"?";Nein;"S.L. Bananen, je kg";"Lebensmittel";"Obst";"Bananen, frisch";"-";"E center";"";1;1;"kg";2024-12-31;2,49;2,49
+"?";Nein;"Ecuador./kolumb. Bananen, lose   je kg";"Lebensmittel";"Obst";"Bananen, frisch";"Ecuador./kolumb. Bananen, lose";"Kaufland";"";1;1;"kg";2025-03-17;0,88;0,88
+"?";Ja;"Bio Bananen fairtrade, je kg";"Lebensmittel";"Obst";"Bananen, frisch";"Bio";"Aldi Süd";"";1;1;"kg";2025-03-10;1,99;1,99
+"?";Nein;"Costa-rican. Bananen";"Lebensmittel";"Obst";"Bananen, frisch";"-";"Kaufland";"";1;1;"kg";2025-03-07;1,49;1,49
+"?";Nein;"Demeter costa-rican. Bananen, lose";"Lebensmittel";"Obst";"Bananen, frisch";"Demeter";"Kaufland";"";1;1;"kg";2025-03-07;1,99;1,99
+"?";Ja;"Bio Banane";"Lebensmittel";"Obst";"Bananen, frisch";"-";"REWE";"https://www.rewe.de/produkte/bio-banane-ca-200g/1930502";1;1;"kg";2025-03-03;1,99;1,99
+"?";Nein;"Chiquita Banane";"Lebensmittel";"Obst";"Bananen, frisch";"Chiquita";"REWE";"https://www.rewe.de/produkte/chiquita-banane-ca-200g/7230923";1;1;"kg";2025-03-03;1,99;1,99
+"?";Nein;"REWE Beste Wahl Banane";"Lebensmittel";"Obst";"Bananen, frisch";"REWE Beste Wahl";"REWE";"https://www.rewe.de/produkte/rewe-beste-wahl-banane-ca-200g/1028378";1;1;"kg";2025-03-03;1,99;1,99
+"?";Nein;"Bananen RFA, je kg";"Lebensmittel";"Obst";"Bananen, frisch";"-";"Aldi Süd";"";1;1;"kg";2025-02-24;1,29;1,29
+"?";Nein;"Bananen 1 kg";"Lebensmittel";"Obst";"Bananen, frisch";"-";"Netto";"";1;1;"kg";2025-02-17;1,11;1,11
+"?";Nein;"Bananen 1 kg";"Lebensmittel";"Obst";"Bananen, frisch";"-";"Netto";"";1;1;"kg";2025-02-15;1,29;1,29
+"?";Nein;"Chiquita Bananen, je kg";"Lebensmittel";"Obst";"Bananen, frisch";"Chiquita";"Marktkauf";"";1;1;"kg";2025-02-08;2,99;2,99
+"?";Nein;"Chiquita Banane";"Lebensmittel";"Obst";"Bananen, frisch";"Chiquita";"REWE";"https://www.rewe.de/produkte/chiquita-banane-ca-200g/7230923";1;1;"kg";2025-02-05;2,49;2,49
+"?";Nein;"REWE Beste Wahl Banane";"Lebensmittel";"Obst";"Bananen, frisch";"REWE Beste Wahl";"REWE";"https://www.rewe.de/produkte/rewe-beste-wahl-banane-ca-200g/1028378";1;1;"kg";2025-02-05;1,79;1,79
+"?";Nein;"Fairtrade-Baby-Bananen";"Lebensmittel";"Obst";"Bananen, frisch";"-";"Lidl";"https://www.lidl.de/p/fairtrade-baby-bananen/p10047466?pageId=10006065&tabCode=Current_Sales_Week";1;1;"kg";2025-02-03;0,99;0,99
+"?";Nein;"Fairtrade-Bananen, lose";"Lebensmittel";"Obst";"Bananen, frisch";"-";"Lidl";"https://www.lidl.de/p/fairtrade-bananen-lose/p10047465?pageId=10006065&tabCode=Current_Sales_Week";1;1;"kg";2025-02-03;1,89;1,89
+"?";Nein;"Ecuador./kolumb. Bananen, lose   je kg";"Lebensmittel";"Obst";"Bananen, frisch";"Ecuador./kolumb. Bananen, lose";"Kaufland";"";1;1;"kg";2025-01-30;0,95;0,95
+"?";Nein;"Chiquita Banane";"Lebensmittel";"Obst";"Bananen, frisch";"Chiquita";"REWE";"https://www.rewe.de/produkte/chiquita-banane-ca-200g/7230923";1;1;"kg";2025-01-24;1,99;1,99
+"?";Nein;"REWE Beste Wahl Banane";"Lebensmittel";"Obst";"Bananen, frisch";"REWE Beste Wahl";"REWE";"https://www.rewe.de/produkte/rewe-beste-wahl-banane-ca-200g/1028378";1;1;"kg";2025-01-24;1,99;1,99
+"?";Nein;"Costa-rican./ecuador. Babybananen   je 250-g-Packg.";"Lebensmittel";"Obst";"Bananen, frisch";"Costa-rican./ecuador. Babybananen";"Kaufland";"";1;0,25;"kg";2025-01-20;0,99;3,96
+"?";Nein;"Bananen";"Lebensmittel";"Obst";"Bananen, frisch";"-";"Lidl";"";1;1;"kg";2025-01-04;1,29;1,29
+"?";Nein;"Banane Mini 250g";"Lebensmittel";"Obst";"Bananen, frisch";"-";"REWE";"https://www.rewe.de/produkte/banane-mini-250g/9097187";1;0,25;"kg";2024-12-31;1,39;5,56
+"?";Ja;"Bio Banane";"Lebensmittel";"Obst";"Bananen, frisch";"-";"REWE";"https://www.rewe.de/produkte/bio-banane-ca-200g/1930502";1;1;"kg";2024-12-31;1,99;1,99
+"?";Nein;"Chiquita Banane";"Lebensmittel";"Obst";"Bananen, frisch";"Chiquita";"REWE";"https://www.rewe.de/produkte/chiquita-banane-ca-200g/7230923";1;1;"kg";2024-12-31;2,49;2,49
+"?";Nein;"REWE Beste Wahl Banane";"Lebensmittel";"Obst";"Bananen, frisch";"REWE Beste Wahl";"REWE";"https://www.rewe.de/produkte/rewe-beste-wahl-banane-ca-200g/1028378";1;1;"kg";2024-12-31;1,79;1,79
+"?";Nein;"Bananen";"Lebensmittel";"Obst";"Bananen, frisch";"-";"Lidl";"https://www.lidl.de/p/bananen/p10032159?pageId=10006065&tabCode=Current_Sales_Week";1;1;"kg";2024-12-30;1,29;1,29
+"?";Ja;"Bio-Fairtrade-Bananen, lose";"Lebensmittel";"Obst";"Bananen, frisch";"-";"Lidl";"https://www.lidl.de/p/bio-fairtrade-bananen-lose/p10047464?pageId=10006065&tabCode=Current_Sales_Week";1;1;"kg";2024-12-30;1,99;1,99
+"?";Nein;"Fairtrade-Baby-Bananen";"Lebensmittel";"Obst";"Bananen, frisch";"-";"Lidl";"https://www.lidl.de/p/fairtrade-baby-bananen/p10047466?pageId=10006065&tabCode=Current_Sales_Week";1;0,25;"kg";2024-12-30;0,99;3,96
+"?";Nein;"Fairtrade-Bananen, lose";"Lebensmittel";"Obst";"Bananen, frisch";"-";"Lidl";"https://www.lidl.de/p/fairtrade-bananen-lose/p10047465?pageId=10006065&tabCode=Current_Sales_Week";1;1;"kg";2024-12-30;1,89;1,89
+"?";Nein;"Bananen";"Lebensmittel";"Obst";"Bananen, frisch";"-";"E center";"";1;1;"kg";2024-12-27;2,49;2,49
+"?";Nein;"Demeter costa-rican. Bananen, lose";"Lebensmittel";"Obst";"Bananen, frisch";"Demeter";"Kaufland";"https://filiale.kaufland.de/angebote/uebersicht.html?kloffer-category=02_Obst__Gemuese__Pflanzen&kloffer-articleID=01214306";1;1;"kg";2024-12-27;1,99;1,99
+"4316268397988";Nein;"Santa Claus in Town Jamaica Rumkugeln, 200g";"Lebensmittel";"Süßigkeiten";"Rumkugeln";"Santa Claus in Town";"Netto";"";1;0,2;"kg";2026-12-07;1,39;6,95
+"?";Nein;"EDEKA Herzstücke Rum Kugeln 250g";"Lebensmittel";"Süßigkeiten";"Rumkugeln";"EDEKA Herzstücke";"E center";"";1;0,25;"kg";2026-07-31;2,49;9,96
+"?";Nein;"WINTERTRAUM Jamaica Rum Kugeln 200g";"Lebensmittel";"Süßigkeiten";"Rumkugeln";"WINTERTRAUM";"Aldi Süd";"";1;0,2;"kg";2025-12-30;0,99;4,95
+"4316268397988";Nein;"Santa Claus in Town Jamaica Rumkugeln, 200g";"Lebensmittel";"Süßigkeiten";"Rumkugeln";"Santa Claus in Town";"Netto";"";1;0,2;"kg";2025-12-16;1,39;6,95
+"4316268398756";Nein;"Santa Claus in Town Marzipan Kartopffeln, 125g";"Lebensmittel";"Süßigkeiten";"Marzipan-Kartoffeln";"Santa Claus in Town";"Netto";"";1;0,125;"kg";2026-12-07;1,29;10,32
+"?";Nein;"WINTERTRAUM Dominosteine 250 g, Zartbitter";"Lebensmittel";"Süßigkeiten";"Dominosteine";"WINTERTRAUM";"Aldi Süd";"https://www.aldi-sued.de/produkt/wintertraum-dominosteine-250-g-zartbitter-000000000000318798";1;0,25;"kg";2026-11-25;2,99;11,96
+"4316268373340";Nein;"Santa Claus in Town Dominosteine Zartbitter 250g";"Lebensmittel";"Süßigkeiten";"Dominosteine";"Santa Claus in Town";"Netto";"";1;0,25;"kg";2026-11-13;2,54;10,16
+"?";Nein;"WINTERTRAUM Dominosteine 250 g, Zartbitter";"Lebensmittel";"Süßigkeiten";"Dominosteine";"WINTERTRAUM";"Aldi Süd";"";1;0,25;"kg";2026-01-23;2,69;10,76
+"?";Nein;"WINTERTRAUM Dominosteine 250 g, Zartbitter";"Lebensmittel";"Süßigkeiten";"Dominosteine";"WINTERTRAUM";"Aldi Süd";"https://www.aldi-sued.de/de/p.wintertraum-dominosteine--g-zartbitter.000000000000318798.html";1;0,25;"kg";2026-01-16;2,69;10,76
+"?";Nein;"WINTERTRAUM Dominosteine 250 g, Zartbitter";"Lebensmittel";"Süßigkeiten";"Dominosteine";"WINTERTRAUM";"Aldi Süd";"https://www.aldi-sued.de/de/p.wintertraum-dominosteine--g-zartbitter.000000000000318798.html";1;0,25;"kg";2026-01-10;2,69;10,76
+"?";Nein;"WINTERTRAUM Dominosteine 250 g, Zartbitter";"Lebensmittel";"Süßigkeiten";"Dominosteine";"WINTERTRAUM";"Aldi Süd";"https://www.aldi-sued.de/de/p.wintertraum-dominosteine--g-zartbitter.000000000000318798.html";1;0,25;"kg";2025-12-30;2,69;10,76
+"?";Nein;"WINTERTRAUM Dominosteine 250 g, Zartbitter";"Lebensmittel";"Süßigkeiten";"Dominosteine";"WINTERTRAUM";"Aldi Süd";"https://www.aldi-sued.de/de/p.wintertraum-dominosteine--g-zartbitter.000000000000318798.html";1;0,25;"kg";2025-12-22;2,69;10,76
+"4316268373340";Nein;"Santa Claus in Town Dominosteine Zartbitter 250g";"Lebensmittel";"Süßigkeiten";"Dominosteine";"Santa Claus in Town";"Netto";"";1;0,25;"kg";2025-12-16;2,69;10,76
+"?";Nein;"WINTERTRAUM Dominosteine 250 g, Zartbitter";"Lebensmittel";"Süßigkeiten";"Dominosteine";"WINTERTRAUM";"Aldi Süd";"https://www.aldi-sued.de/de/p.wintertraum-dominosteine--g-zartbitter.000000000000318798.html";1;0,25;"kg";2025-12-15;2,69;10,76
+"?";Nein;"WINTERTRAUM Dominosteine 250 g, Zartbitter";"Lebensmittel";"Süßigkeiten";"Dominosteine";"WINTERTRAUM";"Aldi Süd";"https://www.aldi-sued.de/de/p.wintertraum-dominosteine--g-zartbitter.000000000000318798.html";1;0,25;"kg";2025-12-08;2,69;10,76
+"?";Nein;"WINTERTRAUM Dominosteine 250 g, Zartbitter";"Lebensmittel";"Süßigkeiten";"Dominosteine";"WINTERTRAUM";"Aldi Süd";"https://www.aldi-sued.de/de/p.wintertraum-dominosteine--g-zartbitter.000000000000318798.html";1;0,25;"kg";2025-12-01;2,99;11,96
+"?";Nein;"REWE Beste Wahl Dominosteine 175g";"Lebensmittel";"Süßigkeiten";"Dominosteine";"REWE Beste Wahl";"REWE";"https://www.rewe.de/produkte/rewe-beste-wahl-dominosteine-175g/577211";1;0,175;"kg";2025-11-29;2,79;15,94
+"?";Nein;"EDEKA Herzstücke Dominosteine 175g";"Lebensmittel";"Süßigkeiten";"Dominosteine";"EDEKA Herzstücke";"E center";"";1;0,175;"kg";2025-11-26;2,99;17,09
+"?";Nein;"WINTERTRAUM Dominosteine 250 g, Zartbitter";"Lebensmittel";"Süßigkeiten";"Dominosteine";"WINTERTRAUM";"Aldi Süd";"https://www.aldi-sued.de/de/p.wintertraum-dominosteine--g-zartbitter.000000000000318798.html";1;0,25;"kg";2025-11-22;2,99;11,96
+"?";Nein;"Spitzpaprika rot, aus Marokko, Klasse I, 500g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"Marlin Groupe";"Netto";"";1;0,5;"kg";2026-12-19;1,79;3,58
+"?";Ja;"Spitzpaprika Bio, Ursprung: Spanien, Klasse I, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,18;"kg";2026-11-25;2,29;12,72
+"?";Nein;"frutal Spitzpaprika 500g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"frutal";"E center";"";1;0,5;"kg";2026-11-24;2,99;5,98
+"?";Ja;"Bio Spitzpaprika 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Netto";"";1;0,18;"kg";2026-11-13;1,99;11,06
+"?";Ja;"Spitzpaprika Bio, Ursprung: Spanien, Klasse I, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,18;"kg";2026-10-19;2,19;12,17
+"?";Nein;"Natur Lieblinge Spitzpaprika rot, Klasse I, 500g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"NaturLieblinge";"Aldi Süd";"";1;0,5;"kg";2026-09-28;1,99;3,98
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2026-09-22;2,99;16,61
+"?";Nein;"Spitzpaprika 350g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Kaufland";"";1;0,35;"kg";2026-09-07;2,99;8,54
+"?";Nein;"Spitzpaprika rot, 500g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Lidl";"";1;0,5;"kg";2026-09-05;1,99;3,98
+"?";Nein;"Spitzpaprika rot, Spanien/Marokko, Klasse I, 500g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,5;"kg";2026-08-24;1,89;3,78
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2026-08-21;2,99;16,61
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2026-08-13;2,99;16,61
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2026-07-28;2,99;16,61
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2026-07-24;2,59;14,39
+"?";Nein;"Unser Bayern Spitzpaprika Mix 350g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"Unser Bayern";"Aldi Süd";"";1;0,35;"kg";2026-07-23;2,49;7,11
+"?";Nein;"Spitzpaprika rot aus Spanien, Klasse I, 230 g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,23;"kg";2026-07-08;2,99;13,00
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2026-06-22;1,79;9,94
+"?";Ja;"Spitzpaprika Bio, Ursprung: Spanien, Klasse I, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,18;"kg";2026-06-08;2,29;12,72
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2026-06-06;2,99;16,61
+"?";Ja;"Spitzpaprika Bio, Ursprung: Spanien, Klasse I, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,18;"kg";2026-05-28;2,29;12,72
+"?";Ja;"Spitzpaprika Bio, Ursprung: Spanien, Klasse I, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,18;"kg";2026-05-13;2,29;12,72
+"?";Ja;"Spitzpaprika Bio, Ursprung: Spanien, Klasse I, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,18;"kg";2026-04-29;1,69;9,39
+"?";Ja;"Spitzpaprika Bio, Ursprung: Spanien, Klasse I, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,18;"kg";2026-04-20;1,99;11,06
+"?";Ja;"Spitzpaprika Bio, Ursprung: Spanien, Klasse I, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,18;"kg";2026-04-11;1,59;8,83
+"?";Ja;"Spitzpaprika Bio, Ursprung: Spanien, Klasse I, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,18;"kg";2026-03-26;1,99;11,06
+"?";Ja;"Spitzpaprika Bio, Ursprung: Spanien, Klasse I, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,18;"kg";2026-03-19;1,99;11,06
+"?";Ja;"Spitzpaprika Bio, Ursprung: Spanien, Klasse I, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,18;"kg";2026-03-02;1,89;10,50
+"?";Ja;"Bio Spitzpaprika 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Netto";"";1;0,18;"kg";2026-02-26;1,99;11,06
+"?";Ja;"Spitzpaprika Bio, Ursprung: Spanien, Klasse I, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,18;"kg";2026-02-10;1,79;9,94
+"?";Ja;"Spitzpaprika Bio, Ursprung: Spanien, Klasse I, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,18;"kg";2026-02-02;1,79;9,94
+"?";Ja;"Spitzpaprika Bio, Ursprung: Spanien, Klasse I, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,18;"kg";2026-01-28;1,79;9,94
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2026-01-22;2,79;15,50
+"?";Ja;"Spitzpaprika Bio, Ursprung: Spanien, Klasse I, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,18;"kg";2026-01-22;1,79;9,94
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2026-01-09;2,79;15,50
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2025-12-30;1,99;11,06
+"?";Nein;"Spitzpaprika rot aus Marokko, Spanien oder Ungarn, Klasse I, 500 g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,5;"kg";2025-12-27;2,22;4,44
+"?";Ja;"Spitzpaprika Bio, Ursprung: Spanien, Klasse I, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,18;"kg";2025-12-15;1,89;10,50
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2025-12-12;2,79;15,50
+"?";Nein;"Spitzpaprika rot, Spanien/Marokko, Klasse I, 500g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,5;"kg";2025-12-01;1,39;2,78
+"?";Ja;"Spitzpaprika Bio, Ursprung: Spanien, Klasse I, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,18;"kg";2025-12-01;1,79;9,94
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2025-11-26;2,79;15,50
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2025-11-10;2,79;15,50
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2025-10-28;2,49;13,83
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2025-10-24;2,49;13,83
+"?";Ja;"REWE Bio Spitzpaprika rot 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"REWE Bio";"REWE";"https://www.rewe.de/produkte/rewe-bio-paprika-spitz-rot-180g/9897677";1;0,18;"kg";2025-10-17;2,69;14,94
+"?";Nein;"Spitzpaprika rot aus Spanien, Klasse I, 230 g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,23;"kg";2025-10-17;2,49;10,83
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2025-10-14;2,49;13,83
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2025-10-08;2,49;13,83
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2025-10-02;2,49;13,83
+"?";Ja;"Demeter Bio Spitzenpaprika 250g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"Demeter";"E center";"";1;0,25;"kg";2025-09-24;2,15;8,60
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2025-09-24;2,99;16,61
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2025-09-15;2,99;16,61
+"?";Ja;"REWE Bio Spitzpaprika rot 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"REWE Bio";"REWE";"https://www.rewe.de/produkte/rewe-bio-paprika-spitz-rot-180g/9897677";1;0,18;"kg";2025-09-13;2,69;14,94
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2025-08-28;2,99;16,61
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2025-08-22;3,49;19,39
+"?";Nein;"Spitzpaprika rot, Spanien/Marokko, Klasse I";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,5;"kg";2025-07-25;1,35;2,70
+"?";Ja;"REWE Bio Spitzpaprika rot 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"REWE Bio";"REWE";"https://www.rewe.de/produkte/rewe-bio-paprika-spitz-rot-180g/9897677";1;0,18;"kg";2025-07-09;2,22;12,33
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2025-07-05;1,49;8,28
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2025-06-24;2,49;13,83
+"?";Nein;"Unsere Heimat Spitzpaprika rot, 230g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"Unsere Heimat";"E-FoodService";"";1;0,25;"kg";2025-06-17;2,13;8,52
+"?";Nein;"Unsere Heimat Spitzpaprika rot, 230g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"Unsere Heimat";"E-FoodService";"";1;0,23;"kg";2025-06-17;2,13;9,26
+"?";Nein;"Dtsch. Spitzpaprika-Mix   je 350-g-Packg.";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"Dtsch. Spitzpaprika-Mix";"Kaufland";"";1;0,35;"kg";2025-06-14;2,49;7,11
+"?";Ja;"REWE Bio Spitzpaprika rot 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"REWE Bio";"REWE";"https://www.rewe.de/produkte/rewe-bio-paprika-spitz-rot-180g/9897677";1;0,18;"kg";2025-06-13;2,79;15,50
+"?";Ja;"REWE Bio Spitzpaprika rot 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"REWE Bio";"REWE";"https://www.rewe.de/produkte/rewe-bio-paprika-spitz-rot-180g/9897677";1;0,18;"kg";2025-05-30;2,79;15,50
+"?";Nein;"Spitzpaprika rot aus Marokko oder Ungarn, Klasse I, 500 g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,5;"kg";2025-05-25;1,99;3,98
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2025-05-11;2,49;13,83
+"?";Ja;"REWE Bio Spitzpaprika rot 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"REWE Bio";"REWE";"https://www.rewe.de/produkte/rewe-bio-paprika-spitz-rot-180g/9897677";1;0,18;"kg";2025-05-10;2,99;16,61
+"?";Ja;"Spitzpaprika Bio, Ursprung: Spanien, Klasse I, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Aldi Süd";"";1;0,18;"kg";2025-04-17;0,99;5,50
+"?";Nein;"Spitzpaprika rot, je kg";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;1;"kg";2025-04-12;14,90;14,90
+"?";Ja;"REWE Bio Spitzpaprika rot 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"REWE Bio";"REWE";"https://www.rewe.de/produkte/rewe-bio-paprika-spitz-rot-180g/9897677";1;0,18;"kg";2025-03-18;2,79;15,50
+"?";Nein;"Marokk./span. Spitzpaprika, rot oder weiß, Kl. I, 500g-Packung";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"Kaufland";"";1;0,5;"kg";2025-03-07;1,29;2,58
+"?";Ja;"REWE Bio Spitzpaprika rot 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"REWE Bio";"REWE";"https://www.rewe.de/produkte/rewe-bio-paprika-spitz-rot-180g/9897677";1;0,18;"kg";2025-02-27;2,79;15,50
+"?";Nein;"Spitzpaprika rot aus Marokko oder Ungarn, Klasse I, 500 g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,5;"kg";2025-02-13;1,99;3,98
+"?";Ja;"REWE Bio Spitzpaprika rot 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"REWE";"https://www.rewe.de/produkte/rewe-bio-paprika-spitz-rot-180g/9897677";1;0,18;"kg";2025-02-05;2,59;14,39
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2025-02-03;1,99;11,06
+"?";Ja;"Bio Spitzpaprika rot, Ursprung: Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"E center";"";1;0,18;"kg";2025-01-22;2,99;16,61
+"?";Nein;"Paprika Sweet Palermo 200g, Spitzpaprika";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"REWE";"https://www.rewe.de/produkte/paprika-sweet-palermo-200g/8068093";1;0,2;"kg";2024-12-31;1,79;8,95
+"?";Ja;"REWE Bio Spitzpaprika rot 180g";"Lebensmittel";"Gemüse";"Paprika (spitz, frisch)";"-";"REWE";"https://www.rewe.de/produkte/rewe-bio-paprika-spitz-rot-180g/9897677";1;0,18;"kg";2024-12-31;2,29;12,72
+"?";Nein;"Steinemann Grobe Leberwurst 250g";"Lebensmittel";"Wurst";"Leberwurst";"Steinemann";"Netto";"";1;0,25;"kg";2026-12-19;1,29;5,16
+"?";Nein;"GUT DREI EICHEN Landleberwurst 250 g, Grob";"Lebensmittel";"Wurst";"Leberwurst";"GUT DREI EICHEN";"Aldi Süd";"https://www.aldi-sued.de/produkt/gut-drei-eichen-landleberwurst-250-g-grob-000000000203227006";1;0,25;"kg";2026-11-03;1,29;5,16
+"?";Nein;"Hofmaier Leberwurst 175g";"Lebensmittel";"Wurst";"Leberwurst";"Hofmaier";"Netto";"";1;0,175;"kg";2026-10-30;1,00;5,71
+"?";Nein;"Gut Drei Eichen Leberwurst grob, 175g";"Lebensmittel";"Wurst";"Leberwurst";"GUT DREI EICHEN";"Aldi Süd";"";1;0,175;"kg";2026-04-14;1,29;7,37
+"?";Nein;"Gut Drei Eichen Leberwurst grob, 175g";"Lebensmittel";"Wurst";"Leberwurst";"GUT DREI EICHEN";"Aldi Süd";"";1;0,175;"kg";2025-09-23;1,11;6,34
+"?";Nein;"Aus eigener Herstellung Kalbsleberwurst  je 100 g";"Lebensmittel";"Wurst";"Leberwurst";"Aus eigener Herstellung";"Kaufland";"";1;0,1;"kg";2025-05-17;0,99;9,90
+"?";Nein;"Rügenwalder Mühle Pommersche Leberwurst, versch. Sorten, 125 g";"Lebensmittel";"Wurst";"Leberwurst";"Rügenwalder Mühle";"E center";"";1;0,125;"kg";2025-03-31;1,39;11,12
+"?";Nein;"Aus eigener Herstellung Pfälzer Leberwurst  je 100 g";"Lebensmittel";"Wurst";"Leberwurst";"Aus eigener Herstellung";"Kaufland";"";1;0,1;"kg";2025-03-17;0,69;6,90
+"?";Ja;"BESH Bio-Leberwurst 200g";"Lebensmittel";"Wurstkonserven";"Leberwurst (Konserve)";"Bäuerliche Erzeugergemeinschaft Schwäbisch Hall";"REWE";"https://www.rewe.de/produkte/besh-bio-leberwurst-200g/862228";1;0,2;"kg";2025-03-03;4,29;21,45
+"?";Nein;"RÜGENWALDER MÜHLE Pommersche Gutsleberwurst  je 100 g";"Lebensmittel";"Wurst";"Leberwurst";"Rügenwalder Mühle";"Kaufland";"";1;0,1;"kg";2025-02-20;1,29;12,90
+"?";Nein;"Pommersche Gutsleberwurst grob oder fein mit echtem Pommerschen Buchenholz geräuchert, hergestellt nach altbewährtem Rezept, 100 g";"Lebensmittel";"Wurst";"Leberwurst";"Frischetheke";"E center";"";1;0,1;"kg";2025-02-01;1,99;19,90
+"?";Nein;"RÜGENWALDER MÜHLE  Leberwurst  je 125-g-Becher";"Lebensmittel";"Wurst";"Leberwurst";"Rügenwalder Mühle";"Kaufland";"";1;0,125;"kg";2025-01-23;1,49;11,92
+"4001325002386";Nein;"Naturpark Quelle, Medium, 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Naturpark Quelle";"E-FoodService";"";12;0,7;"l";2026-12-11;4,15;0,49
+"?";Nein;"Bad Kissinger Naturelle 12x0,75l";"Lebensmittel";"Getränke";"Wasser";"Bad Kissinger";"Netto";"";12;0,75;"l";2026-12-07;3,99;0,44
+"?";Nein;"Naturalis, still, medium oder classic, 9x0,5l";"Lebensmittel";"Getränke";"Wasser";"Naturalis";"Netto";"";9;0,5;"l";2026-12-07;1,35;0,30
+"?";Nein;"Schwarzwald Brunnen Mineralwasser Classic oder Medium, 12 x 0,7 L";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Brunnen";"E center";"";12;0,7;"l";2026-12-04;3,49;0,42
+"?";Nein;"Naturpark Medium oder Naturelle 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Naturpark";"E-FoodService";"";12;1;"l";2026-10-01;4,15;0,35
+"?";Nein;"Frische Brise 12 x 0,7 l";"Lebensmittel";"Getränke";"Wasser";"Frische Brise";"E center";"";12;0,7;"l";2026-09-18;3,49;0,42
+"?";Nein;"Bad Kissinger Naturelle 12x0,75l";"Lebensmittel";"Getränke";"Wasser";"Bad Kissinger";"Netto";"";12;0,75;"l";2026-09-16;4,99;0,55
+"?";Nein;"Marius Quelle 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Marius Quelle";"Netto";"";12;0,7;"l";2026-09-16;3,29;0,39
+"?";Nein;"Naturalis, still, medium oder classic, 6x1,5l";"Lebensmittel";"Getränke";"Wasser";"Naturalis";"Netto";"";6;1,5;"l";2026-08-29;1,74;0,19
+"?";Nein;"Bad Kissinger Naturelle 12x0,75l";"Lebensmittel";"Getränke";"Wasser";"Bad Kissinger";"Netto";"";12;0,75;"l";2026-08-29;4,99;0,55
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"";1;1,5;"l";2026-08-19;0,25;0,17
+"?";Nein;"Marius Quelle 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Marius Quelle";"Netto";"";12;0,7;"l";2026-08-14;3,29;0,39
+"?";Nein;"Witaquelle 20x0,5l";"Lebensmittel";"Getränke";"Wasser";"Witaquelle";"Netto";"";20;0,5;"l";2026-08-14;5,29;0,53
+"?";Nein;"Schwarzwald Brunnen Mineralwasser Classic oder Medium, 12 x 0,7 L";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Brunnen";"E center";"";12;0,7;"l";2026-07-31;3,99;0,48
+"?";Nein;"Naturalis, still, medium oder classic, 9x0,5l";"Lebensmittel";"Getränke";"Wasser";"Naturalis";"Netto";"";9;0,5;"l";2026-07-30;1,35;0,30
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"";1;1,5;"l";2026-07-23;0,29;0,19
+"?";Nein;"Schwarzwald Brunnen Mineralwasser Classic oder Medium, 12 x 0,7 L";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Brunnen";"E center";"";12;0,7;"l";2026-06-27;3,99;0,48
+"?";Nein;"Naturalis, still, medium oder classic, 9x0,5l";"Lebensmittel";"Getränke";"Wasser";"Naturalis";"Netto";"";9;0,5;"l";2026-06-26;1,35;0,30
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"";1;1,5;"l";2026-06-24;0,25;0,17
+"?";Nein;"Aqua Römer Naturelle 12x0,75l";"Lebensmittel";"Getränke";"Wasser";"Aqua Römer";"E-FoodService";"";12;0,75;"l";2026-06-18;5,70;0,63
+"?";Nein;"Schwarzwald Brunnen Mineralwasser Classic oder Medium, 12 x 0,7 L";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Brunnen";"E center";"";12;0,7;"kg";2026-06-03;3,99;0,48
+"?";Nein;"Naturalis, still, medium oder classic, 9x0,5l";"Lebensmittel";"Getränke";"Wasser";"Naturalis";"Netto";"";9;0,5;"kg";2026-05-30;1,35;0,30
+"?";Nein;"Schwarzwald Brunnen Mineralwasser Classic oder Medium, 12 x 0,7 L";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Brunnen";"E center";"";12;0,7;"kg";2026-05-28;3,99;0,48
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"";1;1,5;"kg";2026-04-22;0,29;0,19
+"?";Nein;"Naturalis, still, medium oder classic, 9x0,5l";"Lebensmittel";"Getränke";"Wasser";"Naturalis";"Netto";"";9;0,5;"kg";2026-04-20;2,70;0,60
+"?";Nein;"Schwarzwald Brunnen Mineralwasser Classic oder Medium, 12 x 0,7 L";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Brunnen";"E center";"";12;0,7;"kg";2026-04-13;2,99;0,36
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"";1;0,5;"l";2026-03-10;0,25;0,50
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"";1;0,5;"kg";2026-03-10;0,25;0,50
+"?";Nein;"Schwarzwald Brunnen Mineralwasser Classic oder Medium, 12 x 0,7 L";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Brunnen";"E center";"";12;0,7;"kg";2026-03-09;3,99;0,48
+"?";Nein;"Black Forest 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"E center";"";12;0,7;"l";2026-02-13;7,99;0,95
+"?";Nein;"Black Forest 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"E center";"";12;0,7;"kg";2026-02-13;7,99;0,95
+"?";Nein;"Naturalis, still, medium oder classic, 9x0,5l";"Lebensmittel";"Getränke";"Wasser";"Naturalis";"Netto";"";9;0,5;"kg";2026-02-09;1,35;0,30
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;1,5;"kg";2026-01-28;0,29;0,19
+"?";Nein;"Black Forest 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"E center";"";12;0,7;"kg";2026-01-27;7,99;0,95
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-mineralwasser-medium--ml.000000000000522675.html";1;0,25;"kg";2026-01-23;0,15;0,60
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;0,25;"kg";2026-01-23;0,29;1,16
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-mineralwasser-medium--ml.000000000000522675.html";1;0,25;"kg";2026-01-16;0,15;0,60
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;0,25;"kg";2026-01-16;0,29;1,16
+"?";Nein;"Black Forest 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"E center";"";12;0,25;"kg";2026-01-16;7,99;2,66
+"?";Nein;"Schwarzwald Brunnen Mineralwasser Classic oder Medium, 12 x 0,7 L";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Brunnen";"E center";"";12;0,25;"kg";2026-01-16;3,33;1,11
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-mineralwasser-medium--ml.000000000000522675.html";1;0,25;"kg";2026-01-10;0,15;0,60
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;0,25;"kg";2026-01-10;0,29;1,16
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-mineralwasser-medium--ml.000000000000522675.html";1;0,25;"kg";2025-12-30;0,15;0,60
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;0,25;"kg";2025-12-30;0,29;1,16
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-mineralwasser-medium--ml.000000000000522675.html";1;0,25;"kg";2025-12-22;0,15;0,60
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;0,25;"kg";2025-12-22;0,29;1,16
+"?";Nein;"Black Forest 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"E center";"";12;0,25;"kg";2025-12-18;7,99;2,66
+"?";Nein;"Schwarzwald Brunnen Mineralwasser Classic oder Medium, 12 x 0,7 L";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Brunnen";"E center";"";12;0,25;"kg";2025-12-18;3,99;1,33
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-mineralwasser-medium--ml.000000000000522675.html";1;0,25;"kg";2025-12-15;0,15;0,60
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;0,25;"kg";2025-12-15;0,29;1,16
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;0,25;"kg";2025-12-10;0,25;1,00
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;0,25;"kg";2025-12-08;0,29;1,16
+"?";Nein;"Black Forest 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"E center";"";12;0,25;"kg";2025-12-05;7,99;2,66
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-mineralwasser-medium--ml.000000000000522675.html";1;0,5;"kg";2025-11-22;0,15;0,30
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;1,5;"kg";2025-11-22;0,29;0,19
+"?";Nein;"Schwarzwald Brunnen Mineralwasser Classic oder Medium, 12 x 0,7 L";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Brunnen";"E center";"";12;0,7;"kg";2025-11-22;3,99;0,48
+"?";Nein;"Naturalis, still, medium oder classic, 9x0,5l";"Lebensmittel";"Getränke";"Wasser";"Naturalis";"Netto";"";9;0,5;"kg";2025-11-14;1,35;0,30
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-mineralwasser-medium--ml.000000000000522675.html";1;0,5;"kg";2025-11-10;0,15;0,30
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;1,5;"kg";2025-11-10;0,29;0,19
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-mineralwasser-medium--ml.000000000000522675.html";1;0,5;"kg";2025-11-04;0,15;0,30
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;1,5;"kg";2025-11-04;0,29;0,19
+"?";Nein;"Schwarzwald Brunnen Mineralwasser Classic oder Medium, 12 x 0,7 L";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Brunnen";"E center";"";12;0,7;"kg";2025-10-25;3,99;0,48
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-mineralwasser-medium--ml.000000000000522675.html";1;0,5;"kg";2025-10-20;0,15;0,30
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;1,5;"kg";2025-10-20;0,29;0,19
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-mineralwasser-medium--ml.000000000000522675.html";1;0,5;"kg";2025-10-17;0,15;0,30
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;1,5;"kg";2025-10-17;0,29;0,19
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;1,5;"kg";2025-10-07;0,25;0,17
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-mineralwasser-medium--ml.000000000000522675.html";1;0,5;"kg";2025-10-06;0,15;0,30
+"?";Nein;"Black Forest Medium oder Still 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"Marktkauf";"";12;0,7;"l";2025-10-04;7,99;0,95
+"?";Nein;"Black Forest Medium oder Still 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"Marktkauf";"";12;0,7;"kg";2025-10-04;7,99;0,95
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;1,5;"l";2025-09-29;0,29;0,19
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-mineralwasser-medium--ml.000000000000522675.html";1;0,5;"l";2025-09-29;0,15;0,30
+"?";Nein;"Black Forest 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"E center";"";12;0,7;"l";2025-09-26;7,99;0,95
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-mineralwasser-medium--ml.000000000000522675.html";1;0,5;"l";2025-09-19;0,25;0,50
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;1,5;"l";2025-09-15;0,29;0,19
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-mineralwasser-medium--ml.000000000000522675.html";1;0,5;"l";2025-09-15;0,15;0,30
+"?";Nein;"Naturpark Quelle Mineralwasser versch. Sorten, 12 x 1 L";"Lebensmittel";"Getränke";"Wasser";"Naturpark";"E center";"";12;1;"l";2025-09-13;3,49;0,29
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;1,5;"l";2025-09-10;0,25;0,17
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;1,5;"l";2025-09-09;0,29;0,19
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-mineralwasser-medium--ml.000000000000522675.html";1;0,5;"l";2025-09-09;0,15;0,30
+"?";Nein;"Black Forest Medium oder Still 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"Marktkauf";"";12;0,7;"l";2025-09-06;6,49;0,77
+"?";Nein;"Schwarzwald Brunnen Mineralwasser Classic oder Medium 24x0,7l";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Brunnen";"Marktkauf";"";24;0,7;"l";2025-09-06;3,99;0,24
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;1,5;"l";2025-09-01;0,29;0,19
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-mineralwasser-medium--ml.000000000000522675.html";1;0,5;"l";2025-09-01;0,15;0,30
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;1,5;"l";2025-08-25;0,29;0,19
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-mineralwasser-medium--ml.000000000000522675.html";1;0,5;"l";2025-08-25;0,15;0,30
+"?";Nein;"Black Forest Mineralwasser Still 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"REWE";"https://www.rewe.de/produkte/black-forest-mineralwasser-still-12x0-7l/1080820";12;0,7;"l";2025-07-09;7,99;0,95
+"?";Nein;"EiszeitQuell Mineralwasser spritzig 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"EiszeitQuell";"REWE";"https://www.rewe.de/produkte/eiszeitquell-mineralwasser-spritzig-12x0-7l/4648200";12;0,7;"l";2025-07-09;6,49;0,77
+"?";Nein;"Silberbrunnen Mineralwasser medium 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Silberbrunnen";"REWE";"https://www.rewe.de/produkte/silberbrunnen-mineralwasser-medium-12x0-7l/4783212";12;0,7;"l";2025-07-09;3,99;0,48
+"?";Nein;"Silberbrunnen Mineralwasser spritzig 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Silberbrunnen";"REWE";"https://www.rewe.de/produkte/silberbrunnen-mineralwasser-spritzig-12x0-7l/4648129";12;0,7;"l";2025-07-09;3,99;0,48
+"?";Nein;"Black Forest 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"E center";"";12;0,7;"l";2025-07-05;6,49;0,77
+"?";Nein;"Schwarzwald Brunnen Mineralwasser Classic oder Medium, 12 x 0,7 L";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Brunnen";"E center";"";12;0,7;"l";2025-07-05;3,99;0,48
+"?";Nein;"Schwarzwald Brunnen Mineralwasser Classic oder Medium 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Brunnen";"Marktkauf";"";12;0,7;"l";2025-06-18;3,99;0,48
+"?";Nein;"Schwarzwald Brunnen Mineralwasser Classic oder Medium 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Brunnen";"Marktkauf";"";12;0,25;"l";2025-06-18;3,99;1,33
+"?";Nein;"Black Forest 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"E center";"";12;0,25;"l";2025-06-07;6,49;2,16
+"?";Nein;"Black Forest Still 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"Weinhaus Binder";"";12;0,25;"l";2025-05-31;6,99;2,33
+"4008073125206";Nein;"Aspacher Klosterquelle, Medium, 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Aspacher Klosterquelle";"REWE";"https://www.rewe.de/produkte/klosterquelle-mineralwasser-medium-12x0-7l/4651154";12;0,7;"l";2025-05-30;3,79;0,45
+"?";Nein;"EiszeitQuell Mineralwasser spritzig 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"EiszeitQuell";"REWE";"https://www.rewe.de/produkte/eiszeitquell-mineralwasser-spritzig-12x0-7l/4648200";12;0,25;"l";2025-05-30;6,49;2,16
+"?";Nein;"Silberbrunnen Mineralwasser medium 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Silberbrunnen";"REWE";"https://www.rewe.de/produkte/silberbrunnen-mineralwasser-medium-12x0-7l/4783212";12;0,25;"l";2025-05-30;4,49;1,50
+"?";Nein;"Silberbrunnen Mineralwasser spritzig 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Silberbrunnen";"REWE";"https://www.rewe.de/produkte/silberbrunnen-mineralwasser-spritzig-12x0-7l/4648129";12;0,25;"l";2025-05-30;4,49;1,50
+"?";Nein;"Naturpark Merdium 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Naturpark";"E-FoodService";"";12;1;"l";2025-05-17;4,15;0,35
+"?";Nein;"ADELHOLZENER Mineralwasser  je 1-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"ADELHOLZENER";"Kaufland";"";1;1;"l";2025-05-17;0,49;0,49
+"?";Nein;"LÖWENSTEINER SPORT Mineralwasser  je Packg. 6 x 1-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"LÖWENSTEINER SPORT";"Kaufland";"";6;1;"l";2025-05-17;3,00;0,50
+"?";Nein;"TEINACHER Mineralwasser  je 1-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"TEINACHER";"Kaufland";"";1;1;"l";2025-05-17;0,50;0,50
+"?";Nein;"ADELHOLZENER Mineralwasser  je 1-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"ADELHOLZENER";"Kaufland";"";1;0,25;"l";2025-05-17;0,49;1,96
+"?";Nein;"LÖWENSTEINER SPORT Mineralwasser  je Packg. 6 x 1-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"LÖWENSTEINER SPORT";"Kaufland";"";6;0,25;"l";2025-05-17;3,00;2,00
+"?";Nein;"Naturpark Merdium 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Naturpark";"E-FoodService";"";12;0,25;"l";2025-05-17;4,15;1,38
+"?";Nein;"TEINACHER Mineralwasser  je 1-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"TEINACHER";"Kaufland";"";1;0,25;"l";2025-05-17;0,50;2,00
+"?";Nein;"Naturpark Quelle Mineralwasser versch. Sorten, 12 x 1 L";"Lebensmittel";"Getränke";"Wasser";"Naturpark";"E center";"";12;0,25;"l";2025-05-11;3,49;1,16
+"?";Nein;"Black Forest Mineralwasser Still 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"REWE";"https://www.rewe.de/produkte/black-forest-mineralwasser-still-12x0-7l/1080820";12;0,25;"l";2025-05-02;7,99;2,66
+"?";Nein;"Schwarzwald Brunnen Mineralwasser Classic oder Medium, 12 x 0,7 L";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Brunnen";"E center";"";12;0,25;"l";2025-05-02;3,99;1,33
+"?";Nein;"EiszeitQuell Mineralwasser spritzig 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"EiszeitQuell";"REWE";"https://www.rewe.de/produkte/eiszeitquell-mineralwasser-spritzig-12x0-7l/4648200";12;0,25;"l";2025-04-30;5,99;2,00
+"?";Nein;"Ensinger Sport versch Sorten, 9 x 1 L";"Lebensmittel";"Getränke";"Wasser";"Ensinger";"E center";"";9;1;"l";2025-04-27;5,49;0,61
+"?";Nein;"Ensinger Sport versch Sorten, 9 x 1 L";"Lebensmittel";"Getränke";"Wasser";"Ensinger";"E center";"";9;0,25;"l";2025-04-27;5,49;2,44
+"?";Nein;"Gerolsteiner Mineralwasser medium, Je 1,5 l; zzgl. -.25 Pfand";"Lebensmittel";"Getränke";"Wasser";"Gerolsteiner";"Lidl";"https://www.lidl.de/p/gerolsteiner-mineralwasser-medium/p10056656";1;1,5;"l";2025-04-25;0,79;0,53
+"?";Nein;"Gerolsteiner Mineralwasser medium, Je 1,5 l; zzgl. -.25 Pfand";"Lebensmittel";"Getränke";"Wasser";"Gerolsteiner";"Lidl";"https://www.lidl.de/p/gerolsteiner-mineralwasser-medium/p10056656";1;0,25;"l";2025-04-25;0,79;3,16
+"?";Nein;"Black Forest Medium oder Still 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"Marktkauf";"";12;0,25;"l";2025-04-17;6,49;2,16
+"?";Nein;"Black Forest Medium oder Still 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"Marktkauf";"";12;0,25;"l";2025-04-05;6,49;2,16
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-natuerliches-mineralwasser-medium--l.000000000000203661.html";1;0,25;"l";2025-04-01;0,29;1,16
+"?";Nein;"Schwarzwald Brunnen Mineralwasser Classic oder Medium, 12 x 0,7 L";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Brunnen";"E center";"";12;0,25;"l";2025-03-31;2,99;1,00
+"?";Nein;"Black Forest Still 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"E-FoodService";"";12;0,25;"l";2025-03-22;6,30;2,10
+"?";Nein;"VOLVIC Naturelle  je Packg. 6 x 0,5-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"VOLVIC";"Kaufland";"";6;0,5;"l";2025-03-17;3,00;1,00
+"?";Nein;"VOLVIC Naturelle  je Packg. 6 x 0,5-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"VOLVIC";"Kaufland";"";6;0,25;"l";2025-03-17;3,00;2,00
+"?";Nein;"QUELLBRUNN Mineralwasser Medium 500 ml";"Lebensmittel";"Getränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/de/p.quellbrunn-mineralwasser-medium--ml.000000000000522675.html";1;0,25;"l";2025-03-12;0,15;0,60
+"?";Nein;"Eiszeit Quell  versch. Sorten, 9 x 1 L";"Lebensmittel";"Getränke";"Wasser";"Eiszeit Quell";"E center";"";9;1;"l";2025-03-10;4,99;0,55
+"?";Nein;"Eiszeit Quell  versch. Sorten, 9 x 1 L";"Lebensmittel";"Getränke";"Wasser";"Eiszeit Quell";"E center";"";9;0,25;"l";2025-03-10;4,99;2,22
+"?";Nein;"Naturpark Quelle Mineralwasser versch. Sorten, 12 x 1 L";"Lebensmittel";"Getränke";"Wasser";"Naturpark";"E center";"";12;0,25;"l";2025-03-10;2,99;1,00
+"?";Nein;"Naturpark-Quelle Mineralwasser spritzig oder medium 12 x 0,7 L";"Lebensmittel";"Getränke";"Wasser";"Naturpark";"E center";"";12;0,7;"l";2025-03-08;2,99;0,36
+"?";Nein;"Naturpark-Quelle Mineralwasser spritzig oder medium 12 x 0,7 L";"Lebensmittel";"Getränke";"Wasser";"Naturpark";"E center";"";12;0,25;"l";2025-03-08;2,99;1,00
+"?";Nein;"Gerolsteiner Mineralwasser oder Nearwater 6 x 1,5 l versch. Sorten";"Lebensmittel";"Getränke";"Wasser";"Gerolsteiner";"Netto";"";6;1,5;"l";2025-03-07;4,44;0,49
+"?";Nein;"TEINACHER Mineralwasser  je Ka. 12 x 0,7-l-Fl.";"Lebensmittel";"Getränke";"Wasser";"TEINACHER";"Kaufland";"";12;0,7;"l";2025-03-07;4,49;0,53
+"?";Nein;"Gerolsteiner Mineralwasser oder Nearwater 6 x 1,5 l versch. Sorten";"Lebensmittel";"Getränke";"Wasser";"Gerolsteiner";"Netto";"";6;0,25;"l";2025-03-07;4,44;2,96
+"?";Nein;"TEINACHER Mineralwasser  je Ka. 12 x 0,7-l-Fl.";"Lebensmittel";"Getränke";"Wasser";"TEINACHER";"Kaufland";"";12;0,25;"l";2025-03-07;4,49;1,50
+"?";Nein;"Naturpark-Quelle Mineralwasser spritzig oder medium 12 x 0,7 L";"Lebensmittel";"Getränke";"Wasser";"Naturpark";"E center";"";12;0,25;"l";2025-03-03;2,99;1,00
+"?";Nein;"GEROLSTEINER Mineralwasser, Medium, je 1,5-l-Flasche";"Lebensmittel";"Getränke";"Wasser";"Gerolsteiner";"Aldi Süd";"";1;1,5;"l";2025-02-24;0,67;0,45
+"?";Nein;"GEROLSTEINER Mineralwasser, Medium, je 1,5-l-Flasche";"Lebensmittel";"Getränke";"Wasser";"Gerolsteiner";"Aldi Süd";"";1;0,25;"l";2025-02-24;0,67;2,68
+"?";Nein;"ACQUA PANNA oder S.PELLEGRINO Mineralwasser  je 1-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"ACQUA PANNA oder";"Kaufland";"";1;1;"l";2025-02-20;0,79;0,79
+"?";Nein;"LÖWENSTEINER SPORT Mineralwasser  je Ka. 9 x 1-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"LÖWENSTEINER SPORT";"Kaufland";"";9;1;"l";2025-02-20;3,99;0,44
+"?";Nein;"MARKGRAFEN Mineralwasser  je Ka. 12 x 0,7-l-Fl.";"Lebensmittel";"Getränke";"Wasser";"MARKGRAFEN";"Kaufland";"";12;0,7;"l";2025-02-20;2,29;0,27
+"?";Nein;"ACQUA PANNA oder S.PELLEGRINO Mineralwasser  je 1-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"ACQUA PANNA oder";"Kaufland";"";1;0,25;"l";2025-02-20;0,79;3,16
+"?";Nein;"LÖWENSTEINER SPORT Mineralwasser  je Ka. 9 x 1-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"LÖWENSTEINER SPORT";"Kaufland";"";9;0,25;"l";2025-02-20;3,99;1,77
+"?";Nein;"MARKGRAFEN Mineralwasser  je Ka. 12 x 0,7-l-Fl.";"Lebensmittel";"Getränke";"Wasser";"MARKGRAFEN";"Kaufland";"";12;0,25;"l";2025-02-20;2,29;0,76
+"?";Nein;"K-CLASSIC Pro Aqua  je 1,5-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"K-CLASSIC";"Kaufland";"";1;1,5;"l";2025-02-11;0,44;0,29
+"?";Nein;"ENSINGER SPORT Mineralwasser  je Ka. 9 x 1-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"ENSINGER SPORT";"Kaufland";"";9;1;"l";2025-02-11;4,99;0,55
+"?";Nein;"ENSINGER SPORT Mineralwasser  je Ka. 9 x 1-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"ENSINGER SPORT";"Kaufland";"";9;0,25;"l";2025-02-11;4,99;2,22
+"?";Nein;"K-CLASSIC Pro Aqua  je 1,5-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"K-CLASSIC";"Kaufland";"";1;0,25;"l";2025-02-11;0,44;1,76
+"?";Nein;"Black Forest Still 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"E-FoodService";"";12;0,25;"l";2025-02-10;6,30;2,10
+"?";Nein;"Ensinger Sport versch Sorten, 9 x 1 L";"Lebensmittel";"Getränke";"Wasser";"Ensinger";"E center";"";9;0,25;"l";2025-02-10;5,49;2,44
+"?";Nein;"Naturpark Quelle Mineralwasser versch. Sorten, 12 x 1 L";"Lebensmittel";"Getränke";"Wasser";"Naturpark";"E center";"";12;0,25;"l";2025-02-10;3,49;1,16
+"?";Nein;"VOLVIC Naturelle  je 1,5-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"VOLVIC";"Kaufland";"";1;1,5;"l";2025-01-23;0,55;0,37
+"?";Nein;"HIRSCHQUELLE Heilwasser  je Ka. 12 x 0,75-l-Fl.";"Lebensmittel";"Getränke";"Wasser";"HIRSCHQUELLE";"Kaufland";"";12;0,75;"l";2025-01-23;4,44;0,49
+"?";Nein;"HIRSCHQUELLE Heilwasser  je Ka. 12 x 0,75-l-Fl.";"Lebensmittel";"Getränke";"Wasser";"HIRSCHQUELLE";"Kaufland";"";12;0,25;"l";2025-01-23;4,44;1,48
+"?";Nein;"SANPELLEGRINO Sanbittèr  je Packg. 6 x 0,098-l-Fl.";"Lebensmittel";"Getränke";"Wasser";"SANPELLEGRINO";"Kaufland";"";6;0,25;"l";2025-01-23;2,99;1,99
+"?";Nein;"Schwarzwald Brunnen Mineralwasser Classic oder Medium 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Brunnen";"Marktkauf";"";12;0,25;"l";2025-01-23;2,99;1,00
+"?";Nein;"Schwarzwald Brunnen Mineralwasser Classic oder Medium 24x0,7l";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Brunnen";"Marktkauf";"";24;0,25;"l";2025-01-23;5,00;0,83
+"?";Nein;"VOLVIC Naturelle  je 1,5-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"VOLVIC";"Kaufland";"";1;0,25;"l";2025-01-23;0,55;2,20
+"?";Nein;"SANPELLEGRINO Sanbittèr  je Packg. 6 x 0,098-l-Fl.";"Lebensmittel";"Getränke";"Wasser";"SANPELLEGRINO";"Kaufland";"";6;0,098;"l";2025-01-23;2,99;5,09
+"?";Nein;"VOLVIC Mineralwasser  je 1-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"VOLVIC";"Kaufland";"";1;1;"l";2025-01-20;0,69;0,69
+"?";Nein;"EISZEIT QUELL Mineralwasser  je Ka. 12 x 0,7 - 0,75-l-Fl.";"Lebensmittel";"Getränke";"Wasser";"EISZEIT QUELL";"Kaufland";"";12;0,7;"l";2025-01-20;3,99;0,48
+"?";Nein;"EISZEIT QUELL Mineralwasser  je Ka. 12 x 0,7 - 0,75-l-Fl.";"Lebensmittel";"Getränke";"Wasser";"EISZEIT QUELL";"Kaufland";"";12;0,25;"l";2025-01-20;3,99;1,33
+"?";Nein;"VOLVIC Mineralwasser  je 1-l-PET-Fl.";"Lebensmittel";"Getränke";"Wasser";"VOLVIC";"Kaufland";"";1;0,25;"l";2025-01-20;0,69;2,76
+"?";Nein;"Hirschquelle Heilwasser 12x0,75l";"Lebensmittel";"Getränke";"Wasser";"Hirschquelle";"Marktkauf";"";12;0,75;"l";2024-11-25;4,49;0,50
+"4007656023106";Nein;"Schwarzwald Sprudel, Mineralwasser still, 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Schwarzwald Sprudel";"Marktkauf";"";12;0,7;"l";2024-11-25;4,49;0,53
+"?";Nein;"Black Forest Still 12x0,7l";"Lebensmittel";"Getränke";"Wasser";"Black Forest";"E-FoodService";"";12;0,7;"l";2024-10-18;4,15;0,49
