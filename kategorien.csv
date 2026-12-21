@@ -14,49 +14,90 @@ Sekt;Wein & Sekt;Getränke
 Wein (rosé);Wein & Sekt;Getränke
 Wein (rot);Wein & Sekt;Getränke
 Wein (weiß);Wein & Sekt;Getränke
+Küchenrollen;Papierwaren;Haushaltswaren
+Toilettenpapier;Papierwaren;Haushaltswaren
 Haushaltshandschuhe;Reinigung;Haushaltswaren
+Burger Buns;Backwaren;Lebensmittel
 Toastbrot;Backwaren;Lebensmittel
+Backpulver;Backzutaten & Vorrat;Lebensmittel
+Puderzucker;Backzutaten & Vorrat;Lebensmittel
+Rohrzucker (braun);Backzutaten & Vorrat;Lebensmittel
+Zucker;Backzutaten & Vorrat;Lebensmittel
 Semmelknödel;Beilagen;Lebensmittel
+Honig;Brotaufstriche;Lebensmittel
+Konfitüre;Brotaufstriche;Lebensmittel
+Nuss-Nougat-Creme;Brotaufstriche;Lebensmittel
 Dinkel (crunchy);Cerealien;Lebensmittel
 Dinkel (gepufft);Cerealien;Lebensmittel
 Dinkelflocken;Cerealien;Lebensmittel
 Hafer (crunchy);Cerealien;Lebensmittel
 Haferflocken;Cerealien;Lebensmittel
 Müsli;Cerealien;Lebensmittel
-Räucherlachs;Fisch;Lebensmittel
+Antipasti (Mix);Feinkost;Lebensmittel
+Antipasti (Paprika mit Frischkäse);Feinkost;Lebensmittel
+Kapern (Konserve);Feinkost;Lebensmittel
+Oliven (Konserve);Feinkost;Lebensmittel
+Oliven (mariniert);Feinkost;Lebensmittel
+Fisch (paniert, tiefgefroren);Fisch & Meeresfrüchte;Lebensmittel
+Räucherlachs;Fisch & Meeresfrüchte;Lebensmittel
 Thunfisch (Konserve);Fischkonserven;Lebensmittel
 Aubergine;Gemüse;Lebensmittel
+Chicorée;Gemüse;Lebensmittel
+Kartoffeln;Gemüse;Lebensmittel
 Paprika;Gemüse;Lebensmittel
 Paprika (spitz);Gemüse;Lebensmittel
 Radieschen;Gemüse;Lebensmittel
+Süßkartoffeln;Gemüse;Lebensmittel
 Tomaten;Gemüse;Lebensmittel
 Zucchini;Gemüse;Lebensmittel
 Kidneybohnen (Konserve);Gemüsekonserven;Lebensmittel
 Mais (Konserve);Gemüsekonserven;Lebensmittel
+Essig (Balsamico);Gewürze & Würzmittel;Lebensmittel
+Fruchtessig;Gewürze & Würzmittel;Lebensmittel
+Röstzwiebeln;Gewürze & Würzmittel;Lebensmittel
 Salz;Gewürze & Würzmittel;Lebensmittel
 Senf;Gewürze & Würzmittel;Lebensmittel
+Zimt (gemahlen);Gewürze & Würzmittel;Lebensmittel
 Teebeutel;Heißgetränke;Lebensmittel
 Käse (Aufschnitt);Käse;Lebensmittel
 Käse (Stück);Käse;Lebensmittel
 Käse (Ziege, Stück);Käse;Lebensmittel
+Käse (gerieben);Käse;Lebensmittel
 Weichkäse;Käse;Lebensmittel
+Back-Camembert;Molkereiprodukte;Lebensmittel
 Butter;Molkereiprodukte;Lebensmittel
+Frischmilch;Molkereiprodukte;Lebensmittel
 H-Milch;Molkereiprodukte;Lebensmittel
 Joghurt (Frucht);Molkereiprodukte;Lebensmittel
 Joghurt (Natur);Molkereiprodukte;Lebensmittel
 Joghurt (Natur, Schaf);Molkereiprodukte;Lebensmittel
 Joghurt (Natur, Ziege);Molkereiprodukte;Lebensmittel
+Margarine;Molkereiprodukte;Lebensmittel
 Schlagsahne;Molkereiprodukte;Lebensmittel
 Schlagsahne (laktosefrei);Molkereiprodukte;Lebensmittel
 Skyr (Natur);Molkereiprodukte;Lebensmittel
-Cashewkerne (Natur);Nüsse & Kerne;Lebensmittel
 Ananas;Obst;Lebensmittel
 Äpfel;Obst;Lebensmittel
 Bananen;Obst;Lebensmittel
 Mandarinen;Obst;Lebensmittel
 Orangen;Obst;Lebensmittel
 Ananas (Konserve);Obstkonserven;Lebensmittel
+Apfelmus;Obstkonserven;Lebensmittel
+Fruchtmus;Obstkonserven;Lebensmittel
 Preiselbeeren (Konserve);Obstkonserven;Lebensmittel
+Austernpilze;Pilze;Lebensmittel
+Champignons;Pilze;Lebensmittel
+Kräuterseitlinge;Pilze;Lebensmittel
+Cashewkerne (Natur);Saaten, Kerne & Nüsse;Lebensmittel
+Haselnuss (ganz);Saaten, Kerne & Nüsse;Lebensmittel
+Haselnuss (gemahlen);Saaten, Kerne & Nüsse;Lebensmittel
+Leinsamen;Saaten, Kerne & Nüsse;Lebensmittel
+Mandeln (ganz);Saaten, Kerne & Nüsse;Lebensmittel
+Mandeln (gemahlen);Saaten, Kerne & Nüsse;Lebensmittel
+Mandeln (gestiftet);Saaten, Kerne & Nüsse;Lebensmittel
+Pinienkerne;Saaten, Kerne & Nüsse;Lebensmittel
+Sonnenblumenkerne (geschält);Saaten, Kerne & Nüsse;Lebensmittel
+Walnusskerne;Saaten, Kerne & Nüsse;Lebensmittel
 Eisbergsalat;Salat;Lebensmittel
 Feldsalat;Salat;Lebensmittel
 Kopfsalat;Salat;Lebensmittel
@@ -71,9 +112,11 @@ Pfefferbeißer;Wurst;Lebensmittel
 Rohschinken (Aufschnitt);Wurst;Lebensmittel
 Salami (Aufschnitt);Wurst;Lebensmittel
 Salami (Stück);Wurst;Lebensmittel
+Wiener Würstchen;Wurst;Lebensmittel
+Wiener Würstchen (Geflügel);Wurst;Lebensmittel
 Wurst (Aufschnitt);Wurst;Lebensmittel
 Leberwurst (Konserve);Wurstkonserven;Lebensmittel
 Wurst (Konserve);Wurstkonserven;Lebensmittel
-Nuss-Nougat-Creme;Brotaufstriche;Lebensmittel
-Honig;Brotaufstriche;Lebensmittel
-Konfitüre;Brotaufstriche;Lebensmittel
+Kokos (geraspelt);Saaten, Kerne & Nüsse;Lebensmittel
+Schinken (Aufschnitt);Wurst;Lebensmittel
+Rohschinken (gewürfelt);Wurst;Lebensmittel
