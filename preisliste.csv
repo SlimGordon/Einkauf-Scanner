@@ -1,4 +1,10 @@
 ﻿EAN/ID;BIO;Produkt;Hauptgruppe;Warengruppe;Produktart;Marke;Anbieter;Link;Anzahl;Menge;Einheit;Datum;Preis;Grundpreis
+"4000540000108";Nein;"Kölln  Blütenzarte Köllnflocken 100% Vollkorn-Hafer, 500g";"Lebensmittel";"Cerealien";"Haferflocken";"Kölln";"E center";"";1;0,5;"kg";2026-12-23;1,69;3,38
+"4311501162897";Nein;"Gut & Günstig Vollkorntoast 500g";"Lebensmittel";"Backwaren";"Toastbrot";"Gut & Günstig";"E center";"";1;0,5;"kg";2026-12-23;0,89;1,78
+"4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-75-g-000000000000621449";1;0,825;"kg";2026-12-22;2,99;3,62
+"4311501159835";Nein;"Gut & Günstig Uni-Servietten 3-lagig, 33x32,5 cm, 30 Stück";"Haushaltswaren";"Papierwaren";"Servietten";"Gut & Günstig";"E center";"";1;30;"St.";2026-12-23;0,75;0,03
+"40436012";Nein;"Quäse Hausmacher mit Kümmel, 200g";"Lebensmittel";"Käse";"Käse (Stück)";"Quäse";"E center";"";1;0,2;"kg";2026-12-23;2,30;11,50
+"0813497006215";Nein;"BUMBU Rum, 40 %, 0,7 l";"Getränke";"Spirituosen";"Rum";"BUMBU";"E center";"";1;0,7;"l";2026-12-23;37,99;54,27
 "4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"E center";"";1;0,825;"kg";2026-12-21;5,79;7,02
 "2311110121263551000546";Nein;"Gut & Günstig Bananen, je kg";"Lebensmittel";"Obst";"Bananen";"Gut & Günstig";"E center";"";1;1;"kg";2026-12-21;1,29;1,29
 "2311163820263557011898";Ja;"Bio Kräuterseitlinge, je kg";"Lebensmittel";"Pilze";"Kräuterseitlinge";"-";"E Center";"";1;1;"kg";2026-12-21;14,90;14,90
