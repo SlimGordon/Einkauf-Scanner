@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kategorien bearbeiten – Supermarkt Preisübersicht</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --secondary: #0f766e;
+      --danger: #dc2626;
+      --border: #d1d5db;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      min-width: 0;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .top-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+
+    .top-banner h1 {
+      font-size: 1.5rem;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .banner-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .top-banner .version-badge {
+      font-size: 0.78rem;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    a.banner-link {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    a.banner-link:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    #status-box {
+      display: none;
+      font-size: 0.88rem;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 500;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    #status-box.ok {
+      display: block;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+
+    #status-box.err {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      min-width: 0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    h2 { font-size: 1.12rem; margin: 0; }
+
+    .filter-info {
+      font-size: 0.84rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .cat-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+    }
+
+    .cat-meta-bar.cat-error {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .cat-status-text {
+      color: #334155;
+      font-weight: 500;
+    }
+
+    .cat-meta-bar.cat-error .cat-status-text {
+      color: #991b1b;
+      font-weight: 600;
+    }
+
+    .cat-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    button.primary:hover { background: var(--primary-hover); }
+
+    button.secondary {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+    }
+
+    button.secondary:hover {
+      background: #115e59;
+      border-color: #115e59;
+    }
+
+    button.small-btn {
+      padding: 5px 10px;
+      font-size: 0.82rem;
+    }
+
+    button.list-action {
+      padding: 6px 11px;
+      font-size: 0.85rem;
+    }
+
+    button.list-action.filter-toggle-active {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #93c5fd;
+      font-weight: 600;
+    }
+
+    button.danger {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    button.danger:hover {
+      background: #fee2e2;
+    }
+
+    .replace-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .replace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .replace-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 13px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .replace-box-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    input, select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      width: 100%;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .batch-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .scope-check {
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .scope-check input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      accent-color: var(--secondary);
+    }
+
+    .batch-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .col-dropdown-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .col-dropdown-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 40;
+      min-width: 215px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+      padding: 10px;
+    }
+
+    .col-dropdown-menu.open {
+      display: block;
+    }
+
+    .col-dropdown-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #475569;
+      padding: 2px 4px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .col-dropdown-list {
+      display: grid;
+      gap: 3px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .col-check-item {
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #1f2937;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .col-check-item:hover {
+      background: #f1f5f9;
+    }
+
+    .col-check-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      margin: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .col-dropdown-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .col-dropdown-footer button {
+      padding: 4px 10px;
+      font-size: 0.78rem;
+    }
+
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 6px 5px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f9fafb;
+      font-weight: 600;
+      white-space: nowrap;
+      font-size: 0.8rem;
+    }
+
+    .col-hidden {
+      display: none !important;
+    }
+
+    th.col-date, td.col-date { width: 84px; white-space: nowrap; }
+    th.col-ean, td.col-ean { max-width: 120px; overflow-wrap: anywhere; }
+    th.col-product, td.col-product { min-width: 145px; }
+    th.col-brand, td.col-brand { min-width: 85px; }
+    th.col-cat, td.col-cat { min-width: 105px; }
+    th.col-store, td.col-store { min-width: 95px; }
+    th.col-count, td.col-count { width: 50px; text-align: right; }
+    th.col-amount, td.col-amount { width: 56px; text-align: right; }
+    th.col-unit, td.col-unit { width: 54px; }
+    th.col-bio, td.col-bio { width: 44px; }
+    th.col-price, td.col-price, th.col-unitprice, td.col-unitprice { white-space: nowrap; }
+    th.col-action, td.col-action { width: 72px; white-space: nowrap; }
+
+    th.sortable { cursor: pointer; user-select: none; }
+    th.sortable:hover { background: #eef2f6; }
+    .sort-indicator { font-size: 0.7rem; color: var(--muted); margin-left: 2px; }
+    th.sortable.sorted-asc .sort-indicator,
+    th.sortable.sorted-desc .sort-indicator { color: var(--primary); font-weight: 700; }
+
+    .filter-row.collapsed { display: none; }
+    .filter-row th {
+      background: #f3f6f9;
+      padding: 4px 4px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .col-filter-select {
+      padding: 3px 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border-radius: 5px;
+      min-width: 40px;
+    }
+
+    .col-filter-select.active-col-filter {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+
+    .bio-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+
+    a.store-link {
+      color: #0f766e;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dashed #0f766e;
+      padding-bottom: 1px;
+    }
+
+    button.icon-btn {
+      width: 27px;
+      height: 27px;
+      padding: 0;
+      font-size: 0.88rem;
+      line-height: 1;
+      border-radius: 6px;
+    }
+
+    button.edit-btn {
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+      background: #eff6ff;
+    }
+
+    button.save-btn {
+      color: #fff;
+      border-color: #15803d;
+      background: #15803d;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+    }
+
+    button.cancel-btn {
+      color: var(--text);
+      border-color: var(--border);
+      background: #f9fafb;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+    }
+
+    td input, td select {
+      padding: 4px 5px;
+      font-size: 0.8rem;
+      min-width: 44px;
+    }
+
+    .action-group { display: inline-flex; gap: 3px; align-items: center; }
+    .empty { color: var(--muted); text-align: center; padding: 18px; }
+
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.48);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      display: grid;
+      gap: 12px;
+    }
+
+    .modal-title { margin: 0; font-size: 1.08rem; color: #0f172a; }
+    .modal-desc { margin: 0; font-size: 0.9rem; line-height: 1.45; color: #334155; }
+    .modal-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+    button.choice-merge {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+    }
+
+    button.choice-replace {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fca5a5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-banner">
+      <h1>Kategorien bearbeiten</h1>
+      <div class="banner-right">
+        <a class="banner-link" href="./index.html">← Zurück zur Preisübersicht</a>
+        <span class="version-badge">Edit Categories · V2.60</span>
+      </div>
+    </header>
+
+    <div id="status-box"></div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Kategorien ersetzen &amp; neu zuordnen</h2>
+      </div>
+
+      <div class="cat-meta-bar" id="cat-meta-bar">
+        <div class="cat-status-text" id="cat-status">Kategorien werden geprüft...</div>
+        <div class="cat-actions">
+          <input type="file" id="cat-file-input" accept=".csv,text/csv" style="display:none;" />
+          <button type="button" id="btn-reload-cats" class="small-btn">Kategorien neu laden</button>
+          <button type="button" id="btn-import-cats" class="small-btn">Kategorien-CSV laden</button>
+        </div>
+      </div>
+
+      <div class="replace-grid">
+        <section class="replace-box">
+          <h3 class="replace-box-title">Produktart (fein)</h3>
+          <label>
+            Suchen / Vorhandener Wert
+            <input type="text" id="rep-detail-from" list="dl-detail" placeholder="z. B. Limonade" />
+            <datalist id="dl-detail"></datalist>
+          </label>
+          <label>
+            Ersetzen durch
+            <input type="text" id="rep-detail-to" list="dl-detail" placeholder="z. B. Limo" />
+          </label>
+          <button type="button" id="btn-apply-detail" class="primary small-btn">Produktart ersetzen</button>
+        </section>
+
+        <section class="replace-box">
+          <h3 class="replace-box-title">Warengruppe (mittel)</h3>
+          <label>
+            Suchen / Vorhandener Wert
+            <input type="text" id="rep-group-from" list="dl-group" placeholder="z. B. Alkoholfrei" />
+            <datalist id="dl-group"></datalist>
+          </label>
+          <label>
+            Ersetzen durch
+            <input type="text" id="rep-group-to" list="dl-group" placeholder="z. B. Kaltgetränke" />
+          </label>
+          <button type="button" id="btn-apply-group" class="primary small-btn">Warengruppe ersetzen</button>
+        </section>
+
+        <section class="replace-box">
+          <h3 class="replace-box-title">Hauptgruppe (grob)</h3>
+          <label>
+            Suchen / Vorhandener Wert
+            <input type="text" id="rep-main-from" list="dl-main" placeholder="z. B. Lebensmittel" />
+            <datalist id="dl-main"></datalist>
+          </label>
+          <label>
+            Ersetzen durch
+            <input type="text" id="rep-main-to" list="dl-main" placeholder="z. B. Getränke" />
+          </label>
+          <button type="button" id="btn-apply-main" class="primary small-btn">Hauptgruppe ersetzen</button>
+        </section>
+      </div>
+
+      <div class="batch-toolbar">
+        <label class="scope-check">
+          <input type="checkbox" id="apply-filtered-only" />
+          <span>Nur auf aktuell gefilterte Einträge anwenden</span>
+        </label>
+        <div class="batch-actions">
+          <button type="button" id="btn-reassign-groups" class="secondary">Waren-/Hauptgruppen neu zuordnen</button>
+          <button type="button" id="btn-undo" class="small-btn" disabled>Letzte Änderung rückgängig</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="list-header">
+        <div>
+          <h2>Erfasste Artikel (<span id="shown-count">0</span> / <span id="total-count">0</span>)</h2>
+          <div class="filter-info" id="table-filter-info">Anzeige: Alle Einträge</div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+          <input type="file" id="csv-file-input" accept=".csv,text/csv" style="display:none;" />
+          <button type="button" id="btn-toggle-col-filters" class="list-action">Spaltenfilter einblenden</button>
+          <button type="button" id="btn-reset-col-filters" class="list-action" style="display:none;">Spaltenfilter zurücksetzen</button>
+
+          <div class="col-dropdown-wrap" id="col-dropdown-wrap">
+            <button type="button" id="btn-col-dropdown" class="list-action" aria-expanded="false" aria-controls="col-dropdown-menu">
+              Spalten ▾
+            </button>
+            <div class="col-dropdown-menu" id="col-dropdown-menu" role="menu" aria-label="Sichtbare Spalten wählen">
+              <div class="col-dropdown-title">Angezeigte Spalten</div>
+              <div class="col-dropdown-list">
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="ean" /><span>EAN/ID</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="bio" /><span>BIO</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="productName" /><span>Produkt</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="catMain" /><span>Hauptgruppe</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="catGroup" /><span>Warengruppe</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="catDetail" /><span>Produktart</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="brand" /><span>Marke</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="store" /><span>Anbieter</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="packCount" /><span>Anzahl</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="amount" /><span>Menge</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="unit" /><span>Einheit</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="date" /><span>Datum</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="price" /><span>Preis</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="unitPrice" /><span>Grundpreis</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="action" /><span>Aktion</span></label>
+              </div>
+              <div class="col-dropdown-footer">
+                <button type="button" id="btn-cols-default">Standard</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="btn-import" class="list-action">Liste importieren</button>
+          <button type="button" id="btn-export" class="list-action">Liste exportieren</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable col-ean" data-col="ean" data-sort-col="ean">EAN/ID<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-bio" data-col="bio" data-sort-col="bio">BIO<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-product" data-col="productName" data-sort-col="productName">Produkt<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-cat" data-col="catMain" data-sort-col="catMain">Hauptgruppe<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-cat" data-col="catGroup" data-sort-col="catGroup">Warengruppe<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-cat" data-col="catDetail" data-sort-col="catDetail">Produktart<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-brand" data-col="brand" data-sort-col="brand">Marke<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-store" data-col="store" data-sort-col="store">Anbieter<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-count" data-col="packCount" data-sort-col="packCount">Anzahl<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-amount" data-col="amount" data-sort-col="amount">Menge<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-unit" data-col="unit" data-sort-col="unit">Einheit<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-date" data-col="date" data-sort-col="date">Datum<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-price" data-col="price" data-sort-col="price">Preis<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-unitprice" data-col="unitPrice" data-sort-col="unitPrice">Grundpreis<span class="sort-indicator">⇅</span></th>
+              <th class="col-action" data-col="action">Aktion</th>
+            </tr>
+            <tr class="filter-row collapsed" id="table-filter-row">
+              <th class="col-ean" data-col="ean"><select class="col-filter-select" id="col-filter-ean"><option value="">Alle</option></select></th>
+              <th class="col-bio" data-col="bio">
+                <select class="col-filter-select" id="col-filter-bio">
+                  <option value="">Alle</option>
+                  <option value="bio">Ja (Bio)</option>
+                  <option value="nonbio">Nein</option>
+                </select>
+              </th>
+              <th class="col-product" data-col="productName"><select class="col-filter-select" id="col-filter-productName"><option value="">Alle</option></select></th>
+              <th class="col-cat" data-col="catMain"><select class="col-filter-select" id="col-filter-catMain"><option value="">Alle</option></select></th>
+              <th class="col-cat" data-col="catGroup"><select class="col-filter-select" id="col-filter-catGroup"><option value="">Alle</option></select></th>
+              <th class="col-cat" data-col="catDetail"><select class="col-filter-select" id="col-filter-catDetail"><option value="">Alle</option></select></th>
+              <th class="col-brand" data-col="brand"><select class="col-filter-select" id="col-filter-brand"><option value="">Alle</option></select></th>
+              <th class="col-store" data-col="store"><select class="col-filter-select" id="col-filter-store"><option value="">Alle</option></select></th>
+              <th class="col-count" data-col="packCount"><select class="col-filter-select" id="col-filter-packCount"><option value="">Alle</option></select></th>
+              <th class="col-amount" data-col="amount"><select class="col-filter-select" id="col-filter-amount"><option value="">Alle</option></select></th>
+              <th class="col-unit" data-col="unit"><select class="col-filter-select" id="col-filter-unit"><option value="">Alle</option></select></th>
+              <th class="col-date" data-col="date"><select class="col-filter-select" id="col-filter-date"><option value="">Alle</option></select></th>
+              <th class="col-price" data-col="price"></th>
+              <th class="col-unitprice" data-col="unitPrice"></th>
+              <th class="col-action" data-col="action"></th>
+            </tr>
+          </thead>
+          <tbody id="entries-body">
+            <tr><td colspan="15" class="empty">Noch keine Einträge vorhanden.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="import-choice-modal" role="dialog" aria-modal="true" aria-labelledby="import-choice-title">
+    <div class="modal-card">
+      <h3 class="modal-title" id="import-choice-title">CSV-Liste importieren</h3>
+      <p class="modal-desc" id="import-choice-desc"></p>
+      <div class="modal-actions">
+        <button type="button" id="btn-import-cancel">Abbrechen</button>
+        <button type="button" class="choice-replace" id="btn-import-replace">Liste ersetzen</button>
+        <button type="button" class="choice-merge" id="btn-import-merge">Liste ergänzen</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var CATEGORIES_URL = "./kategorien.csv";
+
+      var STORAGE_KEY = "einkauf_eintraege_clean_v1";
+      var CATALOG_KEY = "einkauf_katalog_clean_v1";
+      var STORE_LINKS_KEY = "einkauf_anbieter_links_v1";
+      var CATEGORIES_CACHE_KEY = "einkauf_kategorien_cache_v1";
+      var VISIBLE_COLS_KEY = "einkauf_sichtbare_spalten_v3";
+
+      var TABLE_COLUMN_ORDER = [
+        "ean", "bio", "productName", "catMain", "catGroup", "catDetail",
+        "brand", "store", "packCount", "amount", "unit", "date", "price", "unitPrice", "action"
+      ];
+
+      var DEFAULT_VISIBLE_COLS = {
+        ean: false, bio: true, productName: true, catMain: true, catGroup: true, catDetail: true,
+        brand: true, store: true, packCount: false, amount: false, unit: false, date: true,
+        price: true, unitPrice: false, action: true
+      };
+
+      var ALLOWED_UNITS = ["kg", "l", "St.", "Paar", "Bund", "Blatt"];
+
+      var visibleCols = Object.assign({}, DEFAULT_VISIBLE_COLS);
+      try {
+        var savedCols = JSON.parse(localStorage.getItem(VISIBLE_COLS_KEY) || "null");
+        if (savedCols && typeof savedCols === "object") {
+          Object.keys(DEFAULT_VISIBLE_COLS).forEach(function (k) {
+            if (typeof savedCols[k] === "boolean") visibleCols[k] = savedCols[k];
+          });
+        }
+      } catch (_) {}
+
+      var statusBox = document.getElementById("status-box");
+      var tbody = document.getElementById("entries-body");
+      var shownCountEl = document.getElementById("shown-count");
+      var totalCountEl = document.getElementById("total-count");
+      var tableFilterInfoEl = document.getElementById("table-filter-info");
+      var tableFilterRowEl = document.getElementById("table-filter-row");
+      var btnToggleColFilters = document.getElementById("btn-toggle-col-filters");
+      var btnResetColFilters = document.getElementById("btn-reset-col-filters");
+      var colDropdownWrap = document.getElementById("col-dropdown-wrap");
+      var btnColDropdown = document.getElementById("btn-col-dropdown");
+      var colDropdownMenu = document.getElementById("col-dropdown-menu");
+      var btnColsDefault = document.getElementById("btn-cols-default");
+      var catMetaBarEl = document.getElementById("cat-meta-bar");
+      var catStatusEl = document.getElementById("cat-status");
+      var catFileInput = document.getElementById("cat-file-input");
+      var csvInput = document.getElementById("csv-file-input");
+      var applyFilteredOnlyEl = document.getElementById("apply-filtered-only");
+      var btnUndo = document.getElementById("btn-undo");
+
+      var importChoiceModal = document.getElementById("import-choice-modal");
+      var importChoiceDesc = document.getElementById("import-choice-desc");
+      var btnImportCancel = document.getElementById("btn-import-cancel");
+      var btnImportReplace = document.getElementById("btn-import-replace");
+      var btnImportMerge = document.getElementById("btn-import-merge");
+
+      var colFilterSelects = {
+        date: document.getElementById("col-filter-date"),
+        ean: document.getElementById("col-filter-ean"),
+        productName: document.getElementById("col-filter-productName"),
+        brand: document.getElementById("col-filter-brand"),
+        packCount: document.getElementById("col-filter-packCount"),
+        amount: document.getElementById("col-filter-amount"),
+        unit: document.getElementById("col-filter-unit"),
+        bio: document.getElementById("col-filter-bio"),
+        catDetail: document.getElementById("col-filter-catDetail"),
+        catGroup: document.getElementById("col-filter-catGroup"),
+        catMain: document.getElementById("col-filter-catMain"),
+        store: document.getElementById("col-filter-store")
+      };
+
+      var entries = [];
+      var catalog = {};
+      var storeLinks = {};
+      var categoryRows = [];
+      var undoSnapshot = null;
+      var editingIndex = null;
+      var sortState = { col: null, dir: "asc" };
+      var colFiltersExpanded = false;
+      var pendingImportResolver = null;
+
+      function showStatus(type, msg) {
+        if (!msg) {
+          statusBox.className = "";
+          statusBox.textContent = "";
+          return;
+        }
+        statusBox.className = type;
+        statusBox.textContent = msg;
+      }
+
+      function esc(v) {
+        return String(v == null ? "" : v)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function parseNum(raw) {
+        if (raw === null || raw === undefined) return null;
+        var s = String(raw).trim().replace(/\s+/g, "").replace(",", ".");
+        if (s === "") return null;
+        var n = Number(s);
+        return isFinite(n) ? n : null;
+      }
+
+      function parsePackCount(raw) {
+        var n = parseNum(raw);
+        return (n === null || n <= 0) ? 1 : n;
+      }
+
+      function normUnit(rawUnit) {
+        var clean = String(rawUnit || "").trim();
+        if (ALLOWED_UNITS.indexOf(clean) !== -1) return clean;
+        var low = clean.toLowerCase();
+        if (low === "kg" || low === "g" || low === "gramm") return "kg";
+        if (low === "l" || low === "ml") return "l";
+        if (low === "st" || low === "st." || low === "stück" || low === "stueck") return "St.";
+        if (low === "paar") return "Paar";
+        if (low === "bund") return "Bund";
+        if (low === "blatt") return "Blatt";
+        return "";
+      }
+
+      function calcUnitPrice(price, packCount, amount, unit) {
+        var p = parseNum(price);
+        var c = parsePackCount(packCount);
+        var a = parseNum(amount);
+        var u = normUnit(unit);
+        if (p === null || a === null || a <= 0 || c <= 0 || !u) return null;
+        return p / (c * a);
+      }
+
+      function fmtEur(val) {
+        if (val === null || val === undefined || isNaN(Number(val))) return "–";
+        return Number(val).toFixed(2).replace(".", ",") + " €";
+      }
+
+      function fmtUnitPrice(item) {
+        var up = calcUnitPrice(item.price, item.packCount, item.amount, item.unit);
+        var u = normUnit(item.unit);
+        if (up === null || !u) return "–";
+        return Number(up).toFixed(2).replace(".", ",") + " € / " + u;
+      }
+
+      function sanitizeUrl(rawUrl) {
+        var s = String(rawUrl || "").trim();
+        if (!s) return "";
+        if (!/^https?:\/\//i.test(s) && /^www\./i.test(s)) s = "https://" + s;
+        return /^https?:\/\/[^\s"'<>]+$/i.test(s) ? s : "";
+      }
+
+      function isRealEan(ean) {
+        var e = String(ean || "").trim();
+        return Boolean(e) && e !== "?" && e !== "-";
+      }
+
+      function getToday() {
+        var now = new Date();
+        return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+      }
+
+      function isValidCalendarYmd(y, m, d) {
+        if (m < 1 || m > 12 || d < 1 || d > 31) return false;
+        var dt = new Date(y, m - 1, d, 12, 0, 0, 0);
+        return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+      }
+
+      function normalizeDateInput(rawDate) {
+        var s = String(rawDate || "").trim();
+        if (!s) return "";
+        var iso = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(s);
+        if (iso && isValidCalendarYmd(+iso[1], +iso[2], +iso[3])) {
+          return iso[1].padStart(4, "0") + "-" + iso[2].padStart(2, "0") + "-" + iso[3].padStart(2, "0");
+        }
+        var de = /^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})$/.exec(s);
+        if (de) {
+          var yRaw = +de[3];
+          var y = yRaw < 100 ? (yRaw >= 70 ? 1900 + yRaw : 2000 + yRaw) : yRaw;
+          if (isValidCalendarYmd(y, +de[2], +de[1])) {
+            return String(y).padStart(4, "0") + "-" + de[2].padStart(2, "0") + "-" + de[1].padStart(2, "0");
+          }
+        }
+        return "";
+      }
+
+      function parseCsvLine(line, sep) {
+        var cols = [], cur = "", inQuotes = false;
+        for (var i = 0; i < line.length; i++) {
+          var ch = line[i];
+          if (inQuotes) {
+            if (ch === '"' && i + 1 < line.length && line[i + 1] === '"') { cur += '"'; i++; }
+            else if (ch === '"') inQuotes = false;
+            else cur += ch;
+          } else {
+            if (ch === '"') inQuotes = true;
+            else if (ch === sep) { cols.push(cur); cur = ""; }
+            else cur += ch;
+          }
+        }
+        cols.push(cur);
+        return cols;
+      }
+
+      function normalizeCategoryRows(rows) {
+        var seen = {}, clean = [];
+        for (var i = 0; i < rows.length; i++) {
+          var r = rows[i] || {};
+          var d = String(r.detail || "").trim(), g = String(r.group || "").trim(), m = String(r.main || "").trim();
+          if (!d || !g || !m) continue;
+          var key = d.toLowerCase() + "::" + g.toLowerCase() + "::" + m.toLowerCase();
+          if (!seen[key]) { seen[key] = true; clean.push({ detail: d, group: g, main: m }); }
+        }
+        return clean;
+      }
+
+      function parseCategoriesCsv(text) {
+        var cleanText = String(text || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+        var lines = cleanText.split("\n").filter(function (l) { return l.trim() !== ""; });
+        if (!lines.length) return [];
+        var sep = (lines[0].split(";").length >= lines[0].split(",").length) ? ";" : ",";
+        var firstCols = parseCsvLine(lines[0], sep).map(function (c) { return c.trim().toLowerCase(); });
+        var hasHeader = firstCols.indexOf("produktart") !== -1 || firstCols.indexOf("warengruppe") !== -1 || firstCols.indexOf("hauptgruppe") !== -1;
+        var idxD = 0, idxG = 1, idxM = 2;
+        if (hasHeader) {
+          var pD = firstCols.indexOf("produktart"), pG = firstCols.indexOf("warengruppe"), pM = firstCols.indexOf("hauptgruppe");
+          if (pD !== -1) idxD = pD; if (pG !== -1) idxG = pG; if (pM !== -1) idxM = pM;
+        }
+        var out = [];
+        for (var i = hasHeader ? 1 : 0; i < lines.length; i++) {
+          var row = parseCsvLine(lines[i], sep);
+          out.push({ detail: row[idxD], group: row[idxG], main: row[idxM] });
+        }
+        return normalizeCategoryRows(out);
+      }
+
+      function resolveCategoryFromDetail(detailVal) {
+        var d = String(detailVal || "").trim();
+        if (!d || !categoryRows.length) return null;
+        var match = categoryRows.find(function (r) { return r.detail.toLowerCase() === d.toLowerCase(); });
+        return match ? { detail: match.detail, group: match.group, main: match.main } : null;
+      }
+
+      function updateCategoryStatus(text, isError) {
+        catStatusEl.textContent = text;
+        catMetaBarEl.classList.toggle("cat-error", Boolean(isError));
+      }
+
+      function saveCategoriesCache(rows, sourceLabel) {
+        categoryRows = normalizeCategoryRows(rows);
+        try {
+          localStorage.setItem(CATEGORIES_CACHE_KEY, JSON.stringify({ rows: categoryRows, source: sourceLabel || "Lokal" }));
+        } catch (_) {}
+      }
+
+      async function initCategories(forceRemote) {
+        var cached = null;
+        try {
+          var raw = JSON.parse(localStorage.getItem(CATEGORIES_CACHE_KEY) || "null");
+          if (raw && Array.isArray(raw.rows) && raw.rows.length) cached = raw;
+        } catch (_) {}
+
+        if (cached && !forceRemote) {
+          categoryRows = normalizeCategoryRows(cached.rows);
+          refreshDatalists();
+          renderTableOnly();
+        }
+
+        updateCategoryStatus("Lade Kategorien von: " + CATEGORIES_URL + " ...", false);
+        try {
+          var sep = CATEGORIES_URL.indexOf("?") === -1 ? "?" : "&";
+          var resp = await fetch(CATEGORIES_URL + sep + "_ts=" + Date.now(), { cache: "no-store" });
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          var parsed = parseCategoriesCsv(await resp.text());
+          if (!parsed.length) throw new Error("Keine gültigen Zeilen.");
+          saveCategoriesCache(parsed, CATEGORIES_URL);
+          refreshDatalists();
+          renderTableOnly();
+          updateCategoryStatus(categoryRows.length + " Kategorien aktiv · Quelle: " + CATEGORIES_URL, false);
+        } catch (err) {
+          if (cached) {
+            updateCategoryStatus(categoryRows.length + " Kategorien aus Cache aktiv (" + err.message + ")", false);
+          } else {
+            updateCategoryStatus("Keine Kategorien geladen (" + err.message + "). Bitte Kategorien-CSV laden.", true);
+          }
+        }
+      }
+
+      document.getElementById("btn-reload-cats").addEventListener("click", function () { initCategories(true); });
+      document.getElementById("btn-import-cats").addEventListener("click", function () { catFileInput.value = ""; catFileInput.click(); });
+      catFileInput.addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var parsed = parseCategoriesCsv(ev.target.result);
+          if (!parsed.length) {
+            showStatus("err", "In der Kategorien-CSV wurden keine gültigen Zeilen gefunden.");
+            return;
+          }
+          saveCategoriesCache(parsed, "Datei: " + file.name);
+          refreshDatalists();
+          renderTableOnly();
+          updateCategoryStatus(categoryRows.length + " Kategorien aus '" + file.name + "' geladen.", false);
+          showStatus("ok", categoryRows.length + " Kategorien-Vorgaben übernommen.");
+        };
+        reader.readAsText(file, "UTF-8");
+      });
+
+      function loadStorage() {
+        try {
+          entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]") || [];
+          if (!Array.isArray(entries)) entries = [];
+          catalog = JSON.parse(localStorage.getItem(CATALOG_KEY) || "{}") || {};
+          storeLinks = JSON.parse(localStorage.getItem(STORE_LINKS_KEY) || "{}") || {};
+        } catch (err) {
+          showStatus("err", "Speicher konnte nicht gelesen werden: " + err.message);
+        }
+      }
+
+      function saveStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+          localStorage.setItem(CATALOG_KEY, JSON.stringify(catalog));
+          localStorage.setItem(STORE_LINKS_KEY, JSON.stringify(storeLinks));
+        } catch (err) {
+          showStatus("err", "Speichern fehlgeschlagen: " + err.message);
+        }
+      }
+
+      function fillDatalist(id, values) {
+        var seen = {}, list = [];
+        values.forEach(function (v) {
+          var s = String(v || "").trim();
+          if (!s) return;
+          var k = s.toLowerCase();
+          if (!seen[k]) { seen[k] = true; list.push(s); }
+        });
+        list.sort(function (a, b) { return a.localeCompare(b, "de", { sensitivity: "base" }); });
+        document.getElementById(id).innerHTML = list.map(function (v) { return '<option value="' + esc(v) + '"></option>'; }).join("");
+      }
+
+      function refreshDatalists() {
+        var details = [], groups = [], mains = [];
+        categoryRows.forEach(function (r) { details.push(r.detail); groups.push(r.group); mains.push(r.main); });
+        entries.forEach(function (it) { details.push(it.catDetail); groups.push(it.catGroup); mains.push(it.catMain); });
+        fillDatalist("dl-detail", details);
+        fillDatalist("dl-group", groups);
+        fillDatalist("dl-main", mains);
+      }
+
+      function getColumnFilterKey(item, col) {
+        if (col === "date") return normalizeDateInput(item.date) || String(item.date || "").trim();
+        if (col === "ean") return String(item.ean || "").trim();
+        if (col === "productName") return String(item.productName || "").trim();
+        if (col === "brand") return String(item.brand || "").trim();
+        if (col === "packCount") return String(Number(parsePackCount(item.packCount))).replace(".", ",");
+        if (col === "amount") {
+          var a = parseNum(item.amount);
+          return a !== null ? String(Number(a)).replace(".", ",") : "";
+        }
+        if (col === "unit") return normUnit(item.unit);
+        if (col === "catDetail") return String(item.catDetail || "").trim();
+        if (col === "catGroup") return String(item.catGroup || "").trim();
+        if (col === "catMain") return String(item.catMain || "").trim();
+        if (col === "store") return String(item.store || "").trim();
+        return "";
+      }
+
+      function getActiveColumnFilters() {
+        var out = {};
+        Object.keys(colFilterSelects).forEach(function (k) { out[k] = colFilterSelects[k].value; });
+        return out;
+      }
+
+      function matchesColumnFilters(item, colFilters, idx) {
+        if (editingIndex === idx) return true;
+        var keys = ["date", "ean", "productName", "brand", "packCount", "amount", "unit", "catDetail", "catGroup", "catMain", "store"];
+        for (var i = 0; i < keys.length; i++) {
+          var k = keys[i], sel = colFilters[k];
+          if (!sel) continue;
+          var val = getColumnFilterKey(item, k);
+          if (sel === "__EMPTY__" ? val !== "" : val !== sel) return false;
+        }
+        if (colFilters.bio === "bio" && !item.bio) return false;
+        if (colFilters.bio === "nonbio" && item.bio) return false;
+        return true;
+      }
+
+      function refreshColumnFilterOptions() {
+        var cols = ["date", "ean", "productName", "brand", "packCount", "amount", "unit", "catDetail", "catGroup", "catMain", "store"];
+        cols.forEach(function (col) {
+          var sel = colFilterSelects[col];
+          var prev = sel.value;
+          var seen = {}, vals = [], hasEmpty = false;
+          entries.forEach(function (it) {
+            var k = getColumnFilterKey(it, col);
+            if (!k) hasEmpty = true;
+            else if (!seen[k]) { seen[k] = true; vals.push(k); }
+          });
+          vals.sort(function (a, b) { return a.localeCompare(b, "de", { sensitivity: "base", numeric: true }); });
+          var html = '<option value="">Alle</option>';
+          vals.forEach(function (v) { html += '<option value="' + esc(v) + '">' + esc(v) + '</option>'; });
+          if (hasEmpty) html += '<option value="__EMPTY__">(leer)</option>';
+          sel.innerHTML = html;
+          sel.value = (prev && (prev === "__EMPTY__" || seen[prev])) ? prev : "";
+          sel.classList.toggle("active-col-filter", Boolean(sel.value));
+        });
+      }
+
+      function getFilteredEntries() {
+        var cf = getActiveColumnFilters();
+        var list = [];
+        for (var i = 0; i < entries.length; i++) {
+          if (matchesColumnFilters(entries[i], cf, i)) list.push({ item: entries[i], idx: i });
+        }
+        return list;
+      }
+
+      function updateFilterToggleUi() {
+        var active = Object.keys(colFilterSelects).filter(function (k) { return Boolean(colFilterSelects[k].value); }).length;
+        tableFilterRowEl.classList.toggle("collapsed", !colFiltersExpanded);
+        btnToggleColFilters.classList.toggle("filter-toggle-active", colFiltersExpanded || active > 0);
+        btnToggleColFilters.textContent = (colFiltersExpanded ? "Spaltenfilter ausblenden" : "Spaltenfilter einblenden") + (active ? " (" + active + ")" : "");
+        btnResetColFilters.style.display = (colFiltersExpanded || active > 0) ? "inline-flex" : "none";
+      }
+
+      function applyColumnVisibility() {
+        var modified = false;
+        colDropdownMenu.querySelectorAll("input[data-toggle-col]").forEach(function (cb) {
+          var col = cb.getAttribute("data-toggle-col");
+          var vis = Boolean(visibleCols[col]);
+          cb.checked = vis;
+          if (vis !== Boolean(DEFAULT_VISIBLE_COLS[col])) modified = true;
+        });
+        btnColDropdown.classList.toggle("filter-toggle-active", modified || colDropdownMenu.classList.contains("open"));
+        document.querySelectorAll("table [data-col]").forEach(function (cell) {
+          var c = cell.getAttribute("data-col");
+          cell.classList.toggle("col-hidden", !visibleCols[c]);
+        });
+      }
+
+      function compareSort(aObj, bObj) {
+        if (!sortState.col) return 0;
+        var a = aObj.item, b = bObj.item, col = sortState.col, dir = sortState.dir === "desc" ? -1 : 1;
+        var cmp = 0;
+        if (col === "price") cmp = (parseNum(a.price) || 0) - (parseNum(b.price) || 0);
+        else if (col === "unitPrice") cmp = (calcUnitPrice(a.price, a.packCount, a.amount, a.unit) || 0) - (calcUnitPrice(b.price, b.packCount, b.amount, b.unit) || 0);
+        else if (col === "bio") cmp = (a.bio ? 1 : 0) - (b.bio ? 1 : 0);
+        else cmp = String(a[col] || "").localeCompare(String(b[col] || ""), "de", { sensitivity: "base", numeric: true });
+        return (cmp === 0 ? aObj.idx - bObj.idx : cmp) * dir;
+      }
+
+      function renderTableOnly() {
+        totalCountEl.textContent = entries.length;
+        refreshColumnFilterOptions();
+        updateFilterToggleUi();
+
+        var filtered = getFilteredEntries();
+        if (sortState.col) filtered.sort(compareSort);
+        shownCountEl.textContent = filtered.length;
+
+        var parts = [];
+        var labels = {
+          ean: "EAN/ID", bio: "BIO", productName: "Produkt", catMain: "Hauptgruppe",
+          catGroup: "Warengruppe", catDetail: "Produktart", brand: "Marke", store: "Anbieter",
+          packCount: "Anzahl", amount: "Menge", unit: "Einheit", date: "Datum"
+        };
+        Object.keys(colFilterSelects).forEach(function (k) {
+          var v = colFilterSelects[k].value;
+          if (!v) return;
+          parts.push(labels[k] + ": " + (v === "__EMPTY__" ? "(leer)" : v));
+        });
+        tableFilterInfoEl.textContent = parts.length ? "Filter aktiv: " + parts.join(" · ") : "Anzeige: Alle Einträge";
+
+        var colSpan = TABLE_COLUMN_ORDER.filter(function (c) { return Boolean(visibleCols[c]); }).length || 1;
+        if (!entries.length) {
+          tbody.innerHTML = '<tr><td colspan="' + colSpan + '" class="empty">Noch keine Einträge vorhanden.</td></tr>';
+          applyColumnVisibility();
+          return;
+        }
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="' + colSpan + '" class="empty">Keine Einträge passend zu den gewählten Filtern.</td></tr>';
+          applyColumnVisibility();
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(function (obj) {
+          var item = obj.item, idx = obj.idx;
+          if (editingIndex === idx) {
+            var cells = {
+              ean: '<td class="col-ean" data-col="ean"><code>' + esc(item.ean) + '</code></td>',
+              bio: '<td class="col-bio" data-col="bio">' + (item.bio ? '<span class="bio-badge">Bio</span>' : '–') + '</td>',
+              productName: '<td class="col-product" data-col="productName">' + esc(item.productName || '–') + '</td>',
+              catMain: '<td class="col-cat" data-col="catMain"><input type="text" data-edit-cat="catMain" value="' + esc(item.catMain || '') + '" /></td>',
+              catGroup: '<td class="col-cat" data-col="catGroup"><input type="text" data-edit-cat="catGroup" value="' + esc(item.catGroup || '') + '" /></td>',
+              catDetail: '<td class="col-cat" data-col="catDetail"><input type="text" data-edit-cat="catDetail" value="' + esc(item.catDetail || '') + '" /></td>',
+              brand: '<td class="col-brand" data-col="brand">' + esc(item.brand || '–') + '</td>',
+              store: '<td class="col-store" data-col="store">' + esc(item.store || '–') + '</td>',
+              packCount: '<td class="col-count" data-col="packCount">' + esc(parsePackCount(item.packCount)) + '</td>',
+              amount: '<td class="col-amount" data-col="amount">' + esc(item.amount ?? '–') + '</td>',
+              unit: '<td class="col-unit" data-col="unit">' + esc(normUnit(item.unit) || '–') + '</td>',
+              date: '<td class="col-date" data-col="date">' + esc(item.date || '–') + '</td>',
+              price: '<td class="col-price" data-col="price">' + esc(fmtEur(item.price)) + '</td>',
+              unitPrice: '<td class="col-unitprice" data-col="unitPrice">' + esc(fmtUnitPrice(item)) + '</td>',
+              action: '<td class="col-action" data-col="action"><div class="action-group">' +
+                '<button type="button" class="save-btn" data-save="' + idx + '">✓</button>' +
+                '<button type="button" class="cancel-btn" data-cancel="' + idx + '">✕</button>' +
+              '</div></td>'
+            };
+            return '<tr data-edit-row="' + idx + '">' + TABLE_COLUMN_ORDER.map(function (c) { return cells[c]; }).join("") + '</tr>';
+          }
+
+          var url = sanitizeUrl(item.productUrl);
+          var storeHtml = item.store && url
+            ? '<a class="store-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.store) + ' ↗</a>'
+            : esc(item.store || '–');
+
+          var viewCells = {
+            ean: '<td class="col-ean" data-col="ean"><code>' + esc(item.ean) + '</code></td>',
+            bio: '<td class="col-bio" data-col="bio">' + (item.bio ? '<span class="bio-badge">Bio</span>' : '–') + '</td>',
+            productName: '<td class="col-product" data-col="productName">' + esc(item.productName || '–') + '</td>',
+            catMain: '<td class="col-cat" data-col="catMain">' + esc(item.catMain || '–') + '</td>',
+            catGroup: '<td class="col-cat" data-col="catGroup">' + esc(item.catGroup || '–') + '</td>',
+            catDetail: '<td class="col-cat" data-col="catDetail">' + esc(item.catDetail || '–') + '</td>',
+            brand: '<td class="col-brand" data-col="brand">' + esc(item.brand || '–') + '</td>',
+            store: '<td class="col-store" data-col="store">' + storeHtml + '</td>',
+            packCount: '<td class="col-count" data-col="packCount">' + esc(parsePackCount(item.packCount)) + '</td>',
+            amount: '<td class="col-amount" data-col="amount">' + esc(item.amount ?? '–') + '</td>',
+            unit: '<td class="col-unit" data-col="unit">' + esc(normUnit(item.unit) || '–') + '</td>',
+            date: '<td class="col-date" data-col="date">' + esc(item.date || '–') + '</td>',
+            price: '<td class="col-price" data-col="price">' + esc(fmtEur(item.price)) + '</td>',
+            unitPrice: '<td class="col-unitprice" data-col="unitPrice">' + esc(fmtUnitPrice(item)) + '</td>',
+            action: '<td class="col-action" data-col="action"><div class="action-group">' +
+              '<button type="button" class="icon-btn edit-btn" data-edit="' + idx + '" title="Kategorien bearbeiten">✎</button>' +
+            '</div></td>'
+          };
+          return '<tr>' + TABLE_COLUMN_ORDER.map(function (c) { return viewCells[c]; }).join("") + '</tr>';
+        }).join("");
+
+        applyColumnVisibility();
+      }
+
+      function pushUndoSnapshot() {
+        undoSnapshot = JSON.stringify({ entries: entries, catalog: catalog });
+        btnUndo.disabled = false;
+      }
+
+      btnUndo.addEventListener("click", function () {
+        if (!undoSnapshot) return;
+        var snap = JSON.parse(undoSnapshot);
+        entries = snap.entries || [];
+        catalog = snap.catalog || {};
+        undoSnapshot = null;
+        btnUndo.disabled = true;
+        editingIndex = null;
+        saveStorage();
+        refreshDatalists();
+        renderTableOnly();
+        showStatus("ok", "Letzte Kategorien-Änderung rückgängig gemacht.");
+      });
+
+      function syncCatalogCategoriesForEntry(item) {
+        if (!item || !isRealEan(item.ean)) return;
+        var c = catalog[item.ean] || {};
+        c.catDetail = item.catDetail || "";
+        c.catGroup = item.catGroup || "";
+        c.catMain = item.catMain || "";
+        catalog[item.ean] = c;
+      }
+
+      function applyCategoryReplacement(field, fromId, toId, label) {
+        var fromVal = document.getElementById(fromId).value.trim();
+        var toVal = document.getElementById(toId).value.trim();
+        if (!fromVal) {
+          showStatus("err", "Bitte bei '" + label + "' einen Suchwert angeben.");
+          return;
+        }
+        var targetIndices = applyFilteredOnlyEl.checked
+          ? getFilteredEntries().map(function (o) { return o.idx; })
+          : entries.map(function (_, i) { return i; });
+
+        var fromLow = fromVal.toLowerCase();
+        var changed = 0;
+        pushUndoSnapshot();
+
+        targetIndices.forEach(function (idx) {
+          var it = entries[idx];
+          if (String(it[field] || "").trim().toLowerCase() === fromLow) {
+            it[field] = toVal;
+            syncCatalogCategoriesForEntry(it);
+            changed++;
+          }
+        });
+
+        if (!changed) {
+          undoSnapshot = null;
+          btnUndo.disabled = true;
+          showStatus("ok", "Keine passenden Einträge für '" + fromVal + "' gefunden.");
+          return;
+        }
+
+        saveStorage();
+        refreshDatalists();
+        renderTableOnly();
+        showStatus("ok", label + ": '" + fromVal + "' → '" + (toVal || "(leer)") + "' bei " + changed + " Eintrag/Einträgen angepasst.");
+      }
+
+      document.getElementById("btn-apply-detail").addEventListener("click", function () {
+        applyCategoryReplacement("catDetail", "rep-detail-from", "rep-detail-to", "Produktart");
+      });
+      document.getElementById("btn-apply-group").addEventListener("click", function () {
+        applyCategoryReplacement("catGroup", "rep-group-from", "rep-group-to", "Warengruppe");
+      });
+      document.getElementById("btn-apply-main").addEventListener("click", function () {
+        applyCategoryReplacement("catMain", "rep-main-from", "rep-main-to", "Hauptgruppe");
+      });
+
+      document.getElementById("btn-reassign-groups").addEventListener("click", function () {
+        if (!categoryRows.length) {
+          showStatus("err", "Keine Kategorien-Zuordnungen geladen. Bitte zuerst kategorien.csv laden.");
+          return;
+        }
+        var targetIndices = applyFilteredOnlyEl.checked
+          ? getFilteredEntries().map(function (o) { return o.idx; })
+          : entries.map(function (_, i) { return i; });
+
+        var changed = 0, unmatched = 0;
+        pushUndoSnapshot();
+
+        targetIndices.forEach(function (idx) {
+          var it = entries[idx];
+          var resolved = resolveCategoryFromDetail(it.catDetail);
+          if (!resolved) {
+            if (it.catDetail) unmatched++;
+            return;
+          }
+          if (it.catDetail !== resolved.detail || it.catGroup !== resolved.group || it.catMain !== resolved.main) {
+            it.catDetail = resolved.detail;
+            it.catGroup = resolved.group;
+            it.catMain = resolved.main;
+            syncCatalogCategoriesForEntry(it);
+            changed++;
+          }
+        });
+
+        if (!changed) {
+          undoSnapshot = null;
+          btnUndo.disabled = true;
+          showStatus("ok", "Alle Waren-/Hauptgruppen sind bereits aktuell" + (unmatched ? " (" + unmatched + " Produktarten nicht in kategorien.csv)." : "."));
+          return;
+        }
+
+        saveStorage();
+        refreshDatalists();
+        renderTableOnly();
+        showStatus("ok", changed + " Eintrag/Einträge neu zugeordnet" + (unmatched ? " (" + unmatched + " unbekannte Produktarten unverändert)." : "."));
+      });
+
+      tbody.addEventListener("click", function (e) {
+        var editBtn = e.target.closest("button[data-edit]");
+        if (editBtn) {
+          editingIndex = Number(editBtn.getAttribute("data-edit"));
+          renderTableOnly();
+          return;
+        }
+        var cancelBtn = e.target.closest("button[data-cancel]");
+        if (cancelBtn) {
+          editingIndex = null;
+          renderTableOnly();
+          return;
+        }
+        var saveBtn = e.target.closest("button[data-save]");
+        if (saveBtn) {
+          var idx = Number(saveBtn.getAttribute("data-save"));
+          var tr = tbody.querySelector('tr[data-edit-row="' + idx + '"]');
+          if (!tr || !entries[idx]) return;
+          pushUndoSnapshot();
+          entries[idx].catMain = tr.querySelector('[data-edit-cat="catMain"]').value.trim();
+          entries[idx].catGroup = tr.querySelector('[data-edit-cat="catGroup"]').value.trim();
+          entries[idx].catDetail = tr.querySelector('[data-edit-cat="catDetail"]').value.trim();
+          syncCatalogCategoriesForEntry(entries[idx]);
+          editingIndex = null;
+          saveStorage();
+          refreshDatalists();
+          renderTableOnly();
+          showStatus("ok", "Kategorien der Zeile gespeichert.");
+        }
+      });
+
+      function makeEntryFingerprint(item) {
+        return [
+          normalizeDateInput(item.date) || String(item.date || "").trim(),
+          String(item.ean || "").trim().toLowerCase(),
+          String(item.store || "").trim().toLowerCase(),
+          String(item.productName || "").trim().toLowerCase(),
+          String(item.brand || "").trim().toLowerCase(),
+          parsePackCount(item.packCount),
+          item.bio ? "1" : "0",
+          (parseNum(item.price) || 0).toFixed(2)
+        ].join("|");
+      }
+
+      function parsePriceEntriesFromCsvText(text) {
+        var cleanText = String(text || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+        var lines = cleanText.split("\n").filter(function (l) { return l.trim() !== ""; });
+        if (lines.length < 2) return [];
+        var sep = (lines[0].split(";").length >= lines[0].split(",").length) ? ";" : ",";
+        var headers = parseCsvLine(lines[0], sep).map(function (h) { return h.trim().toLowerCase(); });
+        function findCol(names, fallback) {
+          for (var i = 0; i < names.length; i++) { var idx = headers.indexOf(names[i]); if (idx !== -1) return idx; }
+          return fallback;
+        }
+        var idxDate = findCol(["datum", "date"], 0);
+        var idxEan = findCol(["ean/id", "ean-code", "ean", "id"], 1);
+        var idxProd = findCol(["produkt", "produktname", "name"], 2);
+        var idxMain = findCol(["hauptgruppe"], -1);
+        var idxGroup = findCol(["warengruppe"], -1);
+        var idxDetail = findCol(["produktart"], -1);
+        var idxBrand = findCol(["marke", "hersteller"], 3);
+        var idxStore = findCol(["anbieter", "markt"], 6);
+        var idxCount = findCol(["anzahl"], -1);
+        var idxAmt = findCol(["menge"], 4);
+        var idxUnit = findCol(["einheit"], 5);
+        var idxBio = findCol(["bio"], -1);
+        var idxPrice = findCol(["preis", "preis_eur"], 7);
+        var idxUrl = findCol(["link", "url"], -1);
+
+        var out = [];
+        for (var r = 1; r < lines.length; r++) {
+          var row = parseCsvLine(lines[r], sep);
+          var ean = String(row[idxEan] || "").trim();
+          var store = String(row[idxStore] || "").trim();
+          var price = parseNum(row[idxPrice]);
+          if (!ean || !store || price === null) continue;
+          var bioRaw = idxBio !== -1 ? String(row[idxBio] || "").trim().toLowerCase() : "";
+          out.push({
+            date: normalizeDateInput(row[idxDate]) || getToday(),
+            ean: ean,
+            productName: String(row[idxProd] || "").trim(),
+            catMain: idxMain !== -1 ? String(row[idxMain] || "").trim() : "",
+            catGroup: idxGroup !== -1 ? String(row[idxGroup] || "").trim() : "",
+            catDetail: idxDetail !== -1 ? String(row[idxDetail] || "").trim() : "",
+            brand: String(row[idxBrand] || "").trim(),
+            store: store,
+            productUrl: idxUrl !== -1 ? sanitizeUrl(row[idxUrl]) : "",
+            packCount: idxCount !== -1 ? parsePackCount(row[idxCount]) : 1,
+            amount: parseNum(row[idxAmt]),
+            unit: normUnit(row[idxUnit]),
+            bio: bioRaw === "ja" || bioRaw === "true" || bioRaw === "1" || bioRaw === "bio",
+            price: price
+          });
+        }
+        return out;
+      }
+
+      function askImportMode(importedCount, localCount) {
+        return new Promise(function (resolve) {
+          pendingImportResolver = resolve;
+          importChoiceDesc.textContent = importedCount + " Einträge erkannt (lokal: " + localCount + "). Ergänzen oder ersetzen?";
+          importChoiceModal.classList.add("open");
+        });
+      }
+
+      function resolveImportChoice(choice) {
+        importChoiceModal.classList.remove("open");
+        if (pendingImportResolver) { var fn = pendingImportResolver; pendingImportResolver = null; fn(choice); }
+      }
+
+      btnImportCancel.addEventListener("click", function () { resolveImportChoice("cancel"); });
+      btnImportReplace.addEventListener("click", function () { resolveImportChoice("replace"); });
+      btnImportMerge.addEventListener("click", function () { resolveImportChoice("merge"); });
+
+      document.getElementById("btn-import").addEventListener("click", function () { csvInput.value = ""; csvInput.click(); });
+      csvInput.addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = async function (ev) {
+          var imported = parsePriceEntriesFromCsvText(ev.target.result);
+          if (!imported.length) { showStatus("err", "Keine gültigen Einträge in der CSV gefunden."); return; }
+          pushUndoSnapshot();
+          if (entries.length > 0) {
+            var choice = await askImportMode(imported.length, entries.length);
+            if (choice === "cancel") return;
+            if (choice === "merge") {
+              var seen = {};
+              entries.forEach(function (it) { seen[makeEntryFingerprint(it)] = true; });
+              var added = 0;
+              imported.forEach(function (it) {
+                var fp = makeEntryFingerprint(it);
+                if (!seen[fp]) { seen[fp] = true; entries.push(it); added++; }
+              });
+              saveStorage(); refreshDatalists(); renderTableOnly();
+              showStatus("ok", added + " Einträge ergänzt.");
+              return;
+            }
+          }
+          entries = imported;
+          saveStorage(); refreshDatalists(); renderTableOnly();
+          showStatus("ok", imported.length + " Einträge importiert.");
+        };
+        reader.readAsText(file, "UTF-8");
+      });
+
+      document.getElementById("btn-export").addEventListener("click", function () {
+        if (!entries.length) { alert("Keine Einträge zum Exportieren vorhanden."); return; }
+        var header = ["EAN/ID","BIO","Produkt","Hauptgruppe","Warengruppe","Produktart","Marke","Anbieter","Link","Anzahl","Menge","Einheit","Datum","Preis","Grundpreis"];
+        var rows = entries.map(function (it) {
+          var u = normUnit(it.unit), c = parsePackCount(it.packCount), up = calcUnitPrice(it.price, c, it.amount, u);
+          return [
+            '"' + String(it.ean || "").replace(/"/g, '""') + '"',
+            it.bio ? "Ja" : "Nein",
+            '"' + String(it.productName || "").replace(/"/g, '""') + '"',
+            '"' + String(it.catMain || "").replace(/"/g, '""') + '"',
+            '"' + String(it.catGroup || "").replace(/"/g, '""') + '"',
+            '"' + String(it.catDetail || "").replace(/"/g, '""') + '"',
+            '"' + String(it.brand || "").replace(/"/g, '""') + '"',
+            '"' + String(it.store || "").replace(/"/g, '""') + '"',
+            '"' + String(sanitizeUrl(it.productUrl) || "").replace(/"/g, '""') + '"',
+            String(c).replace(".", ","),
+            it.amount != null ? String(it.amount).replace(".", ",") : "",
+            '"' + u + '"',
+            it.date || "",
+            Number(it.price || 0).toFixed(2).replace(".", ","),
+            up != null ? up.toFixed(2).replace(".", ",") : ""
+          ].join(";");
+        });
+        var blob = new Blob(["\uFEFF" + [header.join(";")].concat(rows).join("\n")], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "preisliste_kategorien.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+        showStatus("ok", "Liste als 'preisliste_kategorien.csv' exportiert.");
+      });
+
+      btnToggleColFilters.addEventListener("click", function () { colFiltersExpanded = !colFiltersExpanded; updateFilterToggleUi(); });
+      btnResetColFilters.addEventListener("click", function () {
+        Object.keys(colFilterSelects).forEach(function (k) { colFilterSelects[k].value = ""; });
+        editingIndex = null;
+        renderTableOnly();
+      });
+      Object.keys(colFilterSelects).forEach(function (k) {
+        colFilterSelects[k].addEventListener("change", function () { editingIndex = null; renderTableOnly(); });
+      });
+
+      btnColDropdown.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = !colDropdownMenu.classList.contains("open");
+        colDropdownMenu.classList.toggle("open", open);
+        btnColDropdown.setAttribute("aria-expanded", open ? "true" : "false");
+        applyColumnVisibility();
+      });
+      colDropdownMenu.addEventListener("change", function (e) {
+        var cb = e.target.closest("input[data-toggle-col]");
+        if (!cb) return;
+        visibleCols[cb.getAttribute("data-toggle-col")] = Boolean(cb.checked);
+        try { localStorage.setItem(VISIBLE_COLS_KEY, JSON.stringify(visibleCols)); } catch (_) {}
+        renderTableOnly();
+      });
+      btnColsDefault.addEventListener("click", function () {
+        visibleCols = Object.assign({}, DEFAULT_VISIBLE_COLS);
+        try { localStorage.setItem(VISIBLE_COLS_KEY, JSON.stringify(visibleCols)); } catch (_) {}
+        renderTableOnly();
+      });
+      document.addEventListener("click", function (e) {
+        if (!colDropdownWrap.contains(e.target)) {
+          colDropdownMenu.classList.remove("open");
+          btnColDropdown.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      document.querySelector("thead").addEventListener("click", function (e) {
+        var th = e.target.closest("th.sortable");
+        if (!th) return;
+        var col = th.getAttribute("data-sort-col");
+        sortState.dir = (sortState.col === col && sortState.dir === "asc") ? "desc" : "asc";
+        sortState.col = col;
+        editingIndex = null;
+        renderTableOnly();
+      });
+
+      loadStorage();
+      refreshDatalists();
+      renderTableOnly();
+      initCategories(false);
+    })();
+  </script>
+</body>
+</html>
