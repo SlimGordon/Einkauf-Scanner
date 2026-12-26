@@ -928,7 +928,7 @@
       <h1>Supermarkt Preisübersicht</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 1.01</span>
+        <span class="version-badge">Version 1.04</span>
       </div>
     </header>
 
@@ -959,11 +959,12 @@
             <div class="ean-suggest-menu" id="ean-suggest-menu" role="listbox" aria-label="Bekannte EAN-Codes und IDs"></div>
           </div>
 
-          <label>
-            Produktname
-            <input type="text" id="product-name" list="product-list" placeholder="z. B. Toilettenpapier" />
+          <div class="ean-field-wrap" id="product-field-wrap">
+            <label for="product-name" style="margin-bottom: 5px;">Produktname</label>
+            <input type="text" id="product-name" autocomplete="off" list="product-list" placeholder="z. B. Toilettenpapier" />
             <datalist id="product-list"></datalist>
-          </label>
+            <div class="ean-suggest-menu" id="product-suggest-menu" role="listbox" aria-label="Bekannte Produktnamen"></div>
+          </div>
 
           <div class="price-field-wrap">
             <label for="price" style="margin: 0;">Preis (€)</label>
@@ -1121,7 +1122,6 @@
           <div class="filter-info" id="table-filter-info">Anzeige: Alle Einträge</div>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-          <input type="file" id="csv-file-input" accept=".csv,text/csv" style="display:none;" />
           <button type="button" id="btn-toggle-col-filters" class="list-action">Spaltenfilter einblenden</button>
           <button type="button" id="btn-reset-col-filters" class="list-action" style="display:none;">Spaltenfilter zurücksetzen</button>
 
@@ -1153,10 +1153,7 @@
               </div>
             </div>
           </div>
-
-          <button type="button" id="btn-import" class="list-action">Liste importieren</button>
-          <button type="button" id="btn-export" class="list-action">Liste exportieren</button>
-        </div>
+          </div>
       </div>
 
       <div class="table-wrap">
@@ -1238,19 +1235,72 @@
       var ALLOWED_UNITS = ["kg", "l", "St.", "Paar", "Bund", "Blatt"];
 
       var EXCEL_SYMBOL_PRESETS = {
-        "e center": { lineColor: "#29486b", dashed: false, shape: "square", fillColor: "#f5b800", strokeColor: "#29486b" },
-        "rewe": { lineColor: "#ef1c1c", dashed: false, shape: "red_cross_square", fillColor: "#ef1c1c", strokeColor: "#ffffff" },
-        "aldi süd": { lineColor: "#e67e22", dashed: false, shape: "bullseye_square", fillColor: "#2948a6", strokeColor: "#e67e22" },
-        "lidl": { lineColor: "#3b66b0", dashed: true, shape: "circle", fillColor: "#ffe600", strokeColor: "#ef1c1c" },
-        "kaufland": { lineColor: "#ef1c1c", dashed: true, shape: "asterisk", fillColor: "#ef1c1c", strokeColor: "#ef1c1c" },
-        "marktkauf": { lineColor: "#009e49", dashed: false, shape: "triangle", fillColor: "#009e49", strokeColor: "#009e49" },
-        "netto": { lineColor: "#f5b800", dashed: false, shape: "yellow_red_cross_square", fillColor: "#ffe600", strokeColor: "#ef1c1c" },
-        "edeka24": { lineColor: "#3b66b0", dashed: false, shape: "yellow_blue_cross_square", fillColor: "#ffe600", strokeColor: "#2563eb" },
-        "amazon": { lineColor: "#c86428", dashed: true, shape: "dash_bar", fillColor: "#b45309", strokeColor: "#b45309" },
-        "müller": { lineColor: "#1f2937", dashed: false, shape: "diamond", fillColor: "#ffffff", strokeColor: "#ea580c" }
+        "e center": {
+          lineColor: "#29486b", dashed: false, shape: "square",
+          fillColor: "#f5b800", strokeColor: "#29486b", badgeCode: "EC", badgeBg: "#29486b", badgeFg: "#f5b800"
+        },
+        "rewe": {
+          lineColor: "#ef1c1c", dashed: false, shape: "red_cross_square",
+          fillColor: "#ef1c1c", strokeColor: "#ffffff", badgeCode: "REWE", badgeBg: "#ef1c1c", badgeFg: "#ffffff"
+        },
+        "aldi süd": {
+          lineColor: "#e67e22", dashed: false, shape: "bullseye_square",
+          fillColor: "#2948a6", strokeColor: "#e67e22", badgeCode: "ALDI", badgeBg: "#e67e22", badgeFg: "#ffffff"
+        },
+        "aldi sued": {
+          lineColor: "#e67e22", dashed: false, shape: "bullseye_square",
+          fillColor: "#2948a6", strokeColor: "#e67e22", badgeCode: "ALDI", badgeBg: "#e67e22", badgeFg: "#ffffff"
+        },
+        "lidl": {
+          lineColor: "#3b66b0", dashed: true, shape: "circle",
+          fillColor: "#ffe600", strokeColor: "#ef1c1c", badgeCode: "LIDL", badgeBg: "#3b66b0", badgeFg: "#ffe600"
+        },
+        "kaufland": {
+          lineColor: "#ef1c1c", dashed: true, shape: "asterisk",
+          fillColor: "#ef1c1c", strokeColor: "#ef1c1c", badgeCode: "KAUF", badgeBg: "#ef1c1c", badgeFg: "#ffffff"
+        },
+        "marktkauf": {
+          lineColor: "#009e49", dashed: false, shape: "triangle",
+          fillColor: "#009e49", strokeColor: "#009e49", badgeCode: "MK", badgeBg: "#009e49", badgeFg: "#ffffff"
+        },
+        "netto": {
+          lineColor: "#f5b800", dashed: false, shape: "yellow_red_cross_square",
+          fillColor: "#ffe600", strokeColor: "#ef1c1c", badgeCode: "NETTO", badgeBg: "#ffe600", badgeFg: "#ef1c1c"
+        },
+        "edeka24": {
+          lineColor: "#3b66b0", dashed: false, shape: "yellow_blue_cross_square",
+          fillColor: "#ffe600", strokeColor: "#2563eb", badgeCode: "E24", badgeBg: "#3b66b0", badgeFg: "#ffe600"
+        },
+        "amazon": {
+          lineColor: "#c86428", dashed: true, shape: "dash_bar",
+          fillColor: "#b45309", strokeColor: "#b45309", badgeCode: "AMZ", badgeBg: "#c86428", badgeFg: "#ffffff"
+        },
+        "müller": {
+          lineColor: "#1f2937", dashed: false, shape: "diamond",
+          fillColor: "#ffffff", strokeColor: "#ea580c", badgeCode: "MÜL", badgeBg: "#1f2937", badgeFg: "#ffffff"
+        },
+        "mueller": {
+          lineColor: "#1f2937", dashed: false, shape: "diamond",
+          fillColor: "#ffffff", strokeColor: "#ea580c", badgeCode: "MÜL", badgeBg: "#1f2937", badgeFg: "#ffffff"
+        },
+        "sb union": {
+          lineColor: "#f5b800", dashed: false, shape: "circle",
+          fillColor: "#f5b800", strokeColor: "#475569", badgeCode: "SB", badgeBg: "#475569", badgeFg: "#f5b800"
+        },
+        "supermarkt24": {
+          lineColor: "#e67e22", dashed: true, shape: "circle",
+          fillColor: "#ef1c1c", strokeColor: "#e67e22", badgeCode: "SM24", badgeBg: "#e67e22", badgeFg: "#ffffff"
+        },
+        "e-foodservice": {
+          lineColor: "#f5b800", dashed: true, shape: "diamond",
+          fillColor: "#546e8a", strokeColor: "#f5b800", badgeCode: "EFS", badgeBg: "#546e8a", badgeFg: "#ffe600"
+        }
       };
 
-      var DISTINCT_COLOR_POOL = ["#29486b", "#ef1c1c", "#e67e22", "#3b66b0", "#009e49", "#f5b800", "#7c3aed", "#0d9488", "#db2777", "#475569"];
+      var DISTINCT_COLOR_POOL = [
+        "#29486b", "#ef1c1c", "#e67e22", "#3b66b0", "#009e49",
+        "#f5b800", "#7c3aed", "#0d9488", "#db2777", "#475569"
+      ];
       var FALLBACK_SHAPES = ["square", "circle", "diamond", "triangle", "asterisk"];
 
       function esc(v) {
@@ -1262,6 +1312,10 @@
         var clean = String(storeName || "").trim().toLowerCase();
         if (!clean) return null;
         if (Object.prototype.hasOwnProperty.call(EXCEL_SYMBOL_PRESETS, clean)) return EXCEL_SYMBOL_PRESETS[clean];
+        var keys = Object.keys(EXCEL_SYMBOL_PRESETS);
+        for (var i = 0; i < keys.length; i++) {
+          if (clean.indexOf(keys[i]) !== -1) return EXCEL_SYMBOL_PRESETS[keys[i]];
+        }
         return null;
       }
 
@@ -1269,11 +1323,26 @@
         var preset = getExcelPreset(storeName);
         if (preset) {
           usedColors[preset.lineColor.toLowerCase()] = true;
-          return preset;
+          return Object.assign({}, preset);
         }
-        var chosenColor = DISTINCT_COLOR_POOL[index % DISTINCT_COLOR_POOL.length];
+        var chosenColor = null;
+        for (var cIdx = 0; cIdx < DISTINCT_COLOR_POOL.length; cIdx++) {
+          var cand = DISTINCT_COLOR_POOL[cIdx];
+          if (!usedColors[cand.toLowerCase()]) { chosenColor = cand; break; }
+        }
+        if (!chosenColor) {
+          var hue = Math.round((index * 137.508) % 360);
+          chosenColor = "hsl(" + hue + ", 70%, 40%)";
+        }
         usedColors[chosenColor.toLowerCase()] = true;
-        return { lineColor: chosenColor, dashed: false, shape: FALLBACK_SHAPES[index % FALLBACK_SHAPES.length], fillColor: chosenColor, strokeColor: "#ffffff" };
+        var shape = FALLBACK_SHAPES[index % FALLBACK_SHAPES.length];
+        var clean = String(storeName || "").trim();
+        return {
+          lineColor: chosenColor, dashed: false, shape: shape,
+          fillColor: chosenColor, strokeColor: "#ffffff",
+          badgeCode: clean ? clean.slice(0, 4).toUpperCase() : "–",
+          badgeBg: chosenColor, badgeFg: "#ffffff"
+        };
       }
 
       function renderShapeGeometry(shape, cx, cy, sizeScale, styleObj) {
@@ -1287,14 +1356,54 @@
             var ang = -Math.PI / 2 + (k * Math.PI) / 5;
             pts.push((cx + Math.cos(ang) * rad).toFixed(1) + "," + (cy + Math.sin(ang) * rad).toFixed(1));
           }
-          return '<g><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (10 * sc).toFixed(1) + '" fill="#fff" stroke="#dc2626" stroke-width="' + (1.5 * sc).toFixed(1) + '" /><polygon points="' + pts.join(" ") + '" fill="#dc2626" /></g>';
+          return '<g><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (10 * sc).toFixed(1) + '" fill="#ffffff" fill-opacity="0.96" stroke="#dc2626" stroke-width="' + (1.5 * sc).toFixed(1) + '" /><polygon points="' + pts.join(" ") + '" fill="#dc2626" stroke="#7f1d1d" stroke-width="' + (0.9 * sc).toFixed(1) + '" /></g>';
+        }
+        if (shape === "square") {
+          var w = 9.4 * sc;
+          return '<rect x="' + (cx - w / 2).toFixed(1) + '" y="' + (cy - w / 2).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + w.toFixed(1) + '" fill="' + esc(fill) + '" stroke="' + esc(stroke) + '" stroke-width="' + (1.5 * sc).toFixed(1) + '" />';
+        }
+        if (shape === "red_cross_square") {
+          var rw = 10.2 * sc, rx = cx - rw / 2, ry = cy - rw / 2, arm = 2.1 * sc;
+          return '<g><rect x="' + rx.toFixed(1) + '" y="' + ry.toFixed(1) + '" width="' + rw.toFixed(1) + '" height="' + rw.toFixed(1) + '" fill="#ef1c1c" /><rect x="' + (cx - arm / 2).toFixed(1) + '" y="' + (ry + 1.4 * sc).toFixed(1) + '" width="' + arm.toFixed(1) + '" height="' + (rw - 2.8 * sc).toFixed(1) + '" fill="#ffffff" /><rect x="' + (rx + 1.4 * sc).toFixed(1) + '" y="' + (cy - arm / 2).toFixed(1) + '" width="' + (rw - 2.8 * sc).toFixed(1) + '" height="' + arm.toFixed(1) + '" fill="#ffffff" /></g>';
+        }
+        if (shape === "bullseye_square") {
+          var ow = 10.2 * sc, iw = 5.0 * sc;
+          return '<g><rect x="' + (cx - ow / 2).toFixed(1) + '" y="' + (cy - ow / 2).toFixed(1) + '" width="' + ow.toFixed(1) + '" height="' + ow.toFixed(1) + '" fill="#e67e22" /><rect x="' + (cx - iw / 2).toFixed(1) + '" y="' + (cy - iw / 2).toFixed(1) + '" width="' + iw.toFixed(1) + '" height="' + iw.toFixed(1) + '" fill="#2948a6" /></g>';
+        }
+        if (shape === "yellow_red_cross_square") {
+          var yw = 10.4 * sc, yx = cx - yw / 2, yy = cy - yw / 2, yArm = 1.9 * sc;
+          return '<g><rect x="' + yx.toFixed(1) + '" y="' + yy.toFixed(1) + '" width="' + yw.toFixed(1) + '" height="' + yw.toFixed(1) + '" fill="#ffe600" stroke="#f5b800" stroke-width="' + (0.8 * sc).toFixed(1) + '" /><line x1="' + cx.toFixed(1) + '" y1="' + (yy + 1.2 * sc).toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + (yy + yw - 1.2 * sc).toFixed(1) + '" stroke="#ef1c1c" stroke-width="' + yArm.toFixed(1) + '" /><line x1="' + (yx + 1.2 * sc).toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + (yx + yw - 1.2 * sc).toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="#ef1c1c" stroke-width="' + yArm.toFixed(1) + '" /></g>';
+        }
+        if (shape === "yellow_blue_cross_square") {
+          var bw = 10.4 * sc, bx = cx - bw / 2, by = cy - bw / 2, bArm = 2.2 * sc;
+          return '<g><rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bw.toFixed(1) + '" fill="#ffe600" stroke="#eab308" stroke-width="' + (0.8 * sc).toFixed(1) + '" /><line x1="' + cx.toFixed(1) + '" y1="' + (by + 1.5 * sc).toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + (by + bw - 1.5 * sc).toFixed(1) + '" stroke="#2563eb" stroke-width="' + bArm.toFixed(1) + '" /><line x1="' + (bx + 1.5 * sc).toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + (bx + bw - 1.5 * sc).toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="#2563eb" stroke-width="' + bArm.toFixed(1) + '" /></g>';
+        }
+        if (shape === "asterisk") {
+          var r = 5.6 * sc, d = r * 0.72;
+          return '<g><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (6.2 * sc).toFixed(1) + '" fill="#ffffff" fill-opacity="0.88" /><line x1="' + (cx - r).toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + (cx + r).toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="#ef1c1c" stroke-width="' + (1.7 * sc).toFixed(1) + '" stroke-linecap="round" /><line x1="' + (cx - d).toFixed(1) + '" y1="' + (cy - d).toFixed(1) + '" x2="' + (cx + d).toFixed(1) + '" y2="' + (cy + d).toFixed(1) + '" stroke="#ef1c1c" stroke-width="' + (1.7 * sc).toFixed(1) + '" stroke-linecap="round" /><line x1="' + (cx - d).toFixed(1) + '" y1="' + (cy + d).toFixed(1) + '" x2="' + (cx + d).toFixed(1) + '" y2="' + (cy - d).toFixed(1) + '" stroke="#ef1c1c" stroke-width="' + (1.7 * sc).toFixed(1) + '" stroke-linecap="round" /></g>';
+        }
+        if (shape === "triangle") {
+          var t = 6.2 * sc;
+          var tPts = cx.toFixed(1) + "," + (cy - t).toFixed(1) + " " + (cx + t).toFixed(1) + "," + (cy + t * 0.85).toFixed(1) + " " + (cx - t).toFixed(1) + "," + (cy + t * 0.85).toFixed(1);
+          return '<polygon points="' + tPts + '" fill="' + esc(fill) + '" stroke="' + esc(stroke) + '" stroke-width="' + (1.1 * sc).toFixed(1) + '" />';
+        }
+        if (shape === "dash_bar") {
+          var barW = 7.4 * sc, barH = 2.8 * sc;
+          return '<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + (cy - barH / 2).toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + barH.toFixed(1) + '" rx="0.8" fill="' + esc(fill) + '" />';
+        }
+        if (shape === "diamond") {
+          var dm = 6.2 * sc;
+          var dPts = cx.toFixed(1) + "," + (cy - dm).toFixed(1) + " " + (cx + dm).toFixed(1) + "," + cy.toFixed(1) + " " + cx.toFixed(1) + "," + (cy + dm).toFixed(1) + " " + (cx - dm).toFixed(1) + "," + cy.toFixed(1);
+          return '<polygon points="' + dPts + '" fill="' + esc(fill) + '" stroke="' + esc(stroke) + '" stroke-width="' + (1.8 * sc).toFixed(1) + '" />';
         }
         var cr = 4.9 * sc;
         return '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + cr.toFixed(1) + '" fill="' + esc(fill) + '" stroke="' + esc(stroke) + '" stroke-width="' + (1.7 * sc).toFixed(1) + '" />';
       }
 
       function renderLegendSymbolSvg(styleObj) {
-        var dashAttr = styleObj.dashArray ? ' stroke-dasharray="' + esc(styleObj.dashArray) + '"' : (styleObj.dashed ? ' stroke-dasharray="3.2,2.2"' : "");
+        var dashAttr = styleObj.dashArray
+          ? ' stroke-dasharray="' + esc(styleObj.dashArray) + '"'
+          : (styleObj.dashed ? ' stroke-dasharray="3.2,2.2"' : "");
         return '<svg class="series-symbol-svg" viewBox="0 0 26 16" aria-hidden="true"><line x1="1" y1="8" x2="25" y2="8" stroke="' + esc(styleObj.lineColor) + '" stroke-width="2"' + dashAttr + ' />' + (styleObj.shape ? renderShapeGeometry(styleObj.shape, 13, 8, 0.88, styleObj) : "") + '</svg>';
       }
 
@@ -1395,6 +1504,9 @@
       var colFiltersExpanded = false;
       var compareBioMode = "";
       var hiddenChartStores = {};
+      var productFieldWrap = document.getElementById("product-field-wrap");
+      var productSuggestMenu = document.getElementById("product-suggest-menu");
+      var productSuggestionItems = [];
       var eanSuggestionItems = [];
       var eanActiveSuggestionIdx = -1;
       var pendingImportResolver = null;
@@ -1685,55 +1797,327 @@
         applyPriceHighlight(boxLiveSinglePriceEl, validSingle, sStats);
 
         if (sectionChart.classList.contains("open")) {
-          renderUnitPriceChart(chartPoints, f.selectedUnit);
+          renderUnitPriceChart(chartPoints, f.selectedUnit, getCurrentDraftChartPoint(f.selectedUnit));
         }
       }
 
-      function renderUnitPriceChart(points, selectedUnit) {
+      function renderSidebarSeriesLegend(seriesList, stats, currentPoint, unitLabel) {
+        var html = [];
+
+        if (currentPoint) {
+          html.push(
+            '<div class="chart-legend-section-label">Aktueller Eintrag</div>' +
+            '<div class="chart-legend-static-item current-entry-item" title="Aktueller Eintrag: ' + esc(fmtEurPerUnit(currentPoint.unitPrice, unitLabel)) + '">' +
+              renderLegendSymbolSvg({ lineColor: "#dc2626", shape: "current_red_star", dashArray: "none" }) +
+              '<span class="series-name-text">Aktuell (' + esc(Number(currentPoint.unitPrice).toFixed(2).replace(".", ",")) + ' €)</span>' +
+            '</div>'
+          );
+        }
+
+        if (stats && stats.avg !== null && stats.median !== null) {
+          html.push(
+            '<div class="chart-legend-section-label">Kennzahlen</div>' +
+            '<div class="chart-legend-static-item" title="Mittelwert: ' + esc(fmtEurPerUnit(stats.avg, unitLabel)) + '">' +
+              renderLegendSymbolSvg({ lineColor: "#0f766e", dashArray: "6,3.5", shape: "" }) +
+              '<span class="series-name-text">Mittelwert (' + esc(stats.avg.toFixed(2).replace(".", ",")) + ' €)</span>' +
+            '</div>' +
+            '<div class="chart-legend-static-item" title="Median: ' + esc(fmtEurPerUnit(stats.median, unitLabel)) + '">' +
+              renderLegendSymbolSvg({ lineColor: "#7c3aed", dashArray: "9,3,2,3", shape: "" }) +
+              '<span class="series-name-text">Median (' + esc(stats.median.toFixed(2).replace(".", ",")) + ' €)</span>' +
+            '</div>'
+          );
+        }
+
+        if (seriesList && seriesList.length) {
+          html.push('<div class="chart-legend-section-label">Anbieter</div>');
+          seriesList.forEach(function (s) {
+            var isHidden = Boolean(hiddenChartStores[s.storeKey]);
+            html.push(
+              '<button type="button" class="chart-series-btn' + (isHidden ? " series-hidden" : "") + '" ' +
+              'data-toggle-series="' + esc(s.storeKey) + '" ' +
+              'aria-pressed="' + (isHidden ? "false" : "true") + '" ' +
+              'title="' + esc(s.storeLabel + (isHidden ? " (ausgeblendet – klicken zum Einblenden)" : " (sichtbar – klicken zum Ausblenden)")) + '">' +
+              renderLegendSymbolSvg(s) +
+              '<span class="series-name-text">' + esc(s.storeLabel) + "</span>" +
+              "</button>"
+            );
+          });
+        } else if (!currentPoint) {
+          html.push('<div style="font-size:0.78rem;color:#64748b;">Keine Anbieter im Filter</div>');
+        }
+
+        chartSeriesLegendEl.innerHTML = html.join("");
+      }
+
+
+function getCurrentDraftChartPoint(selectedUnit) {
+        var unitClean = normUnit(selectedUnit || unitEl.value);
+        var up = calcUnitPrice(priceEl.value, countAmountEl.value, amountEl.value, unitClean);
+        if (up === null || !unitClean) return null;
+        var normDate = normalizeDateInput(dateEl.value) || getToday();
+        var ts = parseDateToTs(normDate);
+        if (ts === null) return null;
+        return {
+          date: normDate,
+          ts: ts,
+          unitPrice: up,
+          unit: unitClean,
+          store: storeEl.value.trim() || "Aktueller Eintrag",
+          productName: productEl.value.trim() || ""
+        };
+      }
+
+
+function renderUnitPriceChart(points, selectedUnit, currentPoint) {
         chartHoverInfoEl.textContent = "Punkt berühren oder anklicken, um Details anzuzeigen.";
-        if (!points.length) {
-          chartSeriesLegendEl.innerHTML = '<div style="font-size:0.78rem;color:#64748b;">Keine Daten</div>';
+
+        var hasPoints = points && points.length > 0;
+        if (!hasPoints && !currentPoint) {
+          renderSidebarSeriesLegend([], null, null, selectedUnit);
           chartContainerEl.innerHTML = '<div class="chart-empty">Keine Grundpreis-Daten mit gültigem Datum für die aktuelle Filterauswahl vorhanden.</div>';
           return;
         }
-        var sorted = points.slice().sort(function (a, b) { return a.ts - b.ts || a.order - b.order; });
-        var map = {}, order = [];
-        sorted.forEach(function (pt) {
-          var lbl = String(pt.store || "").trim() || "Ohne Anbieter", k = lbl.toLowerCase();
-          if (!map[k]) { map[k] = { storeKey: k, storeLabel: lbl, points: [] }; order.push(k); }
-          map[k].points.push(pt);
+
+        var sortedAll = (points || []).slice().sort(function (a, b) {
+          if (a.ts !== b.ts) return a.ts - b.ts;
+          return a.order - b.order;
         });
-        var used = {};
-        var series = order.map(function (k, idx) { return Object.assign(map[k], buildSeriesStyle(map[k].storeLabel, idx, used)); });
-        chartSeriesLegendEl.innerHTML = series.map(function (s) {
-          var hid = Boolean(hiddenChartStores[s.storeKey]);
-          return '<button type="button" class="chart-series-btn' + (hid ? " series-hidden" : "") + '" data-toggle-series="' + esc(s.storeKey) + '">' + renderLegendSymbolSvg(s) + '<span class="series-name-text">' + esc(s.storeLabel) + '</span></button>';
+
+        var seriesMetaMap = {};
+        var seriesOrder = [];
+        for (var sIdx = 0; sIdx < sortedAll.length; sIdx++) {
+          var ptAll = sortedAll[sIdx];
+          var rawStore = String(ptAll.store || "").trim();
+          var storeLabel = rawStore || "Ohne Anbieter";
+          var storeKey = storeLabel.toLowerCase();
+          if (!seriesMetaMap[storeKey]) {
+            seriesMetaMap[storeKey] = { storeLabel: storeLabel, points: [] };
+            seriesOrder.push(storeKey);
+          }
+          seriesMetaMap[storeKey].points.push(ptAll);
+        }
+
+        var styleMap = buildUniqueSeriesStyleMap(seriesOrder, seriesMetaMap);
+        var seriesList = seriesOrder.map(function (k) {
+          var st = styleMap[k];
+          return Object.assign({ points: seriesMetaMap[k].points }, st);
+        });
+
+        var visiblePoints = sortedAll.filter(function (pt) {
+          var rawStore = String(pt.store || "").trim();
+          var storeKey = (rawStore || "Ohne Anbieter").toLowerCase();
+          return !hiddenChartStores[storeKey];
+        });
+
+        var visibleValues = visiblePoints.map(function (p) { return p.unitPrice; });
+        var stats = calcStatsFromArray(visibleValues);
+
+        var inferredUnit = selectedUnit || (currentPoint ? currentPoint.unit : "");
+        if (!inferredUnit && visiblePoints.length) {
+          var unitCounts = {};
+          for (var uI = 0; uI < visiblePoints.length; uI++) {
+            var uCandidate = normUnit(visiblePoints[uI].unit);
+            if (uCandidate) {
+              unitCounts[uCandidate] = (unitCounts[uCandidate] || 0) + 1;
+            }
+          }
+          var unitKeys = Object.keys(unitCounts);
+          if (unitKeys.length === 1) {
+            inferredUnit = unitKeys[0];
+          }
+        }
+        var yAxisUnitLabel = "€ / " + (inferredUnit || "[Einheit]");
+
+        renderSidebarSeriesLegend(seriesList, stats, currentPoint, inferredUnit);
+
+        if (!visiblePoints.length && !currentPoint) {
+          chartContainerEl.innerHTML = '<div class="chart-empty">Alle Anbieter-Kurven sind ausgeblendet. Rechts in der Legende auf einen Anbieter klicken zum Einblenden.</div>';
+          return;
+        }
+
+        var dateMap = {};
+        var uniqueDates = [];
+        for (var dI = 0; dI < visiblePoints.length; dI++) {
+          var pItem = visiblePoints[dI];
+          if (!dateMap[pItem.ts]) {
+            dateMap[pItem.ts] = { ts: pItem.ts, date: pItem.date };
+            uniqueDates.push(dateMap[pItem.ts]);
+          }
+        }
+        if (currentPoint && !dateMap[currentPoint.ts]) {
+          dateMap[currentPoint.ts] = { ts: currentPoint.ts, date: currentPoint.date };
+          uniqueDates.push(dateMap[currentPoint.ts]);
+        }
+        uniqueDates.sort(function (a, b) { return a.ts - b.ts; });
+
+        var dateIndexByTs = {};
+        for (var uDi = 0; uDi < uniqueDates.length; uDi++) {
+          dateIndexByTs[uniqueDates[uDi].ts] = uDi;
+        }
+
+        var scaleVals = visibleValues.slice();
+        if (currentPoint) scaleVals.push(currentPoint.unitPrice);
+
+        var minVal = Math.min.apply(null, scaleVals);
+        var maxVal = Math.max.apply(null, scaleVals);
+
+        var padRatio = (maxVal - minVal) > 1e-9 ? (maxVal - minVal) * 0.12 : Math.max(maxVal * 0.1, 0.05);
+        var yMinDomain = Math.max(0, minVal - padRatio);
+        var yMaxDomain = maxVal + padRatio;
+        if (Math.abs(yMaxDomain - yMinDomain) < 1e-9) {
+          yMaxDomain = yMinDomain + 0.1;
+        }
+
+        var svgW = 880;
+        var svgH = 272;
+        var margin = { top: 20, right: 24, bottom: 38, left: 82 };
+        var plotW = svgW - margin.left - margin.right;
+        var plotH = svgH - margin.top - margin.bottom;
+
+        var dCount = uniqueDates.length;
+        function xAtDateIdx(dIdx) {
+          if (dCount <= 1) return margin.left + plotW / 2;
+          return margin.left + (dIdx / (dCount - 1)) * plotW;
+        }
+
+        function yAt(priceVal) {
+          var ratio = (priceVal - yMinDomain) / (yMaxDomain - yMinDomain);
+          return margin.top + (1 - ratio) * plotH;
+        }
+
+        var bandHtml = "";
+        if (stats.min !== null && stats.max !== null) {
+          var yMinLine = yAt(stats.min);
+          var yMaxLine = yAt(stats.max);
+          bandHtml = '<rect x="' + margin.left + '" y="' + Math.min(yMinLine, yMaxLine).toFixed(1) + '" width="' + plotW + '" height="' + Math.max(2, Math.abs(yMinLine - yMaxLine)).toFixed(1) + '" fill="rgba(15, 118, 110, 0.12)" />';
+        }
+
+        var gridTicks = 4;
+        var gridHtml = "";
+        for (var g = 0; g <= gridTicks; g++) {
+          var frac = g / gridTicks;
+          var tickVal = yMinDomain + frac * (yMaxDomain - yMinDomain);
+          var gy = margin.top + (1 - frac) * plotH;
+          gridHtml += '<line x1="' + margin.left + '" y1="' + gy.toFixed(1) + '" x2="' + (margin.left + plotW) + '" y2="' + gy.toFixed(1) + '" stroke="#e2e8f0" stroke-width="1" />';
+          gridHtml += '<text x="' + (margin.left - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#475569">' +
+            esc(tickVal.toFixed(2).replace(".", ",")) + "</text>";
+        }
+
+        var yAxisTitleHtml = '<text x="14" y="' + (margin.top + plotH / 2).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" transform="rotate(-90 14 ' + (margin.top + plotH / 2).toFixed(1) + ')">' +
+          esc(yAxisUnitLabel) + "</text>";
+
+        var xTickCount = Math.min(dCount, 7);
+        var xTicksHtml = "";
+        var seenTickIdx = {};
+        for (var t = 0; t < xTickCount; t++) {
+          var tIdx = xTickCount === 1 ? 0 : Math.round((t / (xTickCount - 1)) * (dCount - 1));
+          if (seenTickIdx[tIdx]) continue;
+          seenTickIdx[tIdx] = true;
+          var tx = xAtDateIdx(tIdx);
+          var lbl = formatShortDate(uniqueDates[tIdx].date, uniqueDates[tIdx].ts);
+          xTicksHtml += '<line x1="' + tx.toFixed(1) + '" y1="' + (margin.top + plotH) + '" x2="' + tx.toFixed(1) + '" y2="' + (margin.top + plotH + 5) + '" stroke="#94a3b8" stroke-width="1" />';
+          xTicksHtml += '<text x="' + tx.toFixed(1) + '" y="' + (margin.top + plotH + 19) + '" text-anchor="middle" font-size="11" fill="#475569">' + esc(lbl) + "</text>";
+        }
+
+        var statLinesHtml = "";
+        if (stats.min !== null) {
+          var yMin = yAt(stats.min);
+          statLinesHtml += '<line x1="' + margin.left + '" y1="' + yMin.toFixed(1) + '" x2="' + (margin.left + plotW) + '" y2="' + yMin.toFixed(1) + '" stroke="#15803d" stroke-width="1.6" stroke-dasharray="5,4" />';
+        }
+        if (stats.max !== null) {
+          var yMax = yAt(stats.max);
+          statLinesHtml += '<line x1="' + margin.left + '" y1="' + yMax.toFixed(1) + '" x2="' + (margin.left + plotW) + '" y2="' + yMax.toFixed(1) + '" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,4" />';
+        }
+        if (stats.avg !== null) {
+          var yAvg = yAt(stats.avg);
+          statLinesHtml += '<line x1="' + margin.left + '" y1="' + yAvg.toFixed(1) + '" x2="' + (margin.left + plotW) + '" y2="' + yAvg.toFixed(1) + '" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="7,4" />';
+        }
+        if (stats.median !== null) {
+          var yMed = yAt(stats.median);
+          statLinesHtml += '<line x1="' + margin.left + '" y1="' + yMed.toFixed(1) + '" x2="' + (margin.left + plotW) + '" y2="' + yMed.toFixed(1) + '" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="10,4,2,4" />';
+        }
+
+        var polylinesHtml = seriesList.map(function (ser) {
+          if (hiddenChartStores[ser.storeKey]) return "";
+          var sPts = ser.points.filter(function (p) { return dateIndexByTs[p.ts] !== undefined; });
+          if (sPts.length < 2) return "";
+          var ptsStr = sPts.map(function (pt) {
+            var cx = xAtDateIdx(dateIndexByTs[pt.ts]);
+            var cy = yAt(pt.unitPrice);
+            return cx.toFixed(1) + "," + cy.toFixed(1);
+          }).join(" ");
+          var dashAttr = ser.dashed ? ' stroke-dasharray="6,4"' : "";
+          return '<polyline fill="none" stroke="' + esc(ser.lineColor) + '" stroke-width="2.2"' + dashAttr + ' stroke-linejoin="round" stroke-linecap="round" points="' + ptsStr + '" />';
         }).join("");
 
-        var visible = sorted.filter(function (pt) { return !hiddenChartStores[(String(pt.store || "").trim() || "Ohne Anbieter").toLowerCase()]; });
-        var vals = visible.map(function (p) { return p.unitPrice; });
-        if (!vals.length) { chartContainerEl.innerHTML = '<div class="chart-empty">Alle Anbieter ausgeblendet.</div>'; return; }
-        var minV = Math.min.apply(null, vals), maxV = Math.max.apply(null, vals);
-        if (Math.abs(maxV - minV) < 1e-9) maxV = minV + 0.1;
-        var svgW = 880, svgH = 260, m = { top: 18, right: 20, bottom: 34, left: 78 }, pw = svgW - m.left - m.right, ph = svgH - m.top - m.bottom;
-        var dMap = {}, dates = [];
-        visible.forEach(function (p) { if (!dMap[p.ts]) { dMap[p.ts] = p.date; dates.push(p.ts); } });
-        dates.sort(function (a, b) { return a - b; });
-        var dIdx = {}; dates.forEach(function (ts, i) { dIdx[ts] = i; });
-        function xAt(ts) { return dates.length <= 1 ? m.left + pw / 2 : m.left + (dIdx[ts] / (dates.length - 1)) * pw; }
-        function yAt(v) { return m.top + (1 - (v - minV) / (maxV - minV)) * ph; }
-        var dots = visible.map(function (pt, idx) {
-          var s = map[(String(pt.store || "").trim() || "Ohne Anbieter").toLowerCase()];
-          return renderSvgMarkerAt(s, xAt(pt.ts), yAt(pt.unitPrice), idx, false);
+        var dotsHtml = visiblePoints.map(function (pt, idx) {
+          var rawStore = String(pt.store || "").trim();
+          var storeKey = (rawStore || "Ohne Anbieter").toLowerCase();
+          var st = styleMap[storeKey] || buildSeriesStyle(rawStore, idx, {});
+          var cx = xAtDateIdx(dateIndexByTs[pt.ts]);
+          var cy = yAt(pt.unitPrice);
+          return renderSvgMarkerAt(st, cx, cy, idx, false);
         }).join("");
-        chartContainerEl.innerHTML = '<div class="chart-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '"><line x1="' + m.left + '" y1="' + (m.top + ph) + '" x2="' + (m.left + pw) + '" y2="' + (m.top + ph) + '" stroke="#94a3b8" /><line x1="' + m.left + '" y1="' + m.top + '" x2="' + m.left + '" y2="' + (m.top + ph) + '" stroke="#94a3b8" />' + dots + '</svg></div>';
-        var svg = chartContainerEl.querySelector("svg");
-        if (svg) svg.addEventListener("click", function (e) {
-          var t = e.target.closest("[data-pt-idx]");
-          if (!t) return;
-          var p = visible[Number(t.getAttribute("data-pt-idx"))];
-          if (p) chartHoverInfoEl.textContent = "Datum: " + p.date + " · Grundpreis: " + fmtEurPerUnit(p.unitPrice, p.unit || selectedUnit) + (p.store ? " · Anbieter: " + p.store : "");
-        });
+
+        var currentDotHtml = "";
+        if (currentPoint && dateIndexByTs[currentPoint.ts] !== undefined) {
+          var curCx = xAtDateIdx(dateIndexByTs[currentPoint.ts]);
+          var curCy = yAt(currentPoint.unitPrice);
+          currentDotHtml = renderSvgMarkerAt(
+            { lineColor: "#dc2626", fillColor: "#dc2626", strokeColor: "#ffffff", shape: "current_red_star" },
+            curCx,
+            curCy,
+            -1,
+            true
+          );
+        }
+
+        var svgHtml =
+          '<div class="chart-svg-wrap">' +
+          '<svg viewBox="0 0 ' + svgW + " " + svgH + '" role="img" aria-label="Preisverlauf nach Datum und Anbieter">' +
+          yAxisTitleHtml +
+          bandHtml +
+          gridHtml +
+          statLinesHtml +
+          '<line x1="' + margin.left + '" y1="' + (margin.top + plotH) + '" x2="' + (margin.left + plotW) + '" y2="' + (margin.top + plotH) + '" stroke="#94a3b8" stroke-width="1.2" />' +
+          '<line x1="' + margin.left + '" y1="' + margin.top + '" x2="' + margin.left + '" y2="' + (margin.top + plotH) + '" stroke="#94a3b8" stroke-width="1.2" />' +
+          xTicksHtml +
+          polylinesHtml +
+          dotsHtml +
+          currentDotHtml +
+          "</svg>" +
+          "</div>";
+
+        chartContainerEl.innerHTML = svgHtml;
+
+        var svgEl = chartContainerEl.querySelector("svg");
+        if (svgEl) {
+          function describePoint(p, prefix) {
+            if (!p) return;
+            var uClean = normUnit(p.unit) || inferredUnit;
+            var uTxt = uClean ? (" / " + uClean) : "";
+            var priceStr = Number(p.unitPrice).toFixed(2).replace(".", ",") + " €" + uTxt;
+            var parts = [
+              prefix ? prefix : ("Datum: " + (p.date || "–")),
+              "Grundpreis: " + priceStr
+            ];
+            if (p.store) parts.push("Anbieter: " + p.store);
+            if (p.productName) parts.push("Produkt: " + p.productName);
+            chartHoverInfoEl.textContent = parts.join(" · ");
+          }
+
+          function handleSvgEvent(e) {
+            if (e.target.closest("[data-current-pt]")) {
+              describePoint(currentPoint, "Aktueller Eintrag (" + currentPoint.date + ")");
+              return;
+            }
+            var target = e.target.closest("[data-pt-idx]");
+            if (target) describePoint(visiblePoints[Number(target.getAttribute("data-pt-idx"))], "");
+          }
+
+          svgEl.addEventListener("mouseover", handleSvgEvent);
+          svgEl.addEventListener("click", handleSvgEvent);
+        }
       }
 
       chartSeriesLegendEl.addEventListener("click", function (e) {
@@ -1905,6 +2289,183 @@
         if (Array.isArray(raw)) entries = raw;
       } catch (_) {}
 
+
+      function getAllKnownEanCandidates() {
+        var map = {};
+        function ensureRecord(code) {
+          var cleanCode = String(code || "").trim();
+          if (!isRealEan(cleanCode)) return null;
+          var key = cleanCode.toLowerCase();
+          if (!map[key]) map[key] = { ean: cleanCode, productName: "", brand: "" };
+          return map[key];
+        }
+        Object.keys(catalog).forEach(function (eanKey) {
+          var rec = ensureRecord(eanKey), c = catalog[eanKey];
+          if (rec && c) {
+            if (c.productName) rec.productName = String(c.productName).trim();
+            if (c.brand) rec.brand = String(c.brand).trim();
+          }
+        });
+        for (var i = 0; i < entries.length; i++) {
+          var it = entries[i], recE = ensureRecord(it.ean);
+          if (recE) {
+            if (!recE.productName && it.productName) recE.productName = String(it.productName).trim();
+            if (!recE.brand && it.brand) recE.brand = String(it.brand).trim();
+          }
+        }
+        return Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
+          return a.ean.localeCompare(b.ean, "de", { sensitivity: "base", numeric: true });
+        });
+      }
+
+      function closeEanSuggestions() {
+        eanSuggestMenu.classList.remove("open");
+        eanActiveSuggestionIdx = -1;
+      }
+
+      function renderEanSuggestions(filterQuery, openMenu) {
+        var q = String(filterQuery || "").trim().toLowerCase();
+        var all = getAllKnownEanCandidates(), matches = [];
+        for (var i = 0; i < all.length; i++) {
+          var item = all[i];
+          if (!q || item.ean.toLowerCase().indexOf(q) !== -1 || item.productName.toLowerCase().indexOf(q) !== -1 || item.brand.toLowerCase().indexOf(q) !== -1) {
+            matches.push(item);
+          }
+          if (matches.length >= 25) break;
+        }
+        eanSuggestionItems = matches;
+        eanActiveSuggestionIdx = -1;
+        if (!openMenu || !matches.length) {
+          eanSuggestMenu.innerHTML = "";
+          eanSuggestMenu.classList.remove("open");
+          return;
+        }
+        eanSuggestMenu.innerHTML = matches.map(function (m, idx) {
+          var meta = [m.productName, m.brand].filter(Boolean).join(" · ");
+          return '<div class="ean-suggest-item" role="option" data-ean-idx="' + idx + '"><span class="ean-suggest-code">' + esc(m.ean) + '</span>' + (meta ? '<span class="ean-suggest-meta">' + esc(meta) + '</span>' : '') + '</div>';
+        }).join("");
+        eanSuggestMenu.classList.add("open");
+      }
+
+      function refreshProductAndBrandDatalists() {
+        var prods = {}, brands = {};
+        entries.forEach(function (it) {
+          if (it.productName) prods[String(it.productName).trim().toLowerCase()] = String(it.productName).trim();
+          if (it.brand) brands[String(it.brand).trim().toLowerCase()] = String(it.brand).trim();
+        });
+        Object.keys(catalog).forEach(function (k) {
+          var c = catalog[k];
+          if (!c) return;
+          if (c.productName) prods[String(c.productName).trim().toLowerCase()] = String(c.productName).trim();
+          if (c.brand) brands[String(c.brand).trim().toLowerCase()] = String(c.brand).trim();
+        });
+        var pList = Object.keys(prods).map(function (k) { return prods[k]; }).sort(function (a, b) { return a.localeCompare(b, "de", { sensitivity: "base" }); });
+        var bList = Object.keys(brands).map(function (k) { return brands[k]; }).sort(function (a, b) { return a.localeCompare(b, "de", { sensitivity: "base" }); });
+        document.getElementById("product-list").innerHTML = pList.map(function (v) { return '<option value="' + esc(v) + '"></option>'; }).join("");
+        document.getElementById("brand-list").innerHTML = bList.map(function (v) { return '<option value="' + esc(v) + '"></option>'; }).join("");
+      }
+
+      function closeProductSuggestions() {
+        if (productSuggestMenu) productSuggestMenu.classList.remove("open");
+      }
+
+      function renderProductSuggestions(filterQuery, openMenu) {
+        if (!productSuggestMenu) return;
+        var q = String(filterQuery || "").trim().toLowerCase();
+        var map = {};
+        function addCandidate(it) {
+          if (!it || !it.productName) return;
+          var pName = String(it.productName).trim();
+          var key = pName.toLowerCase();
+          if (!map[key]) {
+            map[key] = {
+              productName: pName,
+              ean: String(it.ean || "").trim(),
+              brand: String(it.brand || "").trim(),
+              amount: it.amount,
+              unit: normUnit(it.unit),
+              catDetail: String(it.catDetail || "").trim()
+            };
+          }
+        }
+        entries.forEach(addCandidate);
+        Object.keys(catalog).forEach(function (k) { addCandidate(catalog[k]); });
+
+        var all = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
+          return a.productName.localeCompare(b.productName, "de", { sensitivity: "base" });
+        });
+        var matches = [];
+        for (var i = 0; i < all.length; i++) {
+          var item = all[i];
+          if (!q || item.productName.toLowerCase().indexOf(q) !== -1 || item.ean.toLowerCase().indexOf(q) !== -1 || item.brand.toLowerCase().indexOf(q) !== -1) {
+            matches.push(item);
+          }
+          if (matches.length >= 25) break;
+        }
+        productSuggestionItems = matches;
+        if (!openMenu || !matches.length) {
+          productSuggestMenu.innerHTML = "";
+          productSuggestMenu.classList.remove("open");
+          return;
+        }
+        productSuggestMenu.innerHTML = matches.map(function (m, idx) {
+          var meta = [m.brand, m.ean, (m.amount != null && m.unit) ? (String(m.amount).replace(".", ",") + " " + m.unit) : ""].filter(Boolean).join(" · ");
+          return '<div class="ean-suggest-item" role="option" data-prod-idx="' + idx + '"><span class="ean-suggest-code">' + esc(m.productName) + '</span>' + (meta ? '<span class="ean-suggest-meta">' + esc(meta) + '</span>' : '') + '</div>';
+        }).join("");
+        productSuggestMenu.classList.add("open");
+      }
+
+      if (productSuggestMenu) {
+        productSuggestMenu.addEventListener("mousedown", function (e) {
+          var row = e.target.closest(".ean-suggest-item[data-prod-idx]");
+          if (!row) return;
+          e.preventDefault();
+          var item = productSuggestionItems[Number(row.getAttribute("data-prod-idx"))];
+          if (!item) return;
+          productEl.value = item.productName;
+          if (item.ean && isRealEan(item.ean)) eanEl.value = item.ean;
+          if (item.brand) brandEl.value = item.brand;
+          if (item.amount != null) amountEl.value = String(item.amount).replace(".", ",");
+          if (item.unit) unitEl.value = normUnit(item.unit);
+          if (item.catDetail) catDetailEl.value = item.catDetail;
+          closeProductSuggestions();
+          updatePriceComparison();
+          if (sectionList.classList.contains("open")) renderTableOnly();
+        });
+      }
+
+      productEl.addEventListener("focus", function () { renderProductSuggestions(productEl.value, true); });
+      productEl.addEventListener("input", function () { renderProductSuggestions(productEl.value, true); });
+
+      eanSuggestMenu.addEventListener("mousedown", function (e) {
+        var row = e.target.closest(".ean-suggest-item[data-ean-idx]");
+        if (!row) return;
+        e.preventDefault();
+        var item = eanSuggestionItems[Number(row.getAttribute("data-ean-idx"))];
+        if (!item) return;
+        eanEl.value = item.ean;
+        closeEanSuggestions();
+        var c = catalog[item.ean] || entries.find(function (x) { return String(x.ean || "").trim() === item.ean; });
+        if (c) {
+          if (c.productName) productEl.value = c.productName;
+          if (c.brand) brandEl.value = c.brand;
+          if (c.amount != null) amountEl.value = String(c.amount).replace(".", ",");
+          if (c.unit) unitEl.value = normUnit(c.unit);
+          if (c.catDetail) catDetailEl.value = c.catDetail;
+        }
+        updatePriceComparison();
+        if (sectionList.classList.contains("open")) renderTableOnly();
+      });
+
+      eanEl.addEventListener("focus", function () { renderEanSuggestions(eanEl.value, true); });
+      eanEl.addEventListener("input", function () { renderEanSuggestions(eanEl.value, true); });
+      document.addEventListener("click", function (e) {
+        if (!eanFieldWrap.contains(e.target)) closeEanSuggestions();
+        if (productFieldWrap && !productFieldWrap.contains(e.target)) closeProductSuggestions();
+      });
+
+      entries.forEach(function (it) { if (isRealEan(it.ean)) catalog[String(it.ean).trim()] = it; });
+      refreshProductAndBrandDatalists();
       initCategories();
       updatePriceComparison();
       fetch(PRICE_LIST_URL + "?_ts=" + Date.now(), { cache: "no-store" })
