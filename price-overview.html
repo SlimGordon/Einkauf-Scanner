@@ -928,7 +928,7 @@
       <h1>Supermarkt Preisübersicht</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 1.01</span>
+        <span class="version-badge">Version 1.03</span>
       </div>
     </header>
 
@@ -969,10 +969,6 @@
             <label for="price" style="margin: 0;">Preis (€)</label>
             <div class="price-input-row">
               <input type="text" id="price" inputmode="decimal" placeholder="z. B. 1,99" />
-              <div class="vat-btn-stack">
-                <button type="button" class="vat-btn" id="btn-vat-7" title="Preis um 7 % MwSt. erhöhen">+ 7%</button>
-                <button type="button" class="vat-btn" id="btn-vat-19" title="Preis um 19 % MwSt. erhöhen">+ 19%</button>
-              </div>
             </div>
           </div>
         </div>
@@ -1430,9 +1426,7 @@
       var eanEl = document.getElementById("ean");
       var eanSuggestMenu = document.getElementById("ean-suggest-menu");
       var priceEl = document.getElementById("price");
-      var btnVat7 = document.getElementById("btn-vat-7");
-      var btnVat19 = document.getElementById("btn-vat-19");
-      var productEl = document.getElementById("product-name");
+var productEl = document.getElementById("product-name");
       var brandEl = document.getElementById("brand");
       var countAmountEl = document.getElementById("count-amount");
       var amountEl = document.getElementById("amount");
@@ -1622,17 +1616,6 @@
         btnToggleList.textContent = isOpen ? "Liste ausblenden" : "Liste einblenden";
         if (isOpen) renderTableOnly();
       });
-
-      function applyVatMarkup(vatPercent) {
-        var cur = parseNum(priceEl.value);
-        if (cur === null || cur < 0) { showStatus("err", "Bitte zuerst einen gültigen Preis eingeben."); priceEl.focus(); return; }
-        var adjusted = Math.round(cur * (1 + vatPercent / 100) * 100) / 100;
-        priceEl.value = adjusted.toFixed(2).replace(".", ",");
-        updatePriceComparison();
-        showStatus("ok", "Preis um +" + vatPercent + "% erhöht (" + adjusted.toFixed(2).replace(".", ",") + " €).");
-      }
-      btnVat7.addEventListener("click", function () { applyVatMarkup(7); });
-      btnVat19.addEventListener("click", function () { applyVatMarkup(19); });
 
       compareBioButtons.forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -2074,27 +2057,7 @@
           }, function () {});
         } catch (_) { isScanning = false; scanStatus.textContent = "Kamera konnte nicht gestartet werden."; }
       });
-
-      document.getElementById("btn-import").addEventListener("click", function () { csvInput.value = ""; csvInput.click(); });
-      csvInput.addEventListener("change", function (e) {
-        var file = e.target.files && e.target.files[0];
-        if (!file) return;
-        var reader = new FileReader();
-        reader.onload = function (ev) {
-          var lines = String(ev.target.result || "").replace(/^\uFEFF/, "").split(/\r?\n/).filter(Boolean);
-          if (lines.length < 2) return;
-          var sep = lines[0].split(";").length >= lines[0].split(",").length ? ";" : ",";
-          var parsed = [];
-          for (var i = 1; i < lines.length; i++) {
-            var r = parseCsvLine(lines[i], sep);
-            if (!r[0] && !r[2]) continue;
-            parsed.push({
-              ean: r[0] || "", bio: /^(ja|true|1|bio)$/i.test(r[1] || ""), productName: r[2] || "",
-              catMain: r[3] || "", catGroup: r[4] || "", catDetail: r[5] || "", brand: r[6] || "",
-              store: r[7] || "", productUrl: r[8] || "", packCount: parsePackCount(r[9]), amount: parseNum(r[10]),
-              unit: normUnit(r[11]), date: r[12] || getToday(), price: parseNum(r[13])
-            });
-          }
+}
           entries = parsed;
           populateProductTypeSelect();
           updatePriceComparison();
@@ -2103,15 +2066,7 @@
         };
         reader.readAsText(file, "UTF-8");
       });
-
-      document.getElementById("btn-export").addEventListener("click", function () {
-        if (!entries.length) return;
-        var header = ["EAN/ID","BIO","Produkt","Hauptgruppe","Warengruppe","Produktart","Marke","Anbieter","Link","Anzahl","Menge","Einheit","Datum","Preis","Grundpreis"].join(";");
-        var rows = entries.map(function (it) {
-          var up = calcUnitPrice(it.price, it.packCount, it.amount, it.unit);
-          return [it.ean, it.bio ? "Ja" : "Nein", it.productName, it.catMain, it.catGroup, it.catDetail, it.brand, it.store, it.productUrl || "", parsePackCount(it.packCount), it.amount != null ? it.amount : "", normUnit(it.unit), it.date, it.price != null ? it.price : "", up != null ? up.toFixed(2) : ""].map(function (v) { return '"' + String(v || "").replace(/"/g, '""') + '"'; }).join(";");
-        });
-        var blob = new Blob(["\uFEFF" + [header].concat(rows).join("\n")], { type: "text/csv;charset=utf-8;" });
+var blob = new Blob(["\uFEFF" + [header].concat(rows).join("\n")], { type: "text/csv;charset=utf-8;" });
         var a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
         a.download = "preisliste_export.csv";
@@ -2119,8 +2074,14 @@
       });
 
       try {
-        var raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (Array.isArray(raw)) entries = raw;
+        var keysToTry = [STORAGE_KEY, "einkauf_eintraege_v1", "einkauf_eintraege_v2"];
+        for (var kIdx = 0; kIdx < keysToTry.length; kIdx++) {
+          var raw = JSON.parse(localStorage.getItem(keysToTry[kIdx]) || "null");
+          if (Array.isArray(raw) && raw.length) {
+            entries = raw;
+            break;
+          }
+        }
       } catch (_) {}
 
 
@@ -2247,8 +2208,12 @@
           }
           if (loaded.length) {
             entries = loaded;
+            entries.forEach(function (it) { if (isRealEan(it.ean)) catalog[String(it.ean).trim()] = it; });
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); } catch (_) {}
+            refreshProductAndBrandDatalists();
             populateProductTypeSelect();
             updatePriceComparison();
+            if (sectionList.classList.contains("open")) renderTableOnly();
           }
         })
         .catch(function () {});
