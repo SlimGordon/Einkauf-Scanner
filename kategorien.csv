@@ -15,6 +15,7 @@ Wein (rosé);Wein & Sekt;Getränke
 Wein (rot);Wein & Sekt;Getränke
 Wein (weiß);Wein & Sekt;Getränke
 Küchenrollen;Papierwaren;Haushaltswaren
+Servietten;Papierwaren;Haushaltswaren
 Toilettenpapier;Papierwaren;Haushaltswaren
 Haushaltshandschuhe;Reinigung;Haushaltswaren
 Burger Buns;Backwaren;Lebensmittel
@@ -41,6 +42,7 @@ Oliven (mariniert);Feinkost;Lebensmittel
 Fisch (paniert, tiefgefroren);Fisch & Meeresfrüchte;Lebensmittel
 Räucherlachs;Fisch & Meeresfrüchte;Lebensmittel
 Thunfisch (Konserve);Fischkonserven;Lebensmittel
+Pollo Fino;Fleisch;Lebensmittel
 Aubergine;Gemüse;Lebensmittel
 Chicorée;Gemüse;Lebensmittel
 Kartoffeln;Gemüse;Lebensmittel
@@ -59,22 +61,29 @@ Salz;Gewürze & Würzmittel;Lebensmittel
 Senf;Gewürze & Würzmittel;Lebensmittel
 Zimt (gemahlen);Gewürze & Würzmittel;Lebensmittel
 Teebeutel;Heißgetränke;Lebensmittel
+Teebeutel (groß);Heißgetränke;Lebensmittel
+Back-Camembert;Käse;Lebensmittel
 Käse (Aufschnitt);Käse;Lebensmittel
+Käse (gerieben);Käse;Lebensmittel
 Käse (Stück);Käse;Lebensmittel
 Käse (Ziege, Stück);Käse;Lebensmittel
-Käse (gerieben);Käse;Lebensmittel
 Weichkäse;Käse;Lebensmittel
-Back-Camembert;Molkereiprodukte;Lebensmittel
 Butter;Molkereiprodukte;Lebensmittel
+Frischkäse;Molkereiprodukte;Lebensmittel
+Frischkäsezubereitung;Molkereiprodukte;Lebensmittel
 Frischmilch;Molkereiprodukte;Lebensmittel
 H-Milch;Molkereiprodukte;Lebensmittel
+Jaghurt (griechisch);Molkereiprodukte;Lebensmittel
 Joghurt (Frucht);Molkereiprodukte;Lebensmittel
 Joghurt (Natur);Molkereiprodukte;Lebensmittel
 Joghurt (Natur, Schaf);Molkereiprodukte;Lebensmittel
 Joghurt (Natur, Ziege);Molkereiprodukte;Lebensmittel
 Margarine;Molkereiprodukte;Lebensmittel
+Quark;Molkereiprodukte;Lebensmittel
+saure Sahne;Molkereiprodukte;Lebensmittel
 Schlagsahne;Molkereiprodukte;Lebensmittel
 Schlagsahne (laktosefrei);Molkereiprodukte;Lebensmittel
+Schmand;Molkereiprodukte;Lebensmittel
 Skyr (Natur);Molkereiprodukte;Lebensmittel
 Ananas;Obst;Lebensmittel
 Äpfel;Obst;Lebensmittel
@@ -89,22 +98,23 @@ Austernpilze;Pilze;Lebensmittel
 Champignons;Pilze;Lebensmittel
 Kräuterseitlinge;Pilze;Lebensmittel
 Cashewkerne (Natur);Saaten, Kerne & Nüsse;Lebensmittel
-Cashewkerne (geröstet & gesalzen);Snacks;Lebensmittel
-Cashewkerne (pikant);Snacks;Lebensmittel
 Haselnuss (ganz);Saaten, Kerne & Nüsse;Lebensmittel
 Haselnuss (gemahlen);Saaten, Kerne & Nüsse;Lebensmittel
+Kokos (geraspelt);Saaten, Kerne & Nüsse;Lebensmittel
 Leinsamen;Saaten, Kerne & Nüsse;Lebensmittel
 Mandeln (ganz);Saaten, Kerne & Nüsse;Lebensmittel
 Mandeln (gemahlen);Saaten, Kerne & Nüsse;Lebensmittel
 Mandeln (gestiftet);Saaten, Kerne & Nüsse;Lebensmittel
+Nuss-Mischung;Saaten, Kerne & Nüsse;Lebensmittel
 Pinienkerne;Saaten, Kerne & Nüsse;Lebensmittel
 Sonnenblumenkerne (geschält);Saaten, Kerne & Nüsse;Lebensmittel
 Walnusskerne;Saaten, Kerne & Nüsse;Lebensmittel
-Nuss-Mischung;Saaten, Kerne & Nüsse;Lebensmittel
 Eisbergsalat;Salat;Lebensmittel
 Feldsalat;Salat;Lebensmittel
 Kopfsalat;Salat;Lebensmittel
 Salat-Mix;Salat;Lebensmittel
+Cashewkerne (geröstet & gesalzen);Snacks;Lebensmittel
+Cashewkerne (pikant);Snacks;Lebensmittel
 Dominosteine;Süßigkeiten;Lebensmittel
 Marzipan-Kartoffeln;Süßigkeiten;Lebensmittel
 Rumkugeln;Süßigkeiten;Lebensmittel
@@ -113,14 +123,12 @@ Kochschinken (Aufschnitt);Wurst;Lebensmittel
 Leberwurst;Wurst;Lebensmittel
 Pfefferbeißer;Wurst;Lebensmittel
 Rohschinken (Aufschnitt);Wurst;Lebensmittel
+Rohschinken (gewürfelt);Wurst;Lebensmittel
 Salami (Aufschnitt);Wurst;Lebensmittel
 Salami (Stück);Wurst;Lebensmittel
+Schinken (Aufschnitt);Wurst;Lebensmittel
 Wiener Würstchen;Wurst;Lebensmittel
 Wiener Würstchen (Geflügel);Wurst;Lebensmittel
 Wurst (Aufschnitt);Wurst;Lebensmittel
 Leberwurst (Konserve);Wurstkonserven;Lebensmittel
 Wurst (Konserve);Wurstkonserven;Lebensmittel
-Kokos (geraspelt);Saaten, Kerne & Nüsse;Lebensmittel
-Schinken (Aufschnitt);Wurst;Lebensmittel
-Rohschinken (gewürfelt);Wurst;Lebensmittel
-Servietten;Papierwaren;Haushaltswaren

@@ -52,7 +52,7 @@
 "8425214209582";Nein;"Can Duran Spanische Salami, 3x80g";"Lebensmittel";"Wurst";"Salami (Stück)";"Can Duran";"E-Foodservice";"";3;0,08;"kg";2026-12-21;9,62;40,08
 "4006402072511";Nein;"Bergader Almzeit Biergarten-Schmankerl, 175g";"Lebensmittel";"Käse";"Weichkäse";"Bergader";"E-Foodservice";"";1;0,175;"kg";2026-12-21;3,41;19,49
 "2947800005621";Nein;"Frick Geflügel Wienerle geräuchert, je kg";"Lebensmittel";"Wurst";"Wiener Würstchen (Geflügel)";"Frick";"E-Foodservice";"";1;1;"kg";2026-12-21;12,73;12,73
-"4009300002536";Nein;"Teekanne teeflott Minze, 25 Portionen für je 1l, 87,5g";"Lebensmittel";"Heißgetränke";"Teebeutel";"Teekanne";"E-Foodservice";"";1;25;"St.";2026-12-21;3,52;0,14
+"4009300002536";Nein;"Teekanne teeflott Minze, 25 Portionen für je 1l, 87,5g";"Lebensmittel";"Heißgetränke";"Teebeutel (groß)";"Teekanne";"E-Foodservice";"";1;25;"St.";2026-12-21;3,52;0,14
 "4250142442848";Ja;"Unsere Heimat Bio Süßkartoffeln 650g";"Lebensmittel";"Gemüse";"Süßkartoffeln";"Unsere Heimat";"E-Foodservice";"";1;0,65;"kg";2026-12-21;2,66;4,09
 "4006363100841";Nein;"Küchenfenster Leinsamen 1kg";"Lebensmittel";"Saaten, Kerne & Nüsse";"Leinsamen";"Küchenmeister";"E-Foodservice";"";1;1;"kg";2026-12-21;2,99;2,99
 "4061418221797";Ja;"bio Zucchini 500g";"Lebensmittel";"Gemüse";"Zucchini";"bio";"Aldi Süd";"";1;0,5;"kg";2026-12-21;1,79;3,58
@@ -158,7 +158,7 @@
 "4311596056873";Nein;"Payback Millionärs-Bar 360g";"Lebensmittel";"Süßigkeiten";"Tafelschokolade";"Payback";"Netto";"";1;0,36;"kg";2026-12-19;3,33;9,25
 "4316268732208";Ja;"BioBio Knusper-Apfel-Zimt-Müsli, 500g";"Lebensmittel";"Cerealien";"Müsli";"BioBio";"Netto";"";1;0,5;"kg";2026-12-19;2,65;5,30
 "4316268718325";Nein;"Clarkys Cashewkerne ungesalzen, 200g";"Lebensmittel";"Saaten, Kerne & Nüsse";"Cashewkerne (Natur)";"Clarkys";"Netto";"";1;0,2;"kg";2026-12-19;2,49;12,45
-"4316268447362";Ja;"BioBio Kräutertee, 20 Aufgussbeutel, 40g";"Lebensmittel";"Heißgetränke";"Teebeutel";"BioBio";"Netto";"";1;20;"St.";2026-12-17;0,95;0,05
+"4316268447362";Ja;"BioBio Kräutertee, 20 Aufgussbeutel, 40g";"Lebensmittel";"Heißgetränke";"Teebeutel";"BioBio";"Netto";"";1;20;"St.";2026-12-19;0,95;0,05
 "?";Nein;"Coca-Cola 2 l";"Getränke";"Kaltgetränke";"Limonade";"Coca-Cola";"Aldi Süd";"https://www.aldi-sued.de/produkt/coca-cola-coca-cola-2-l-regular-000000000675818001";1;2;"l";2026-12-17;1,29;0,65
 "5000112546415";Nein;"Coca-Cola 1,25 l";"Getränke";"Kaltgetränke";"Limonade";"Coca-Cola";"REWE";"https://www.rewe.de/produkte/coca-cola-original-taste-1-25l/26109";1;1,25;"l";2026-12-16;0,88;0,70
 "5000112546415";Nein;"Coca-Cola 1,25 l";"Getränke";"Kaltgetränke";"Limonade";"Coca-Cola";"Aldi Süd";"https://www.aldi-sued.de/produkt/coca-cola-cola-original-1-25-l-000000000000202753";1;1,25;"l";2026-12-16;0,79;0,63

@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supermarkt Preisübersicht</title>
+  <script src="https://unpkg.com/html5-qrcode" defer></script>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --secondary: #0f766e;
+      --danger: #dc2626;
+      --border: #d1d5db;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      min-width: 0;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .top-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+
+    .top-banner h1 {
+      font-size: 1.5rem;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .top-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .top-banner a.home-btn {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 11px;
+      border-radius: 999px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .top-banner a.home-btn svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+
+    .top-banner a.home-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .top-banner .version-badge {
+      font-size: 0.78rem;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    #status-box {
+      display: none;
+      font-size: 0.88rem;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 500;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    #status-box.ok {
+      display: block;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+
+    #status-box.err {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      min-width: 0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    h2 { font-size: 1.12rem; margin: 0; }
+
+    .filter-info {
+      font-size: 0.84rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .compare-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 10px;
+      padding: 9px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    .view-toggle-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .collapsible-details-wrap {
+      display: none;
+    }
+
+    .collapsible-details-wrap.open {
+      display: block;
+    }
+
+    .collapsible-section {
+      display: none;
+    }
+
+    .collapsible-section.open {
+      display: block;
+    }
+
+    .compare-bio-switch {
+      display: inline-flex;
+      align-items: center;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 3px;
+    }
+
+    .compare-bio-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #334155;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .compare-bio-btn:hover {
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .compare-bio-btn.active {
+      background: #ffffff;
+      color: var(--secondary);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    }
+
+    .compare-bio-btn[data-compare-bio="bio"] {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+    }
+
+    .compare-bio-btn[data-compare-bio="bio"]:hover {
+      background: #bbf7d0;
+      border-color: #4ade80;
+    }
+
+    .compare-bio-btn[data-compare-bio="bio"].active {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #15803d;
+      box-shadow: 0 1px 3px rgba(21, 128, 61, 0.28);
+    }
+
+    .chart-panel {
+      margin-top: 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 13px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .chart-panel.collapsible-section {
+      display: none;
+    }
+
+    .chart-panel.collapsible-section.open {
+      display: grid;
+    }
+
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chart-title {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .chart-tooltip-bar {
+      font-size: 0.8rem;
+      color: #1e293b;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 6px 10px;
+      min-height: 30px;
+      display: flex;
+      align-items: center;
+    }
+
+    .chart-body-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 235px;
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .chart-body-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chart-svg-wrap {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 6px;
+      overflow: hidden;
+    }
+
+    .chart-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 315px;
+    }
+
+    .chart-sidebar-legend {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .chart-legend-section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #64748b;
+      margin-top: 4px;
+      padding: 0 2px;
+    }
+    .chart-legend-section-label:first-child {
+      margin-top: 0;
+    }
+    .chart-legend-static-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 8px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .chart-legend-static-item.current-entry-item {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
+    .chart-series-list {
+      display: grid;
+      gap: 5px;
+    }
+
+    button.chart-series-btn {
+      width: 100%;
+      justify-content: flex-start;
+      gap: 7px;
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #0f172a;
+      text-align: left;
+      transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    button.chart-series-btn:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    button.chart-series-btn.series-hidden {
+      opacity: 0.48;
+      background: #ffffff;
+      border-style: dashed;
+      text-decoration: line-through;
+      color: #64748b;
+    }
+
+    .series-symbol-svg {
+      width: 24px;
+      height: 16px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .series-name-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .chart-empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding: 36px 14px;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    button, a.btn-link {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button.active, button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    button.primary:hover { background: var(--primary-hover); }
+
+    button.small-btn {
+      padding: 5px 10px;
+      font-size: 0.82rem;
+    }
+
+    .price-field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.87rem;
+      font-weight: 600;
+    }
+
+    .price-input-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .price-input-row input {
+      flex: 1 1 auto;
+      min-width: 72px;
+      align-self: stretch;
+    }
+
+    .vat-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    button.vat-btn {
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.25;
+      border-radius: 5px;
+      white-space: nowrap;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e40af;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    button.vat-btn:active { transform: scale(0.97); }
+    button.vat-btn:hover { background: #dbeafe; border-color: #60a5fa; }
+
+    .label-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      width: 100%;
+    }
+
+    a.off-top-link {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--secondary);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(15, 118, 110, 0.55);
+      padding-bottom: 1px;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    a.off-top-link:hover {
+      color: #115e59;
+      border-bottom-style: solid;
+    }
+
+    .ean-field-wrap { position: relative; }
+
+    .ean-suggest-menu {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      z-index: 50;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .ean-suggest-menu.open { display: block; }
+
+    .ean-suggest-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.84rem;
+    }
+
+    .ean-suggest-item:last-child { border-bottom: none; }
+    .ean-suggest-item:hover, .ean-suggest-item.active { background: #eff6ff; }
+
+    .ean-suggest-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    .ean-suggest-meta {
+      color: #475569;
+      font-size: 0.78rem;
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    a.store-link {
+      color: #0f766e;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dashed #0f766e;
+      padding-bottom: 1px;
+    }
+
+    button.icon-btn {
+      width: 27px;
+      height: 27px;
+      padding: 0;
+      font-size: 0.88rem;
+      line-height: 1;
+      border-radius: 6px;
+    }
+
+    button.select-btn { color: #0f766e; border-color: #99f6e4; background: #f0fdfa; }
+    button.select-btn:hover { background: #ccfbf1; }
+
+    button.secondary-clear {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    button.list-action { padding: 6px 11px; font-size: 0.85rem; }
+    button.list-action.filter-toggle-active {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .form-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    #scanner-box {
+      display: none;
+      margin-bottom: 14px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fafafa;
+    }
+
+    #reader { width: 100%; max-width: 480px; margin: 0 auto; }
+
+    .scan-status {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--primary);
+      text-align: center;
+    }
+
+    .form-rows { display: grid; gap: 12px; margin-bottom: 14px; }
+
+    .form-row-top {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.4fr) minmax(200px, 1.3fr) minmax(190px, 1.1fr);
+      gap: 12px;
+    }
+
+    .form-row-mid {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr);
+      gap: 12px;
+      align-items: end;
+    }
+
+    .form-row-extra {
+      display: grid;
+      grid-template-columns: minmax(180px, 1.4fr) repeat(2, minmax(95px, 0.75fr)) minmax(120px, 0.9fr);
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 960px) {
+      .form-row-top, .form-row-mid, .form-row-extra {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      }
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.87rem;
+      font-weight: 600;
+    }
+
+    input, select {
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      width: 100%;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .checkbox-label {
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .checkbox-label:hover { background: #bbf7d0; border-color: #4ade80; }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      cursor: pointer;
+      accent-color: #15803d;
+    }
+
+    .bio-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+
+    .compare-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .compare-group {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 13px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .compare-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .compare-group-title { font-size: 0.94rem; font-weight: 700; color: #0f172a; margin: 0; }
+
+    .compare-group-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--secondary);
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(120px, 1fr));
+      gap: 9px;
+    }
+
+    @media (min-width: 1120px) {
+      .summary-grid { grid-template-columns: repeat(4, minmax(115px, 1fr)); }
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .stat-box.highlight { background: #f0fdfa; border-color: #99f6e4; }
+    .stat-box.price-cheap { background: #dcfce7; border-color: #86efac; }
+    .stat-box.price-best { background: #15803d; border-color: #166534; }
+    .stat-box.price-expensive { background: #fee2e2; border-color: #fca5a5; }
+    .stat-box.price-worst { background: #b91c1c; border-color: #991b1b; }
+
+    .stat-box.price-best .stat-label,
+    .stat-box.price-best .stat-value,
+    .stat-box.price-worst .stat-label,
+    .stat-box.price-worst .stat-value { color: #ffffff; }
+
+    .stat-box.price-cheap .stat-label,
+    .stat-box.price-cheap .stat-value { color: #14532d; }
+
+    .stat-box.price-expensive .stat-label,
+    .stat-box.price-expensive .stat-value { color: #7f1d1d; }
+
+    .stat-label { font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-bottom: 3px; }
+    .stat-value { font-size: 1.02rem; font-weight: 700; color: var(--text); }
+
+    .hint { font-size: 0.81rem; color: var(--muted); margin-top: 6px; text-align: center; }
+
+    .col-dropdown-wrap { position: relative; display: inline-block; }
+
+    .col-dropdown-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 40;
+      min-width: 215px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+      padding: 10px;
+    }
+
+    .col-dropdown-menu.open { display: block; }
+
+    .col-dropdown-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #475569;
+      padding: 2px 4px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .col-dropdown-list { display: grid; gap: 3px; max-height: 320px; overflow-y: auto; }
+
+    .col-check-item {
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #1f2937;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .col-check-item:hover { background: #f1f5f9; }
+
+    .col-check-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      margin: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .col-dropdown-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .col-dropdown-footer button { padding: 4px 10px; font-size: 0.78rem; }
+
+    .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+
+    th, td {
+      text-align: left;
+      padding: 6px 5px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th { background: #f9fafb; font-weight: 600; white-space: nowrap; font-size: 0.8rem; }
+
+    .col-hidden { display: none !important; }
+    th.col-date, td.col-date { width: 84px; white-space: nowrap; }
+    th.col-ean, td.col-ean { max-width: 120px; overflow-wrap: anywhere; }
+    th.col-product, td.col-product { min-width: 145px; }
+    th.col-brand, td.col-brand { min-width: 85px; }
+    th.col-cat, td.col-cat { min-width: 98px; }
+    th.col-store, td.col-store { min-width: 95px; }
+    th.col-count, td.col-count { width: 50px; text-align: right; }
+    th.col-amount, td.col-amount { width: 56px; text-align: right; }
+    th.col-unit, td.col-unit { width: 54px; }
+    th.col-bio, td.col-bio { width: 44px; }
+    th.col-price, td.col-price, th.col-unitprice, td.col-unitprice { white-space: nowrap; }
+    th.col-action, td.col-action { width: 54px; white-space: nowrap; vertical-align: middle; }
+
+    th.sortable { cursor: pointer; user-select: none; }
+    th.sortable:hover { background: #eef2f6; }
+    .sort-indicator { font-size: 0.7rem; color: var(--muted); margin-left: 2px; }
+    th.sortable.sorted-asc .sort-indicator, th.sortable.sorted-desc .sort-indicator { color: var(--primary); font-weight: 700; }
+
+    .filter-row.collapsed { display: none; }
+    .filter-row th { background: #f3f6f9; padding: 4px 4px; border-bottom: 2px solid var(--border); }
+
+    .col-filter-select { padding: 3px 4px; font-size: 0.75rem; font-weight: 500; border-radius: 5px; min-width: 40px; }
+    .col-filter-select.active-col-filter { border-color: var(--primary); background: #eff6ff; color: #1e3a8a; font-weight: 600; }
+
+    .empty { color: var(--muted); text-align: center; padding: 18px; }
+    .action-group { display: inline-flex; gap: 3px; align-items: center; }
+
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.48);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      display: grid;
+      gap: 12px;
+    }
+
+    .modal-title { margin: 0; font-size: 1.08rem; color: #0f172a; }
+    .modal-desc { margin: 0; font-size: 0.9rem; line-height: 1.45; color: #334155; }
+    .modal-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+    button.choice-merge { background: var(--secondary); color: #ffffff; border-color: var(--secondary); }
+    button.choice-merge:hover { background: #115e59; border-color: #115e59; }
+    button.choice-replace { background: #fef2f2; color: var(--danger); border-color: #fca5a5; }
+    button.choice-replace:hover { background: #fee2e2; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-banner">
+      <h1>Supermarkt Preisübersicht</h1>
+      <div class="top-banner-actions">
+        <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
+        <span class="version-badge">Version 1.01</span>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Neuen Eintrag erfassen</h2>
+      </div>
+
+      <div class="mode-switch">
+        <button type="button" id="btn-manual" class="active">manuelle Eingabe</button>
+        <button type="button" id="btn-scan">EAN Code scannen</button>
+      </div>
+
+      <div id="scanner-box">
+        <div id="reader"></div>
+        <div id="scan-status" class="scan-status">Suche nach Barcode (EAN-13 / EAN-8)...</div>
+        <div class="hint">Barcode waagerecht, ohne Spiegelung und mit ca. 25–40 cm Abstand halten.</div>
+      </div>
+
+      <div class="form-rows">
+        <div class="form-row-top">
+          <div class="ean-field-wrap" id="ean-field-wrap">
+            <div class="label-row-top" style="margin-bottom: 5px;">
+              <span style="font-size: 0.87rem; font-weight: 600;">EAN-Code / ID</span>
+              <a id="link-off" class="off-top-link" href="https://world.openfoodfacts.org/" target="_blank" rel="noopener noreferrer">OpenFoodFacts ↗</a>
+            </div>
+            <input type="text" id="ean" autocomplete="off" inputmode="text" aria-label="EAN-Code / ID" placeholder="z. B. 4001234567890" />
+            <div class="ean-suggest-menu" id="ean-suggest-menu" role="listbox" aria-label="Bekannte EAN-Codes und IDs"></div>
+          </div>
+
+          <label>
+            Produktname
+            <input type="text" id="product-name" list="product-list" placeholder="z. B. Toilettenpapier" />
+            <datalist id="product-list"></datalist>
+          </label>
+
+          <div class="price-field-wrap">
+            <label for="price" style="margin: 0;">Preis (€)</label>
+            <div class="price-input-row">
+              <input type="text" id="price" inputmode="decimal" placeholder="z. B. 1,99" />
+              <div class="vat-btn-stack">
+                <button type="button" class="vat-btn" id="btn-vat-7" title="Preis um 7 % MwSt. erhöhen">+ 7%</button>
+                <button type="button" class="vat-btn" id="btn-vat-19" title="Preis um 19 % MwSt. erhöhen">+ 19%</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row-mid">
+          <label>
+            Produktart (fein)
+            <select id="cat-detail">
+              <option value="">– wählen –</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="collapsible-details-wrap" id="extra-entry-fields">
+          <div class="form-row-extra">
+            <label>
+              Hersteller / Marke
+              <input type="text" id="brand" list="brand-list" placeholder="z. B. Milka, Ja!..." />
+              <datalist id="brand-list"></datalist>
+            </label>
+
+            <label>
+              Anzahl
+              <input type="text" id="count-amount" inputmode="numeric" value="1" placeholder="1" />
+            </label>
+
+            <label>
+              Menge
+              <input type="text" id="amount" inputmode="decimal" placeholder="z. B. 220" />
+            </label>
+
+            <label>
+              Einheit
+              <select id="unit">
+                <option value="">– wählen –</option>
+                <option value="kg">kg</option>
+                <option value="l">l</option>
+                <option value="St.">St.</option>
+                <option value="Paar">Paar</option>
+                <option value="Bund">Bund</option>
+                <option value="Blatt">Blatt</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" id="btn-toggle-extra-fields" aria-expanded="false" aria-controls="extra-entry-fields">Erweiterte Ansicht</button>
+        <button type="button" id="btn-reset-entry" class="secondary-clear">Felder leeren</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Preisvergleich</h2>
+        <div class="compare-bio-switch" role="group" aria-label="Bio-Filter nur für Preisvergleich">
+          <button type="button" class="compare-bio-btn active" data-compare-bio="" aria-pressed="true">Alle</button>
+          <button type="button" class="compare-bio-btn" data-compare-bio="bio" aria-pressed="false">Bio</button>
+          <button type="button" class="compare-bio-btn" data-compare-bio="nonbio" aria-pressed="false">Kein Bio</button>
+        </div>
+      </div>
+
+      <div class="compare-toolbar">
+        <div class="filter-info" id="active-filter-info">Filter: Alle Einträge</div>
+        <button type="button" id="btn-reset-all-filters" class="small-btn" style="display:none;">Filter zurücksetzen</button>
+      </div>
+
+      <div class="compare-groups">
+        <section class="compare-group" aria-label="Grundpreis">
+          <div class="compare-group-head">
+            <h3 class="compare-group-title">Grundpreis</h3>
+            <span class="compare-group-tag">pro Einheit</span>
+          </div>
+          <div class="summary-grid">
+            <div class="stat-box highlight" id="box-live-unit-price">
+              <div class="stat-label">Aktueller Eintrag</div>
+              <div class="stat-value" id="live-unit-price">–</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Min-Grundpreis</div>
+              <div class="stat-value" id="unit-min">–</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Ø Grundpreis</div>
+              <div class="stat-value" id="unit-avg">–</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Max-Grundpreis</div>
+              <div class="stat-value" id="unit-max">–</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="compare-group" aria-label="Einzelpreis">
+          <div class="compare-group-head">
+            <h3 class="compare-group-title">Einzelpreis</h3>
+            <span class="compare-group-tag">pro Packung</span>
+          </div>
+          <div class="summary-grid">
+            <div class="stat-box highlight" id="box-live-single-price">
+              <div class="stat-label">Aktueller Eintrag</div>
+              <div class="stat-value" id="live-single-price">–</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Min-Einzelpreis</div>
+              <div class="stat-value" id="single-min">–</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Ø Einzelpreis</div>
+              <div class="stat-value" id="single-avg">–</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Max-Einzelpreis</div>
+              <div class="stat-value" id="single-max">–</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="compare-toolbar">
+        <div class="view-toggle-bar" role="group" aria-label="Zusätzliche Ansichten">
+          <button type="button" id="btn-toggle-chart" class="small-btn" aria-expanded="false" aria-controls="section-chart">Diagramm einblenden</button>
+          <button type="button" id="btn-toggle-list" class="small-btn" aria-expanded="false" aria-controls="section-list">Liste einblenden</button>
+        </div>
+      </div>
+
+      <section class="chart-panel collapsible-section" id="section-chart" aria-label="Preisverlauf">
+        <div class="chart-head">
+          <h3 class="chart-title">Preisverlauf</h3>
+        </div>
+        <div class="chart-tooltip-bar" id="chart-hover-info">Punkt berühren oder anklicken, um Details anzuzeigen.</div>
+        <div class="chart-body-layout">
+          <div id="unit-price-chart-container"></div>
+          <aside class="chart-sidebar-legend" aria-label="Anbieter-Kurven">
+            <div class="chart-series-list" id="chart-series-legend"></div>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <div class="card collapsible-section" id="section-list">
+      <div class="list-header">
+        <div>
+          <h2>Erfasste Artikel (<span id="shown-count">0</span> / <span id="total-count">0</span>)</h2>
+          <div class="filter-info" id="table-filter-info">Anzeige: Alle Einträge</div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+          <input type="file" id="csv-file-input" accept=".csv,text/csv" style="display:none;" />
+          <button type="button" id="btn-toggle-col-filters" class="list-action">Spaltenfilter einblenden</button>
+          <button type="button" id="btn-reset-col-filters" class="list-action" style="display:none;">Spaltenfilter zurücksetzen</button>
+
+          <div class="col-dropdown-wrap" id="col-dropdown-wrap">
+            <button type="button" id="btn-col-dropdown" class="list-action" aria-expanded="false" aria-controls="col-dropdown-menu">
+              Spalten ▾
+            </button>
+            <div class="col-dropdown-menu" id="col-dropdown-menu" role="menu" aria-label="Sichtbare Spalten wählen">
+              <div class="col-dropdown-title">Angezeigte Spalten</div>
+              <div class="col-dropdown-list">
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="ean" /><span>EAN/ID</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="bio" /><span>BIO</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="productName" /><span>Produkt</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="catMain" /><span>Hauptgruppe</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="catGroup" /><span>Warengruppe</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="catDetail" /><span>Produktart</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="brand" /><span>Marke</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="store" /><span>Anbieter</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="packCount" /><span>Anzahl</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="amount" /><span>Menge</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="unit" /><span>Einheit</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="date" /><span>Datum</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="price" /><span>Preis</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="unitPrice" /><span>Grundpreis</span></label>
+                <label class="col-check-item"><input type="checkbox" data-toggle-col="action" /><span>Aktion</span></label>
+              </div>
+              <div class="col-dropdown-footer">
+                <button type="button" id="btn-cols-default">Standard</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="btn-import" class="list-action">Liste importieren</button>
+          <button type="button" id="btn-export" class="list-action">Liste exportieren</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable col-ean" data-col="ean" data-sort-col="ean">EAN/ID<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-bio" data-col="bio" data-sort-col="bio">BIO<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-product" data-col="productName" data-sort-col="productName">Produkt<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-cat" data-col="catMain" data-sort-col="catMain">Hauptgruppe<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-cat" data-col="catGroup" data-sort-col="catGroup">Warengruppe<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-cat" data-col="catDetail" data-sort-col="catDetail">Produktart<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-brand" data-col="brand" data-sort-col="brand">Marke<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-store" data-col="store" data-sort-col="store">Anbieter<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-count" data-col="packCount" data-sort-col="packCount">Anzahl<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-amount" data-col="amount" data-sort-col="amount">Menge<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-unit" data-col="unit" data-sort-col="unit">Einheit<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-date" data-col="date" data-sort-col="date">Datum<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-price" data-col="price" data-sort-col="price">Preis<span class="sort-indicator">⇅</span></th>
+              <th class="sortable col-unitprice" data-col="unitPrice" data-sort-col="unitPrice">Grundpreis<span class="sort-indicator">⇅</span></th>
+              <th class="col-action" data-col="action">Aktion</th>
+            </tr>
+            <tr class="filter-row collapsed" id="table-filter-row">
+              <th class="col-ean" data-col="ean"><select class="col-filter-select" id="col-filter-ean"><option value="">Alle</option></select></th>
+              <th class="col-bio" data-col="bio"><select class="col-filter-select" id="col-filter-bio"><option value="">Alle</option><option value="bio">Ja (Bio)</option><option value="nonbio">Nein</option></select></th>
+              <th class="col-product" data-col="productName"><select class="col-filter-select" id="col-filter-productName"><option value="">Alle</option></select></th>
+              <th class="col-cat" data-col="catMain"><select class="col-filter-select" id="col-filter-catMain"><option value="">Alle</option></select></th>
+              <th class="col-cat" data-col="catGroup"><select class="col-filter-select" id="col-filter-catGroup"><option value="">Alle</option></select></th>
+              <th class="col-cat" data-col="catDetail"><select class="col-filter-select" id="col-filter-catDetail"><option value="">Alle</option></select></th>
+              <th class="col-brand" data-col="brand"><select class="col-filter-select" id="col-filter-brand"><option value="">Alle</option></select></th>
+              <th class="col-store" data-col="store"><select class="col-filter-select" id="col-filter-store"><option value="">Alle</option></select></th>
+              <th class="col-count" data-col="packCount"><select class="col-filter-select" id="col-filter-packCount"><option value="">Alle</option></select></th>
+              <th class="col-amount" data-col="amount"><select class="col-filter-select" id="col-filter-amount"><option value="">Alle</option></select></th>
+              <th class="col-unit" data-col="unit"><select class="col-filter-select" id="col-filter-unit"><option value="">Alle</option></select></th>
+              <th class="col-date" data-col="date"><select class="col-filter-select" id="col-filter-date"><option value="">Alle</option></select></th>
+              <th class="col-price" data-col="price"></th>
+              <th class="col-unitprice" data-col="unitPrice"></th>
+              <th class="col-action" data-col="action"></th>
+            </tr>
+          </thead>
+          <tbody id="entries-body">
+            <tr><td colspan="15" class="empty">Noch keine Einträge vorhanden.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="status-box"></div>
+  </div>
+
+  <div class="modal-backdrop" id="import-choice-modal" role="dialog" aria-modal="true" aria-labelledby="import-choice-title">
+    <div class="modal-card">
+      <h3 class="modal-title" id="import-choice-title">CSV-Liste importieren</h3>
+      <p class="modal-desc" id="import-choice-desc"></p>
+      <div class="modal-actions">
+        <button type="button" id="btn-import-cancel">Abbrechen</button>
+        <button type="button" class="choice-replace" id="btn-import-replace">Liste ersetzen</button>
+        <button type="button" class="choice-merge" id="btn-import-merge">Liste ergänzen</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var CATEGORIES_URL = "./kategorien.csv";
+      var PRICE_LIST_URL = "./preisliste.csv";
+
+      var STORAGE_KEY = "einkauf_eintraege_clean_v1";
+      var CATALOG_KEY = "einkauf_katalog_clean_v1";
+      var STORE_LINKS_KEY = "einkauf_anbieter_links_v1";
+      var CATEGORIES_CACHE_KEY = "einkauf_kategorien_cache_v1";
+      var VISIBLE_COLS_KEY = "einkauf_sichtbare_spalten_v3";
+
+      var TABLE_COLUMN_ORDER = [
+        "ean", "bio", "productName", "catMain", "catGroup", "catDetail",
+        "brand", "store", "packCount", "amount", "unit", "date", "price", "unitPrice", "action"
+      ];
+
+      var ALLOWED_UNITS = ["kg", "l", "St.", "Paar", "Bund", "Blatt"];
+
+      var EXCEL_SYMBOL_PRESETS = {
+        "e center": { lineColor: "#29486b", dashed: false, shape: "square", fillColor: "#f5b800", strokeColor: "#29486b" },
+        "rewe": { lineColor: "#ef1c1c", dashed: false, shape: "red_cross_square", fillColor: "#ef1c1c", strokeColor: "#ffffff" },
+        "aldi süd": { lineColor: "#e67e22", dashed: false, shape: "bullseye_square", fillColor: "#2948a6", strokeColor: "#e67e22" },
+        "lidl": { lineColor: "#3b66b0", dashed: true, shape: "circle", fillColor: "#ffe600", strokeColor: "#ef1c1c" },
+        "kaufland": { lineColor: "#ef1c1c", dashed: true, shape: "asterisk", fillColor: "#ef1c1c", strokeColor: "#ef1c1c" },
+        "marktkauf": { lineColor: "#009e49", dashed: false, shape: "triangle", fillColor: "#009e49", strokeColor: "#009e49" },
+        "netto": { lineColor: "#f5b800", dashed: false, shape: "yellow_red_cross_square", fillColor: "#ffe600", strokeColor: "#ef1c1c" },
+        "edeka24": { lineColor: "#3b66b0", dashed: false, shape: "yellow_blue_cross_square", fillColor: "#ffe600", strokeColor: "#2563eb" },
+        "amazon": { lineColor: "#c86428", dashed: true, shape: "dash_bar", fillColor: "#b45309", strokeColor: "#b45309" },
+        "müller": { lineColor: "#1f2937", dashed: false, shape: "diamond", fillColor: "#ffffff", strokeColor: "#ea580c" }
+      };
+
+      var DISTINCT_COLOR_POOL = ["#29486b", "#ef1c1c", "#e67e22", "#3b66b0", "#009e49", "#f5b800", "#7c3aed", "#0d9488", "#db2777", "#475569"];
+      var FALLBACK_SHAPES = ["square", "circle", "diamond", "triangle", "asterisk"];
+
+      function esc(v) {
+        return String(v == null ? "" : v)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function getExcelPreset(storeName) {
+        var clean = String(storeName || "").trim().toLowerCase();
+        if (!clean) return null;
+        if (Object.prototype.hasOwnProperty.call(EXCEL_SYMBOL_PRESETS, clean)) return EXCEL_SYMBOL_PRESETS[clean];
+        return null;
+      }
+
+      function buildSeriesStyle(storeName, index, usedColors) {
+        var preset = getExcelPreset(storeName);
+        if (preset) {
+          usedColors[preset.lineColor.toLowerCase()] = true;
+          return preset;
+        }
+        var chosenColor = DISTINCT_COLOR_POOL[index % DISTINCT_COLOR_POOL.length];
+        usedColors[chosenColor.toLowerCase()] = true;
+        return { lineColor: chosenColor, dashed: false, shape: FALLBACK_SHAPES[index % FALLBACK_SHAPES.length], fillColor: chosenColor, strokeColor: "#ffffff" };
+      }
+
+      function renderShapeGeometry(shape, cx, cy, sizeScale, styleObj) {
+        var sc = sizeScale || 1;
+        var fill = styleObj.fillColor || styleObj.lineColor || "#2563eb";
+        var stroke = styleObj.strokeColor || "#ffffff";
+        if (shape === "current_red_star") {
+          var rOuter = 8.8 * sc, rInner = 4.1 * sc, pts = [];
+          for (var k = 0; k < 10; k++) {
+            var rad = k % 2 === 0 ? rOuter : rInner;
+            var ang = -Math.PI / 2 + (k * Math.PI) / 5;
+            pts.push((cx + Math.cos(ang) * rad).toFixed(1) + "," + (cy + Math.sin(ang) * rad).toFixed(1));
+          }
+          return '<g><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (10 * sc).toFixed(1) + '" fill="#fff" stroke="#dc2626" stroke-width="' + (1.5 * sc).toFixed(1) + '" /><polygon points="' + pts.join(" ") + '" fill="#dc2626" /></g>';
+        }
+        var cr = 4.9 * sc;
+        return '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + cr.toFixed(1) + '" fill="' + esc(fill) + '" stroke="' + esc(stroke) + '" stroke-width="' + (1.7 * sc).toFixed(1) + '" />';
+      }
+
+      function renderLegendSymbolSvg(styleObj) {
+        var dashAttr = styleObj.dashArray ? ' stroke-dasharray="' + esc(styleObj.dashArray) + '"' : (styleObj.dashed ? ' stroke-dasharray="3.2,2.2"' : "");
+        return '<svg class="series-symbol-svg" viewBox="0 0 26 16" aria-hidden="true"><line x1="1" y1="8" x2="25" y2="8" stroke="' + esc(styleObj.lineColor) + '" stroke-width="2"' + dashAttr + ' />' + (styleObj.shape ? renderShapeGeometry(styleObj.shape, 13, 8, 0.88, styleObj) : "") + '</svg>';
+      }
+
+      function renderSvgMarkerAt(styleObj, cx, cy, ptIdx, isCurrent) {
+        var attr = isCurrent ? 'data-current-pt="1"' : ('data-pt-idx="' + ptIdx + '"');
+        return '<g style="cursor:pointer;" ' + attr + '>' + renderShapeGeometry(styleObj.shape, cx, cy, isCurrent ? 1.15 : 1.0, styleObj) + '</g>';
+      }
+
+      var DEFAULT_VISIBLE_OPTIONAL_COLS = {
+        ean: false, bio: true, productName: true, catMain: false, catGroup: false, catDetail: true,
+        brand: true, store: true, packCount: true, amount: true, unit: true, date: true, price: true, unitPrice: true, action: true
+      };
+      var visibleOptionalCols = Object.assign({}, DEFAULT_VISIBLE_OPTIONAL_COLS);
+      try {
+        var savedCols = JSON.parse(localStorage.getItem(VISIBLE_COLS_KEY) || "null");
+        if (savedCols && typeof savedCols === "object") {
+          Object.keys(DEFAULT_VISIBLE_OPTIONAL_COLS).forEach(function (k) {
+            if (typeof savedCols[k] === "boolean") visibleOptionalCols[k] = savedCols[k];
+          });
+        }
+      } catch (_) {}
+
+      var statusBox = document.getElementById("status-box");
+      var eanFieldWrap = document.getElementById("ean-field-wrap");
+      var eanEl = document.getElementById("ean");
+      var eanSuggestMenu = document.getElementById("ean-suggest-menu");
+      var priceEl = document.getElementById("price");
+      var btnVat7 = document.getElementById("btn-vat-7");
+      var btnVat19 = document.getElementById("btn-vat-19");
+      var productEl = document.getElementById("product-name");
+      var brandEl = document.getElementById("brand");
+      var countAmountEl = document.getElementById("count-amount");
+      var amountEl = document.getElementById("amount");
+      var unitEl = document.getElementById("unit");
+      var catDetailEl = document.getElementById("cat-detail");
+      var linkOff = document.getElementById("link-off");
+      var btnResetAllFilters = document.getElementById("btn-reset-all-filters");
+      var compareBioButtons = document.querySelectorAll(".compare-bio-btn[data-compare-bio]");
+      var tbody = document.getElementById("entries-body");
+      var shownCountEl = document.getElementById("shown-count");
+      var totalCountEl = document.getElementById("total-count");
+      var tableFilterInfoEl = document.getElementById("table-filter-info");
+      var csvInput = document.getElementById("csv-file-input");
+      var tableFilterRowEl = document.getElementById("table-filter-row");
+      var btnToggleColFilters = document.getElementById("btn-toggle-col-filters");
+      var btnResetColFilters = document.getElementById("btn-reset-col-filters");
+      var chartSeriesLegendEl = document.getElementById("chart-series-legend");
+      var chartContainerEl = document.getElementById("unit-price-chart-container");
+      var chartHoverInfoEl = document.getElementById("chart-hover-info");
+
+      var btnToggleExtraFields = document.getElementById("btn-toggle-extra-fields");
+      var extraEntryFields = document.getElementById("extra-entry-fields");
+      var btnToggleChart = document.getElementById("btn-toggle-chart");
+      var sectionChart = document.getElementById("section-chart");
+      var btnToggleList = document.getElementById("btn-toggle-list");
+      var sectionList = document.getElementById("section-list");
+
+      var importChoiceModal = document.getElementById("import-choice-modal");
+      var importChoiceDesc = document.getElementById("import-choice-desc");
+      var btnImportCancel = document.getElementById("btn-import-cancel");
+      var btnImportReplace = document.getElementById("btn-import-replace");
+      var btnImportMerge = document.getElementById("btn-import-merge");
+
+      var colDropdownWrap = document.getElementById("col-dropdown-wrap");
+      var btnColDropdown = document.getElementById("btn-col-dropdown");
+      var colDropdownMenu = document.getElementById("col-dropdown-menu");
+      var btnColsDefault = document.getElementById("btn-cols-default");
+
+      var colFilterSelects = {
+        date: document.getElementById("col-filter-date"),
+        ean: document.getElementById("col-filter-ean"),
+        productName: document.getElementById("col-filter-productName"),
+        brand: document.getElementById("col-filter-brand"),
+        packCount: document.getElementById("col-filter-packCount"),
+        amount: document.getElementById("col-filter-amount"),
+        unit: document.getElementById("col-filter-unit"),
+        bio: document.getElementById("col-filter-bio"),
+        catDetail: document.getElementById("col-filter-catDetail"),
+        catGroup: document.getElementById("col-filter-catGroup"),
+        catMain: document.getElementById("col-filter-catMain"),
+        store: document.getElementById("col-filter-store")
+      };
+
+      var activeFilterInfoEl = document.getElementById("active-filter-info");
+      var boxLiveUnitPriceEl = document.getElementById("box-live-unit-price");
+      var liveUnitPriceEl = document.getElementById("live-unit-price");
+      var unitMinEl = document.getElementById("unit-min");
+      var unitAvgEl = document.getElementById("unit-avg");
+      var unitMaxEl = document.getElementById("unit-max");
+
+      var boxLiveSinglePriceEl = document.getElementById("box-live-single-price");
+      var liveSinglePriceEl = document.getElementById("live-single-price");
+      var singleMinEl = document.getElementById("single-min");
+      var singleAvgEl = document.getElementById("single-avg");
+      var singleMaxEl = document.getElementById("single-max");
+
+      var sortState = { col: null, dir: "asc" };
+      var colFiltersExpanded = false;
+      var compareBioMode = "";
+      var hiddenChartStores = {};
+      var eanSuggestionItems = [];
+      var eanActiveSuggestionIdx = -1;
+      var pendingImportResolver = null;
+      var categoryRows = [];
+      var entries = [];
+      var catalog = {};
+      var storeLinks = {};
+
+      function showStatus(type, msg) {
+        if (!msg) { statusBox.className = ""; statusBox.textContent = ""; return; }
+        statusBox.className = type;
+        statusBox.textContent = msg;
+      }
+
+      function getToday() {
+        var now = new Date();
+        return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+      }
+
+      function normalizeDateInput(rawDate) {
+        var s = String(rawDate || "").trim();
+        var iso = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(s);
+        if (iso) return iso[1] + "-" + iso[2].padStart(2, "0") + "-" + iso[3].padStart(2, "0");
+        var de = /^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})$/.exec(s);
+        if (de) {
+          var y = de[3].length === 2 ? (Number(de[3]) >= 70 ? "19" + de[3] : "20" + de[3]) : de[3];
+          return y + "-" + de[2].padStart(2, "0") + "-" + de[1].padStart(2, "0");
+        }
+        return "";
+      }
+
+      function sanitizeUrl(rawUrl) {
+        var s = String(rawUrl || "").trim();
+        if (!s) return "";
+        if (!/^https?:\/\//i.test(s) && /^www\./i.test(s)) s = "https://" + s;
+        return /^https?:\/\/[^\s"'<>]+$/i.test(s) ? s : "";
+      }
+
+      function isRealEan(ean) { var e = String(ean || "").trim(); return Boolean(e) && e !== "?" && e !== "-"; }
+      function parseNum(raw) {
+        if (raw === null || raw === undefined) return null;
+        var s = String(raw).trim().replace(/\s+/g, "").replace(",", ".");
+        if (s === "") return null;
+        var n = Number(s);
+        return isFinite(n) ? n : null;
+      }
+      function parsePackCount(raw) { var n = parseNum(raw); return (n === null || n <= 0) ? 1 : n; }
+      function normUnit(rawUnit) {
+        var clean = String(rawUnit || "").trim();
+        if (ALLOWED_UNITS.indexOf(clean) !== -1) return clean;
+        var low = clean.toLowerCase();
+        if (low === "kg" || low === "g" || low === "gramm") return "kg";
+        if (low === "l" || low === "ml") return "l";
+        if (low === "st" || low === "st." || low === "stück") return "St.";
+        if (low === "paar") return "Paar";
+        if (low === "bund") return "Bund";
+        if (low === "blatt") return "Blatt";
+        return "";
+      }
+      function calcUnitPrice(price, packCount, amount, unit) {
+        var p = parseNum(price), c = parsePackCount(packCount), a = parseNum(amount), u = normUnit(unit);
+        if (p === null || a === null || a <= 0 || c <= 0 || !u) return null;
+        return p / (c * a);
+      }
+      function fmtEur(val) { return (val === null || isNaN(Number(val))) ? "–" : Number(val).toFixed(2).replace(".", ",") + " €"; }
+      function fmtEurPerUnit(val, unit) {
+        if (val === null || isNaN(Number(val))) return "–";
+        var u = normUnit(unit);
+        return Number(val).toFixed(2).replace(".", ",") + " € / " + (u || "[Einheit]");
+      }
+      function fmtUnitPrice(item) {
+        var up = calcUnitPrice(item.price, item.packCount, item.amount, item.unit), u = normUnit(item.unit);
+        return (up === null || !u) ? "–" : Number(up).toFixed(2).replace(".", ",") + " € / " + u;
+      }
+      function calcStatsFromArray(values) {
+        if (!values.length) return { min: null, avg: null, max: null, median: null };
+        var sum = 0, minV = Infinity, maxV = -Infinity;
+        var sorted = values.slice().sort(function (a, b) { return a - b; });
+        for (var i = 0; i < values.length; i++) { sum += values[i]; if (values[i] < minV) minV = values[i]; if (values[i] > maxV) maxV = values[i]; }
+        var mid = Math.floor(sorted.length / 2);
+        return { min: minV, avg: sum / values.length, max: maxV, median: sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid] };
+      }
+      function applyPriceHighlight(boxEl, currentVal, stats) {
+        boxEl.classList.remove("price-cheap", "price-best", "price-expensive", "price-worst");
+        if (currentVal === null || !stats || stats.min === null || stats.avg === null || stats.max === null) return;
+        var eps = 1e-6;
+        if (currentVal <= stats.min + eps) boxEl.classList.add("price-best");
+        else if (currentVal < stats.avg - eps) boxEl.classList.add("price-cheap");
+        else if (currentVal >= stats.max - eps) boxEl.classList.add("price-worst");
+        else if (currentVal > stats.avg + eps) boxEl.classList.add("price-expensive");
+      }
+
+      btnToggleExtraFields.addEventListener("click", function () {
+        var isOpen = !extraEntryFields.classList.contains("open");
+        extraEntryFields.classList.toggle("open", isOpen);
+        btnToggleExtraFields.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        btnToggleExtraFields.classList.toggle("active", isOpen);
+        btnToggleExtraFields.textContent = isOpen
+          ? "Hersteller, Anzahl, Menge & Einheit ausblenden"
+          : "Hersteller, Anzahl, Menge & Einheit einblenden";
+      });
+
+      btnToggleChart.addEventListener("click", function () {
+        var isOpen = !sectionChart.classList.contains("open");
+        sectionChart.classList.toggle("open", isOpen);
+        btnToggleChart.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        btnToggleChart.classList.toggle("active", isOpen);
+        btnToggleChart.textContent = isOpen ? "Diagramm ausblenden" : "Diagramm einblenden";
+        if (isOpen) updatePriceComparison();
+      });
+
+      btnToggleList.addEventListener("click", function () {
+        var isOpen = !sectionList.classList.contains("open");
+        sectionList.classList.toggle("open", isOpen);
+        btnToggleList.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        btnToggleList.classList.toggle("active", isOpen);
+        btnToggleList.textContent = isOpen ? "Liste ausblenden" : "Liste einblenden";
+        if (isOpen) renderTableOnly();
+      });
+
+      function applyVatMarkup(vatPercent) {
+        var cur = parseNum(priceEl.value);
+        if (cur === null || cur < 0) { showStatus("err", "Bitte zuerst einen gültigen Preis eingeben."); priceEl.focus(); return; }
+        var adjusted = Math.round(cur * (1 + vatPercent / 100) * 100) / 100;
+        priceEl.value = adjusted.toFixed(2).replace(".", ",");
+        updatePriceComparison();
+        showStatus("ok", "Preis um +" + vatPercent + "% erhöht (" + adjusted.toFixed(2).replace(".", ",") + " €).");
+      }
+      btnVat7.addEventListener("click", function () { applyVatMarkup(7); });
+      btnVat19.addEventListener("click", function () { applyVatMarkup(19); });
+
+      compareBioButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          compareBioMode = btn.getAttribute("data-compare-bio") || "";
+          compareBioButtons.forEach(function (b) {
+            var active = (b.getAttribute("data-compare-bio") || "") === compareBioMode;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+          updatePriceComparison();
+        });
+      });
+
+      function parseCsvLine(line, sep) {
+        var cols = [], cur = "", inQ = false;
+        for (var i = 0; i < line.length; i++) {
+          var ch = line[i];
+          if (inQ) {
+            if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+            else if (ch === '"') inQ = false;
+            else cur += ch;
+          } else {
+            if (ch === '"') inQ = true;
+            else if (ch === sep) { cols.push(cur); cur = ""; }
+            else cur += ch;
+          }
+        }
+        cols.push(cur);
+        return cols;
+      }
+
+      function parseCategoriesCsv(text) {
+        var lines = String(text || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").split("\n").filter(function (l) { return l.trim() !== ""; });
+        if (!lines.length) return [];
+        var sep = lines[0].split(";").length >= lines[0].split(",").length ? ";" : ",";
+        var out = [], seen = {};
+        for (var i = 1; i < lines.length; i++) {
+          var r = parseCsvLine(lines[i], sep);
+          var d = String(r[0] || "").trim(), g = String(r[1] || "").trim(), m = String(r[2] || "").trim();
+          if (d && g && m) {
+            var k = d.toLowerCase() + "::" + g.toLowerCase() + "::" + m.toLowerCase();
+            if (!seen[k]) { seen[k] = true; out.push({ detail: d, group: g, main: m }); }
+          }
+        }
+        return out;
+      }
+
+      function populateProductTypeSelect() {
+        var prev = catDetailEl.value;
+        var seen = {}, list = [];
+        categoryRows.forEach(function (r) {
+          var k = r.detail.toLowerCase();
+          if (!seen[k]) { seen[k] = true; list.push(r.detail); }
+        });
+        entries.forEach(function (e) {
+          var d = String(e.catDetail || "").trim();
+          if (d && !seen[d.toLowerCase()]) { seen[d.toLowerCase()] = true; list.push(d); }
+        });
+        list.sort(function (a, b) { return a.localeCompare(b, "de", { sensitivity: "base" }); });
+        catDetailEl.innerHTML = '<option value="">– wählen –</option>' + list.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join("");
+        if (prev && list.indexOf(prev) !== -1) catDetailEl.value = prev;
+      }
+
+      async function initCategories() {
+        try {
+          var cached = JSON.parse(localStorage.getItem(CATEGORIES_CACHE_KEY) || "null");
+          if (cached && Array.isArray(cached.rows)) categoryRows = cached.rows;
+        } catch (_) {}
+        populateProductTypeSelect();
+        try {
+          var sep = CATEGORIES_URL.indexOf("?") === -1 ? "?" : "&";
+          var resp = await fetch(CATEGORIES_URL + sep + "_ts=" + Date.now(), { cache: "no-store" });
+          if (resp.ok) {
+            categoryRows = parseCategoriesCsv(await resp.text());
+            try { localStorage.setItem(CATEGORIES_CACHE_KEY, JSON.stringify({ rows: categoryRows })); } catch (_) {}
+            populateProductTypeSelect();
+          }
+        } catch (_) {}
+      }
+
+      function getCurrentGeneralFilters() {
+        return {
+          eanFilter: eanEl.value.trim().toLowerCase(),
+          eanRaw: eanEl.value.trim(),
+          productFilter: productEl.value.trim().toLowerCase(),
+          productRaw: productEl.value.trim(),
+          brandFilter: brandEl.value.trim().toLowerCase(),
+          brandRaw: brandEl.value.trim(),
+          selectedUnit: normUnit(unitEl.value),
+          catDetailFilter: catDetailEl.value.trim().toLowerCase(),
+          catDetailRaw: catDetailEl.value.trim()
+        };
+      }
+
+      function matchesGeneralFilter(item, f) {
+        if (f.eanFilter && String(item.ean || "").trim().toLowerCase() !== f.eanFilter) return false;
+        if (!f.eanFilter && f.productFilter && String(item.productName || "").trim().toLowerCase().indexOf(f.productFilter) === -1) return false;
+        if (f.brandFilter && String(item.brand || "").trim().toLowerCase() !== f.brandFilter) return false;
+        if (f.selectedUnit && normUnit(item.unit) !== f.selectedUnit) return false;
+        if (f.catDetailFilter && String(item.catDetail || "").trim().toLowerCase() !== f.catDetailFilter) return false;
+        return true;
+      }
+
+      function matchesCompareBio(item) {
+        if (compareBioMode === "bio") return Boolean(item.bio);
+        if (compareBioMode === "nonbio") return !item.bio;
+        return true;
+      }
+
+      function updatePriceComparison() {
+        var f = getCurrentGeneralFilters();
+        var parts = [];
+        if (f.eanFilter) parts.push("EAN/ID: " + f.eanRaw);
+        else if (f.productFilter) parts.push("Produkt enthält: " + f.productRaw);
+        if (f.brandFilter) parts.push("Marke: " + f.brandRaw);
+        if (f.catDetailFilter) parts.push("Produktart: " + f.catDetailRaw);
+        if (f.selectedUnit) parts.push("Einheit: " + f.selectedUnit);
+        parts.push("Vergleich: " + (compareBioMode === "bio" ? "Bio" : (compareBioMode === "nonbio" ? "Kein Bio" : "Alle")));
+        activeFilterInfoEl.textContent = "Filter: " + parts.join(" · ");
+        btnResetAllFilters.style.display = (f.eanFilter || f.productFilter || f.brandFilter || f.catDetailFilter || f.selectedUnit || compareBioMode) ? "inline-flex" : "none";
+
+        var p = parseNum(priceEl.value);
+        var validSingle = (p !== null && p >= 0) ? p : null;
+        liveSinglePriceEl.textContent = validSingle !== null ? fmtEur(validSingle) : "–";
+
+        var up = calcUnitPrice(priceEl.value, countAmountEl.value, amountEl.value, f.selectedUnit);
+        var validUnit = (up !== null && f.selectedUnit) ? up : null;
+        liveUnitPriceEl.textContent = validUnit !== null ? fmtEurPerUnit(validUnit, f.selectedUnit) : "–";
+
+        var unitPrices = [], singlePrices = [], chartPoints = [];
+        for (var i = 0; i < entries.length; i++) {
+          var it = entries[i];
+          if (!matchesGeneralFilter(it, f) || !matchesCompareBio(it)) continue;
+          var itemUnit = normUnit(it.unit);
+          var itemUp = calcUnitPrice(it.price, it.packCount, it.amount, itemUnit);
+          if (itemUp !== null) {
+            var storeKey = (String(it.store || "").trim() || "Ohne Anbieter").toLowerCase();
+            if (!hiddenChartStores[storeKey]) unitPrices.push(itemUp);
+            var normDate = normalizeDateInput(it.date) || String(it.date || "").trim();
+            var ts = Date.parse(normDate);
+            if (isFinite(ts)) chartPoints.push({ date: normDate, ts: ts, order: i, unitPrice: itemUp, unit: itemUnit, store: it.store || "", productName: it.productName || "" });
+          }
+          var itemPrice = parseNum(it.price);
+          if (itemPrice !== null) singlePrices.push(itemPrice);
+        }
+
+        var uStats = calcStatsFromArray(unitPrices);
+        unitMinEl.textContent = fmtEurPerUnit(uStats.min, f.selectedUnit);
+        unitAvgEl.textContent = fmtEurPerUnit(uStats.avg, f.selectedUnit);
+        unitMaxEl.textContent = fmtEurPerUnit(uStats.max, f.selectedUnit);
+
+        var sStats = calcStatsFromArray(singlePrices);
+        singleMinEl.textContent = fmtEur(sStats.min);
+        singleAvgEl.textContent = fmtEur(sStats.avg);
+        singleMaxEl.textContent = fmtEur(sStats.max);
+
+        applyPriceHighlight(boxLiveUnitPriceEl, validUnit, uStats);
+        applyPriceHighlight(boxLiveSinglePriceEl, validSingle, sStats);
+
+        if (sectionChart.classList.contains("open")) {
+          renderUnitPriceChart(chartPoints, f.selectedUnit);
+        }
+      }
+
+      function renderUnitPriceChart(points, selectedUnit) {
+        chartHoverInfoEl.textContent = "Punkt berühren oder anklicken, um Details anzuzeigen.";
+        if (!points.length) {
+          chartSeriesLegendEl.innerHTML = '<div style="font-size:0.78rem;color:#64748b;">Keine Daten</div>';
+          chartContainerEl.innerHTML = '<div class="chart-empty">Keine Grundpreis-Daten mit gültigem Datum für die aktuelle Filterauswahl vorhanden.</div>';
+          return;
+        }
+        var sorted = points.slice().sort(function (a, b) { return a.ts - b.ts || a.order - b.order; });
+        var map = {}, order = [];
+        sorted.forEach(function (pt) {
+          var lbl = String(pt.store || "").trim() || "Ohne Anbieter", k = lbl.toLowerCase();
+          if (!map[k]) { map[k] = { storeKey: k, storeLabel: lbl, points: [] }; order.push(k); }
+          map[k].points.push(pt);
+        });
+        var used = {};
+        var series = order.map(function (k, idx) { return Object.assign(map[k], buildSeriesStyle(map[k].storeLabel, idx, used)); });
+        chartSeriesLegendEl.innerHTML = series.map(function (s) {
+          var hid = Boolean(hiddenChartStores[s.storeKey]);
+          return '<button type="button" class="chart-series-btn' + (hid ? " series-hidden" : "") + '" data-toggle-series="' + esc(s.storeKey) + '">' + renderLegendSymbolSvg(s) + '<span class="series-name-text">' + esc(s.storeLabel) + '</span></button>';
+        }).join("");
+
+        var visible = sorted.filter(function (pt) { return !hiddenChartStores[(String(pt.store || "").trim() || "Ohne Anbieter").toLowerCase()]; });
+        var vals = visible.map(function (p) { return p.unitPrice; });
+        if (!vals.length) { chartContainerEl.innerHTML = '<div class="chart-empty">Alle Anbieter ausgeblendet.</div>'; return; }
+        var minV = Math.min.apply(null, vals), maxV = Math.max.apply(null, vals);
+        if (Math.abs(maxV - minV) < 1e-9) maxV = minV + 0.1;
+        var svgW = 880, svgH = 260, m = { top: 18, right: 20, bottom: 34, left: 78 }, pw = svgW - m.left - m.right, ph = svgH - m.top - m.bottom;
+        var dMap = {}, dates = [];
+        visible.forEach(function (p) { if (!dMap[p.ts]) { dMap[p.ts] = p.date; dates.push(p.ts); } });
+        dates.sort(function (a, b) { return a - b; });
+        var dIdx = {}; dates.forEach(function (ts, i) { dIdx[ts] = i; });
+        function xAt(ts) { return dates.length <= 1 ? m.left + pw / 2 : m.left + (dIdx[ts] / (dates.length - 1)) * pw; }
+        function yAt(v) { return m.top + (1 - (v - minV) / (maxV - minV)) * ph; }
+        var dots = visible.map(function (pt, idx) {
+          var s = map[(String(pt.store || "").trim() || "Ohne Anbieter").toLowerCase()];
+          return renderSvgMarkerAt(s, xAt(pt.ts), yAt(pt.unitPrice), idx, false);
+        }).join("");
+        chartContainerEl.innerHTML = '<div class="chart-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '"><line x1="' + m.left + '" y1="' + (m.top + ph) + '" x2="' + (m.left + pw) + '" y2="' + (m.top + ph) + '" stroke="#94a3b8" /><line x1="' + m.left + '" y1="' + m.top + '" x2="' + m.left + '" y2="' + (m.top + ph) + '" stroke="#94a3b8" />' + dots + '</svg></div>';
+        var svg = chartContainerEl.querySelector("svg");
+        if (svg) svg.addEventListener("click", function (e) {
+          var t = e.target.closest("[data-pt-idx]");
+          if (!t) return;
+          var p = visible[Number(t.getAttribute("data-pt-idx"))];
+          if (p) chartHoverInfoEl.textContent = "Datum: " + p.date + " · Grundpreis: " + fmtEurPerUnit(p.unitPrice, p.unit || selectedUnit) + (p.store ? " · Anbieter: " + p.store : "");
+        });
+      }
+
+      chartSeriesLegendEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-toggle-series]");
+        if (!btn) return;
+        var k = btn.getAttribute("data-toggle-series");
+        if (hiddenChartStores[k]) delete hiddenChartStores[k]; else hiddenChartStores[k] = true;
+        updatePriceComparison();
+      });
+
+      function renderTableOnly() {
+        totalCountEl.textContent = entries.length;
+        var f = getCurrentGeneralFilters();
+        var filtered = [];
+        for (var i = 0; i < entries.length; i++) if (matchesGeneralFilter(entries[i], f)) filtered.push({ item: entries[i], idx: i });
+        shownCountEl.textContent = filtered.length;
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="15" class="empty">Keine Einträge vorhanden.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = filtered.map(function (obj) {
+          var it = obj.item;
+          return "<tr>" +
+            '<td class="col-ean" data-col="ean"><code>' + esc(it.ean) + '</code></td>' +
+            '<td class="col-bio" data-col="bio">' + (it.bio ? '<span class="bio-badge">Bio</span>' : "–") + '</td>' +
+            '<td class="col-product" data-col="productName">' + esc(it.productName || "–") + '</td>' +
+            '<td class="col-cat" data-col="catMain">' + esc(it.catMain || "–") + '</td>' +
+            '<td class="col-cat" data-col="catGroup">' + esc(it.catGroup || "–") + '</td>' +
+            '<td class="col-cat" data-col="catDetail">' + esc(it.catDetail || "–") + '</td>' +
+            '<td class="col-brand" data-col="brand">' + esc(it.brand || "–") + '</td>' +
+            '<td class="col-store" data-col="store">' + esc(it.store || "–") + '</td>' +
+            '<td class="col-count" data-col="packCount">' + esc(parsePackCount(it.packCount)) + '</td>' +
+            '<td class="col-amount" data-col="amount">' + esc(it.amount != null ? String(it.amount).replace(".", ",") : "–") + '</td>' +
+            '<td class="col-unit" data-col="unit">' + esc(normUnit(it.unit) || "–") + '</td>' +
+            '<td class="col-date" data-col="date">' + esc(normalizeDateInput(it.date) || it.date || "–") + '</td>' +
+            '<td class="col-price" data-col="price">' + esc(fmtEur(it.price)) + '</td>' +
+            '<td class="col-unitprice" data-col="unitPrice">' + esc(fmtUnitPrice(it)) + '</td>' +
+            '<td class="col-action" data-col="action"><button type="button" class="icon-btn select-btn" data-select="' + obj.idx + '" title="Übernehmen">⤵</button></td>' +
+            "</tr>";
+        }).join("");
+        var cells = document.querySelectorAll("table [data-col]");
+        cells.forEach(function (c) {
+          var col = c.getAttribute("data-col");
+          c.classList.toggle("col-hidden", visibleOptionalCols[col] === false);
+        });
+      }
+
+      tbody.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-select]");
+        if (!btn) return;
+        var it = entries[Number(btn.getAttribute("data-select"))];
+        if (!it) return;
+        eanEl.value = it.ean || "";
+        productEl.value = it.productName || "";
+        brandEl.value = it.brand || "";
+        countAmountEl.value = String(parsePackCount(it.packCount));
+        amountEl.value = it.amount != null ? String(it.amount).replace(".", ",") : "";
+        unitEl.value = normUnit(it.unit);
+        if (it.catDetail) catDetailEl.value = it.catDetail;
+        updatePriceComparison();
+        showStatus("ok", "Artikel '" + (it.productName || it.ean) + "' übernommen.");
+      });
+
+      function clearEntryFields() {
+        eanEl.value = ""; priceEl.value = ""; productEl.value = ""; brandEl.value = "";
+        countAmountEl.value = "1"; amountEl.value = ""; unitEl.value = ""; catDetailEl.value = "";
+        linkOff.href = "https://world.openfoodfacts.org/";
+        updatePriceComparison();
+      }
+
+      document.getElementById("btn-reset-entry").addEventListener("click", function () {
+        clearEntryFields();
+        showStatus("ok", "Felder geleert.");
+      });
+
+      btnResetAllFilters.addEventListener("click", function () {
+        clearEntryFields();
+        compareBioMode = "";
+        compareBioButtons.forEach(function (b) { var act = (b.getAttribute("data-compare-bio") || "") === ""; b.classList.toggle("active", act); b.setAttribute("aria-pressed", act ? "true" : "false"); });
+        hiddenChartStores = {};
+        updatePriceComparison();
+        if (sectionList.classList.contains("open")) renderTableOnly();
+      });
+
+      [eanEl, productEl, brandEl, priceEl, countAmountEl, amountEl].forEach(function (el) {
+        el.addEventListener("input", function () {
+          var code = eanEl.value.trim();
+          linkOff.href = /^\d{8,14}$/.test(code) ? "https://world.openfoodfacts.org/product/" + encodeURIComponent(code) : "https://world.openfoodfacts.org/";
+          updatePriceComparison();
+          if (sectionList.classList.contains("open")) renderTableOnly();
+        });
+      });
+      [unitEl, catDetailEl].forEach(function (el) {
+        el.addEventListener("change", function () {
+          updatePriceComparison();
+          if (sectionList.classList.contains("open")) renderTableOnly();
+        });
+      });
+
+      var html5QrCode = null, isScanning = false;
+      var btnManual = document.getElementById("btn-manual"), btnScan = document.getElementById("btn-scan");
+      var scannerBox = document.getElementById("scanner-box"), scanStatus = document.getElementById("scan-status");
+
+      btnManual.addEventListener("click", async function () {
+        btnManual.classList.add("active"); btnScan.classList.remove("active"); scannerBox.style.display = "none";
+        if (html5QrCode && isScanning) { try { await html5QrCode.stop(); await html5QrCode.clear(); } catch (_) {} isScanning = false; }
+      });
+
+      btnScan.addEventListener("click", async function () {
+        if (isScanning || typeof Html5Qrcode === "undefined") return;
+        btnScan.classList.add("active"); btnManual.classList.remove("active"); scannerBox.style.display = "block";
+        try {
+          html5QrCode = new Html5Qrcode("reader", { verbose: false });
+          isScanning = true;
+          await html5QrCode.start({ facingMode: "environment" }, { fps: 15, qrbox: { width: 280, height: 140 } }, async function (decoded) {
+            eanEl.value = decoded.trim();
+            try { await html5QrCode.stop(); await html5QrCode.clear(); } catch (_) {} isScanning = false;
+            btnManual.classList.add("active"); btnScan.classList.remove("active"); scannerBox.style.display = "none";
+            updatePriceComparison();
+          }, function () {});
+        } catch (_) { isScanning = false; scanStatus.textContent = "Kamera konnte nicht gestartet werden."; }
+      });
+
+      document.getElementById("btn-import").addEventListener("click", function () { csvInput.value = ""; csvInput.click(); });
+      csvInput.addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var lines = String(ev.target.result || "").replace(/^\uFEFF/, "").split(/\r?\n/).filter(Boolean);
+          if (lines.length < 2) return;
+          var sep = lines[0].split(";").length >= lines[0].split(",").length ? ";" : ",";
+          var parsed = [];
+          for (var i = 1; i < lines.length; i++) {
+            var r = parseCsvLine(lines[i], sep);
+            if (!r[0] && !r[2]) continue;
+            parsed.push({
+              ean: r[0] || "", bio: /^(ja|true|1|bio)$/i.test(r[1] || ""), productName: r[2] || "",
+              catMain: r[3] || "", catGroup: r[4] || "", catDetail: r[5] || "", brand: r[6] || "",
+              store: r[7] || "", productUrl: r[8] || "", packCount: parsePackCount(r[9]), amount: parseNum(r[10]),
+              unit: normUnit(r[11]), date: r[12] || getToday(), price: parseNum(r[13])
+            });
+          }
+          entries = parsed;
+          populateProductTypeSelect();
+          updatePriceComparison();
+          if (sectionList.classList.contains("open")) renderTableOnly();
+          showStatus("ok", entries.length + " Einträge importiert.");
+        };
+        reader.readAsText(file, "UTF-8");
+      });
+
+      document.getElementById("btn-export").addEventListener("click", function () {
+        if (!entries.length) return;
+        var header = ["EAN/ID","BIO","Produkt","Hauptgruppe","Warengruppe","Produktart","Marke","Anbieter","Link","Anzahl","Menge","Einheit","Datum","Preis","Grundpreis"].join(";");
+        var rows = entries.map(function (it) {
+          var up = calcUnitPrice(it.price, it.packCount, it.amount, it.unit);
+          return [it.ean, it.bio ? "Ja" : "Nein", it.productName, it.catMain, it.catGroup, it.catDetail, it.brand, it.store, it.productUrl || "", parsePackCount(it.packCount), it.amount != null ? it.amount : "", normUnit(it.unit), it.date, it.price != null ? it.price : "", up != null ? up.toFixed(2) : ""].map(function (v) { return '"' + String(v || "").replace(/"/g, '""') + '"'; }).join(";");
+        });
+        var blob = new Blob(["\uFEFF" + [header].concat(rows).join("\n")], { type: "text/csv;charset=utf-8;" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "preisliste_export.csv";
+        a.click();
+      });
+
+      try {
+        var raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (Array.isArray(raw)) entries = raw;
+      } catch (_) {}
+
+      initCategories();
+      updatePriceComparison();
+      fetch(PRICE_LIST_URL + "?_ts=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.text() : null; })
+        .then(function (txt) {
+          if (!txt) return;
+          var lines = txt.replace(/^\uFEFF/, "").split(/\r?\n/).filter(Boolean);
+          if (lines.length < 2) return;
+          var sep = lines[0].split(";").length >= lines[0].split(",").length ? ";" : ",";
+          var loaded = [];
+          for (var i = 1; i < lines.length; i++) {
+            var r = parseCsvLine(lines[i], sep);
+            if (!r[0] && !r[2]) continue;
+            loaded.push({
+              ean: r[0] || "", bio: /^(ja|true|1|bio)$/i.test(r[1] || ""), productName: r[2] || "",
+              catMain: r[3] || "", catGroup: r[4] || "", catDetail: r[5] || "", brand: r[6] || "",
+              store: r[7] || "", productUrl: r[8] || "", packCount: parsePackCount(r[9]), amount: parseNum(r[10]),
+              unit: normUnit(r[11]), date: r[12] || getToday(), price: parseNum(r[13])
+            });
+          }
+          if (loaded.length) {
+            entries = loaded;
+            populateProductTypeSelect();
+            updatePriceComparison();
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>
