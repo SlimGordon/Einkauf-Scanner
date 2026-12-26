@@ -610,7 +610,7 @@
       <h1>Supermarkt Preisübersicht</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 1.04</span>
+        <span class="version-badge">Version 1.05</span>
       </div>
     </header>
 
@@ -641,11 +641,11 @@
             <div class="ean-suggest-menu" id="ean-suggest-menu" role="listbox" aria-label="Bekannte EAN-Codes und IDs"></div>
           </div>
 
-          <label>
-            Produktname
-            <input type="text" id="product-name" list="product-list" autocomplete="off" placeholder="z. B. Toilettenpapier" />
-            <datalist id="product-list"></datalist>
-          </label>
+          <div class="ean-field-wrap" id="product-field-wrap">
+            <label for="product-name" style="margin: 0;">Produktname</label>
+            <input type="text" id="product-name" autocomplete="off" placeholder="z. B. Toilettenpapier" style="margin-top: 5px;" />
+            <div class="ean-suggest-menu" id="product-suggest-menu" role="listbox" aria-label="Bekannte Produktnamen"></div>
+          </div>
 
           <div class="price-field-wrap">
             <label for="price" style="margin: 0;">Preis (€)</label>
@@ -670,11 +670,11 @@
 
         <div class="collapsible-details-wrap" id="extra-entry-fields">
           <div class="form-row-extra">
-            <label>
-              Hersteller / Marke
-              <input type="text" id="brand" list="brand-list" autocomplete="off" placeholder="z. B. Milka, Ja!..." />
-              <datalist id="brand-list"></datalist>
-            </label>
+            <div class="ean-field-wrap" id="brand-field-wrap">
+              <label for="brand" style="margin: 0;">Hersteller / Marke</label>
+              <input type="text" id="brand" autocomplete="off" placeholder="z. B. Milka, Ja!..." style="margin-top: 5px;" />
+              <div class="ean-suggest-menu" id="brand-suggest-menu" role="listbox" aria-label="Bekannte Marken"></div>
+            </div>
 
             <label>
               Anzahl
@@ -938,10 +938,12 @@
       var priceEl = document.getElementById("price");
       var btnVat7 = document.getElementById("btn-vat-7");
       var btnVat19 = document.getElementById("btn-vat-19");
+      var productFieldWrap = document.getElementById("product-field-wrap");
       var productEl = document.getElementById("product-name");
-      var productListEl = document.getElementById("product-list");
+      var productSuggestMenu = document.getElementById("product-suggest-menu");
+      var brandFieldWrap = document.getElementById("brand-field-wrap");
       var brandEl = document.getElementById("brand");
-      var brandListEl = document.getElementById("brand-list");
+      var brandSuggestMenu = document.getElementById("brand-suggest-menu");
       var countAmountEl = document.getElementById("count-amount");
       var amountEl = document.getElementById("amount");
       var unitEl = document.getElementById("unit");
@@ -981,6 +983,10 @@
       var hiddenChartStores = {};
       var eanSuggestionItems = [];
       var eanActiveSuggestionIdx = -1;
+      var productSuggestionItems = [];
+      var productActiveSuggestionIdx = -1;
+      var brandSuggestionItems = [];
+      var brandActiveSuggestionIdx = -1;
       var categoryRows = [];
       var entries = [];
       var catalog = {};
@@ -1179,6 +1185,8 @@
       function selectEanSuggestion(code) {
         eanEl.value = String(code || "").trim();
         closeEanSuggestions();
+        closeProductSuggestions();
+        closeBrandSuggestions();
         applyCatalogForCode(eanEl.value);
         updatePriceComparison();
         if (sectionList.classList.contains("open")) renderTableOnly();
@@ -1218,33 +1226,192 @@
         if (!eanFieldWrap.contains(e.target)) closeEanSuggestions();
       });
 
-      function fillDatalist(el, arr) {
-        var seen = {}, list = [];
-        for (var i = 0; i < arr.length; i++) {
-          var v = String(arr[i] || "").trim();
-          if (!v) continue;
-          var k = v.toLowerCase();
-          if (!seen[k]) { seen[k] = true; list.push(v); }
+      function getAllKnownProductCandidates() {
+        var map = {};
+        function ensureRec(name) {
+          var clean = String(name || "").trim();
+          if (!clean) return null;
+          var key = clean.toLowerCase();
+          if (!map[key]) map[key] = { productName: clean, brand: "", ean: "" };
+          return map[key];
         }
-        list.sort(function (a, b) { return a.localeCompare(b, "de", { sensitivity: "base", numeric: true }); });
-        el.innerHTML = list.map(function (v) { return '<option value="' + esc(v) + '"></option>'; }).join("");
+        Object.keys(catalog).forEach(function (eanKey) {
+          var c = catalog[eanKey];
+          if (!c || !c.productName) return;
+          var rec = ensureRec(c.productName);
+          if (rec) {
+            if (!rec.brand && c.brand) rec.brand = String(c.brand).trim();
+            if (!rec.ean && isRealEan(eanKey)) rec.ean = String(eanKey).trim();
+          }
+        });
+        for (var i = 0; i < entries.length; i++) {
+          var it = entries[i];
+          var recE = ensureRec(it.productName);
+          if (recE) {
+            if (!recE.brand && it.brand) recE.brand = String(it.brand).trim();
+            if (!recE.ean && isRealEan(it.ean)) recE.ean = String(it.ean).trim();
+          }
+        }
+        var list = Object.keys(map).map(function (k) { return map[k]; });
+        list.sort(function (a, b) { return a.productName.localeCompare(b.productName, "de", { sensitivity: "base", numeric: true }); });
+        return list;
       }
 
-      function refreshSuggestions() {
-        var products = [], brands = [];
-        for (var i = 0; i < entries.length; i++) {
-          if (entries[i].productName) products.push(entries[i].productName);
-          if (entries[i].brand) brands.push(entries[i].brand);
+      function getAllKnownBrandCandidates() {
+        var seen = {}, list = [];
+        function addBrand(b) {
+          var clean = String(b || "").trim();
+          if (!clean) return;
+          var key = clean.toLowerCase();
+          if (!seen[key]) { seen[key] = true; list.push(clean); }
         }
-        Object.keys(catalog).forEach(function (k) {
-          var c = catalog[k];
-          if (!c) return;
-          if (c.productName) products.push(c.productName);
-          if (c.brand) brands.push(c.brand);
-        });
-        fillDatalist(productListEl, products);
-        fillDatalist(brandListEl, brands);
+        for (var i = 0; i < entries.length; i++) addBrand(entries[i].brand);
+        Object.keys(catalog).forEach(function (k) { if (catalog[k]) addBrand(catalog[k].brand); });
+        list.sort(function (a, b) { return a.localeCompare(b, "de", { sensitivity: "base", numeric: true }); });
+        return list;
+      }
+
+      function closeProductSuggestions() {
+        productSuggestMenu.classList.remove("open");
+        productActiveSuggestionIdx = -1;
+      }
+
+      function closeBrandSuggestions() {
+        brandSuggestMenu.classList.remove("open");
+        brandActiveSuggestionIdx = -1;
+      }
+
+      function renderProductSuggestions(filterQuery, openMenu) {
+        var q = String(filterQuery || "").trim().toLowerCase();
+        var all = getAllKnownProductCandidates();
+        var matches = [];
+        for (var i = 0; i < all.length; i++) {
+          var item = all[i];
+          if (!q || item.productName.toLowerCase().indexOf(q) !== -1 || item.brand.toLowerCase().indexOf(q) !== -1 || item.ean.toLowerCase().indexOf(q) !== -1) {
+            matches.push(item);
+          }
+          if (matches.length >= 25) break;
+        }
+        productSuggestionItems = matches;
+        productActiveSuggestionIdx = -1;
+        if (!openMenu || !matches.length) {
+          productSuggestMenu.innerHTML = "";
+          productSuggestMenu.classList.remove("open");
+          return;
+        }
+        productSuggestMenu.innerHTML = matches.map(function (m, idx) {
+          var metaParts = [];
+          if (m.brand) metaParts.push(m.brand);
+          if (m.ean) metaParts.push(m.ean);
+          var metaText = metaParts.join(" · ");
+          return '<div class="ean-suggest-item" role="option" data-prod-idx="' + idx + '">' +
+            '<span class="ean-suggest-code" style="font-family:inherit;">' + esc(m.productName) + '</span>' +
+            (metaText ? '<span class="ean-suggest-meta">' + esc(metaText) + '</span>' : '') +
+            '</div>';
+        }).join("");
+        productSuggestMenu.classList.add("open");
+      }
+
+      function renderBrandSuggestions(filterQuery, openMenu) {
+        var q = String(filterQuery || "").trim().toLowerCase();
+        var all = getAllKnownBrandCandidates();
+        var matches = [];
+        for (var i = 0; i < all.length; i++) {
+          var b = all[i];
+          if (!q || b.toLowerCase().indexOf(q) !== -1) matches.push(b);
+          if (matches.length >= 25) break;
+        }
+        brandSuggestionItems = matches;
+        brandActiveSuggestionIdx = -1;
+        if (!openMenu || !matches.length) {
+          brandSuggestMenu.innerHTML = "";
+          brandSuggestMenu.classList.remove("open");
+          return;
+        }
+        brandSuggestMenu.innerHTML = matches.map(function (b, idx) {
+          return '<div class="ean-suggest-item" role="option" data-brand-idx="' + idx + '">' +
+            '<span class="ean-suggest-code" style="font-family:inherit;">' + esc(b) + '</span>' +
+            '</div>';
+        }).join("");
+        brandSuggestMenu.classList.add("open");
+      }
+
+      function selectProductSuggestion(name) {
+        productEl.value = String(name || "").trim();
+        closeProductSuggestions();
+        applyExistingProductByNameIfExact();
+        updatePriceComparison();
+        if (sectionList.classList.contains("open")) renderTableOnly();
+      }
+
+      function selectBrandSuggestion(brandName) {
+        brandEl.value = String(brandName || "").trim();
+        closeBrandSuggestions();
+        updatePriceComparison();
+        if (sectionList.classList.contains("open")) renderTableOnly();
+      }
+
+      productSuggestMenu.addEventListener("mousedown", function (e) {
+        var row = e.target.closest(".ean-suggest-item[data-prod-idx]");
+        if (!row) return;
+        e.preventDefault();
+        var idx = Number(row.getAttribute("data-prod-idx"));
+        if (!isNaN(idx) && productSuggestionItems[idx]) selectProductSuggestion(productSuggestionItems[idx].productName);
+      });
+
+      brandSuggestMenu.addEventListener("mousedown", function (e) {
+        var row = e.target.closest(".ean-suggest-item[data-brand-idx]");
+        if (!row) return;
+        e.preventDefault();
+        var idx = Number(row.getAttribute("data-brand-idx"));
+        if (!isNaN(idx) && brandSuggestionItems[idx]) selectBrandSuggestion(brandSuggestionItems[idx]);
+      });
+
+      productEl.addEventListener("focus", function () { renderProductSuggestions(productEl.value, true); });
+      productEl.addEventListener("blur", function () {
+        setTimeout(function () { if (!productFieldWrap.contains(document.activeElement)) closeProductSuggestions(); }, 120);
+      });
+      productEl.addEventListener("keydown", function (e) {
+        if (!productSuggestMenu.classList.contains("open") || !productSuggestionItems.length) return;
+        var items = productSuggestMenu.querySelectorAll(".ean-suggest-item");
+        if (!items.length) return;
+        if (e.key === "ArrowDown") { e.preventDefault(); productActiveSuggestionIdx = (productActiveSuggestionIdx + 1) % items.length; }
+        else if (e.key === "ArrowUp") { e.preventDefault(); productActiveSuggestionIdx = (productActiveSuggestionIdx - 1 + items.length) % items.length; }
+        else if (e.key === "Enter" && productActiveSuggestionIdx >= 0) { e.preventDefault(); selectProductSuggestion(productSuggestionItems[productActiveSuggestionIdx].productName); return; }
+        else if (e.key === "Escape") { closeProductSuggestions(); return; }
+        else return;
+        for (var i = 0; i < items.length; i++) items[i].classList.toggle("active", i === productActiveSuggestionIdx);
+        if (items[productActiveSuggestionIdx]) items[productActiveSuggestionIdx].scrollIntoView({ block: "nearest" });
+      });
+
+      brandEl.addEventListener("focus", function () { renderBrandSuggestions(brandEl.value, true); });
+      brandEl.addEventListener("input", function () { renderBrandSuggestions(brandEl.value, true); });
+      brandEl.addEventListener("blur", function () {
+        setTimeout(function () { if (!brandFieldWrap.contains(document.activeElement)) closeBrandSuggestions(); }, 120);
+      });
+      brandEl.addEventListener("keydown", function (e) {
+        if (!brandSuggestMenu.classList.contains("open") || !brandSuggestionItems.length) return;
+        var items = brandSuggestMenu.querySelectorAll(".ean-suggest-item");
+        if (!items.length) return;
+        if (e.key === "ArrowDown") { e.preventDefault(); brandActiveSuggestionIdx = (brandActiveSuggestionIdx + 1) % items.length; }
+        else if (e.key === "ArrowUp") { e.preventDefault(); brandActiveSuggestionIdx = (brandActiveSuggestionIdx - 1 + items.length) % items.length; }
+        else if (e.key === "Enter" && brandActiveSuggestionIdx >= 0) { e.preventDefault(); selectBrandSuggestion(brandSuggestionItems[brandActiveSuggestionIdx]); return; }
+        else if (e.key === "Escape") { closeBrandSuggestions(); return; }
+        else return;
+        for (var i = 0; i < items.length; i++) items[i].classList.toggle("active", i === brandActiveSuggestionIdx);
+        if (items[brandActiveSuggestionIdx]) items[brandActiveSuggestionIdx].scrollIntoView({ block: "nearest" });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!eanFieldWrap.contains(e.target)) closeEanSuggestions();
+        if (!productFieldWrap.contains(e.target)) closeProductSuggestions();
+        if (!brandFieldWrap.contains(e.target)) closeBrandSuggestions();
+      });
+
+      function refreshSuggestions() {
         if (document.activeElement === eanEl) renderEanSuggestions(eanEl.value, true);
+        if (document.activeElement === productEl) renderProductSuggestions(productEl.value, true);
+        if (document.activeElement === brandEl) renderBrandSuggestions(brandEl.value, true);
       }
 
       function rebuildCatalogFromEntries() {
@@ -1764,6 +1931,7 @@
       });
 
       productEl.addEventListener("input", function () {
+        renderProductSuggestions(productEl.value, true);
         applyExistingProductByNameIfExact();
         updatePriceComparison();
         if (sectionList.classList.contains("open")) renderTableOnly();
