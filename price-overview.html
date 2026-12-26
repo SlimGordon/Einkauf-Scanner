@@ -928,7 +928,7 @@
       <h1>Supermarkt Preisübersicht</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 1.03</span>
+        <span class="version-badge">Version 1.02</span>
       </div>
     </header>
 
@@ -959,11 +959,12 @@
             <div class="ean-suggest-menu" id="ean-suggest-menu" role="listbox" aria-label="Bekannte EAN-Codes und IDs"></div>
           </div>
 
-          <label>
-            Produktname
-            <input type="text" id="product-name" list="product-list" placeholder="z. B. Toilettenpapier" />
+          <div class="ean-field-wrap" id="product-field-wrap">
+            <label for="product-name" style="margin-bottom: 5px;">Produktname</label>
+            <input type="text" id="product-name" autocomplete="off" list="product-list" placeholder="z. B. Toilettenpapier" />
             <datalist id="product-list"></datalist>
-          </label>
+            <div class="ean-suggest-menu" id="product-suggest-menu" role="listbox" aria-label="Bekannte Produktnamen"></div>
+          </div>
 
           <div class="price-field-wrap">
             <label for="price" style="margin: 0;">Preis (€)</label>
@@ -1497,6 +1498,9 @@ var productEl = document.getElementById("product-name");
       var colFiltersExpanded = false;
       var compareBioMode = "";
       var hiddenChartStores = {};
+      var productFieldWrap = document.getElementById("product-field-wrap");
+      var productSuggestMenu = document.getElementById("product-suggest-menu");
+      var productSuggestionItems = [];
       var eanSuggestionItems = [];
       var eanActiveSuggestionIdx = -1;
       var pendingImportResolver = null;
@@ -2160,6 +2164,78 @@ var blob = new Blob(["\uFEFF" + [header].concat(rows).join("\n")], { type: "text
         document.getElementById("brand-list").innerHTML = bList.map(function (v) { return '<option value="' + esc(v) + '"></option>'; }).join("");
       }
 
+      function closeProductSuggestions() {
+        if (productSuggestMenu) productSuggestMenu.classList.remove("open");
+      }
+
+      function renderProductSuggestions(filterQuery, openMenu) {
+        if (!productSuggestMenu) return;
+        var q = String(filterQuery || "").trim().toLowerCase();
+        var map = {};
+        function addCandidate(it) {
+          if (!it || !it.productName) return;
+          var pName = String(it.productName).trim();
+          var key = pName.toLowerCase();
+          if (!map[key]) {
+            map[key] = {
+              productName: pName,
+              ean: String(it.ean || "").trim(),
+              brand: String(it.brand || "").trim(),
+              amount: it.amount,
+              unit: normUnit(it.unit),
+              catDetail: String(it.catDetail || "").trim()
+            };
+          }
+        }
+        entries.forEach(addCandidate);
+        Object.keys(catalog).forEach(function (k) { addCandidate(catalog[k]); });
+
+        var all = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
+          return a.productName.localeCompare(b.productName, "de", { sensitivity: "base" });
+        });
+        var matches = [];
+        for (var i = 0; i < all.length; i++) {
+          var item = all[i];
+          if (!q || item.productName.toLowerCase().indexOf(q) !== -1 || item.ean.toLowerCase().indexOf(q) !== -1 || item.brand.toLowerCase().indexOf(q) !== -1) {
+            matches.push(item);
+          }
+          if (matches.length >= 25) break;
+        }
+        productSuggestionItems = matches;
+        if (!openMenu || !matches.length) {
+          productSuggestMenu.innerHTML = "";
+          productSuggestMenu.classList.remove("open");
+          return;
+        }
+        productSuggestMenu.innerHTML = matches.map(function (m, idx) {
+          var meta = [m.brand, m.ean, (m.amount != null && m.unit) ? (String(m.amount).replace(".", ",") + " " + m.unit) : ""].filter(Boolean).join(" · ");
+          return '<div class="ean-suggest-item" role="option" data-prod-idx="' + idx + '"><span class="ean-suggest-code">' + esc(m.productName) + '</span>' + (meta ? '<span class="ean-suggest-meta">' + esc(meta) + '</span>' : '') + '</div>';
+        }).join("");
+        productSuggestMenu.classList.add("open");
+      }
+
+      if (productSuggestMenu) {
+        productSuggestMenu.addEventListener("mousedown", function (e) {
+          var row = e.target.closest(".ean-suggest-item[data-prod-idx]");
+          if (!row) return;
+          e.preventDefault();
+          var item = productSuggestionItems[Number(row.getAttribute("data-prod-idx"))];
+          if (!item) return;
+          productEl.value = item.productName;
+          if (item.ean && isRealEan(item.ean)) eanEl.value = item.ean;
+          if (item.brand) brandEl.value = item.brand;
+          if (item.amount != null) amountEl.value = String(item.amount).replace(".", ",");
+          if (item.unit) unitEl.value = normUnit(item.unit);
+          if (item.catDetail) catDetailEl.value = item.catDetail;
+          closeProductSuggestions();
+          updatePriceComparison();
+          if (sectionList.classList.contains("open")) renderTableOnly();
+        });
+      }
+
+      productEl.addEventListener("focus", function () { renderProductSuggestions(productEl.value, true); });
+      productEl.addEventListener("input", function () { renderProductSuggestions(productEl.value, true); });
+
       eanSuggestMenu.addEventListener("mousedown", function (e) {
         var row = e.target.closest(".ean-suggest-item[data-ean-idx]");
         if (!row) return;
@@ -2182,7 +2258,10 @@ var blob = new Blob(["\uFEFF" + [header].concat(rows).join("\n")], { type: "text
 
       eanEl.addEventListener("focus", function () { renderEanSuggestions(eanEl.value, true); });
       eanEl.addEventListener("input", function () { renderEanSuggestions(eanEl.value, true); });
-      document.addEventListener("click", function (e) { if (!eanFieldWrap.contains(e.target)) closeEanSuggestions(); });
+      document.addEventListener("click", function (e) {
+        if (!eanFieldWrap.contains(e.target)) closeEanSuggestions();
+        if (productFieldWrap && !productFieldWrap.contains(e.target)) closeProductSuggestions();
+      });
 
       entries.forEach(function (it) { if (isRealEan(it.ean)) catalog[String(it.ean).trim()] = it; });
       refreshProductAndBrandDatalists();
